@@ -50,8 +50,8 @@ NEMO36_TO_42_v1 = {
 
 def map_and_adjust_nemo_36_to_42_legacy(field_elem):
     fref = field_elem.attrib.get("field_ref")
-    if fref in NEMO36_TO_42:
-      new_fref, new_expr, new_grid = NEMO36_TO_42[fref]
+    if fref in NEMO36_TO_42_v4:
+      new_fref, new_expr, new_grid = NEMO36_TO_42_v4[fref]
       field_elem.set("field_ref", new_fref)
       if new_expr is not None:
         field_elem.text = new_expr
