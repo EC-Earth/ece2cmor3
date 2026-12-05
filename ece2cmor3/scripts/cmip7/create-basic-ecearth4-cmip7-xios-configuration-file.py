@@ -69,9 +69,11 @@ import os                                                       # for checking f
 import sys                                                      # for aborting: sys.exit
 import subprocess
 import numpy as np                                              # for the use of e.g. np.multiply
-from os.path import expanduser
 import logging
 import re
+from os.path import expanduser
+
+from nemo_36_to_42_mapping import NEMO36_TO_42_v4, map_and_adjust_nemo_36_to_42_legacy
 
 error_message   = '\n \033[91m' + 'Error:'   + '\033[0m'        # Red    error   message
 warning_message = '\n \033[93m' + 'Warning:' + '\033[0m'        # Yellow warning message
@@ -309,8 +311,11 @@ if len(sys.argv) == 2:
     xml_file.write('  <ecearth_nemo_ping>\n')
     xml_file.write('    <field_definition id="ocean" original_file="ping_ocean_DR1.00.27.xml">\n')
 
-    # After reading the ping file tree write it with need formatting:
+    # After reading the ping file tree, write it with neat formatting:
     for element in root_main_ping.findall('.//field'):
+     # First update the NEMO 3.6 legacy to NEMO 4.2 state:
+     map_and_adjust_nemo_36_to_42_legacy(element)
+
      if element.text == None:
       element_text = 'None'
      else:
