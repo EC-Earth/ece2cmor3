@@ -90,14 +90,10 @@ def map_and_adjust_nemo_36_to_42_legacy(field_elem):
 
 ########################################################################
 
-
-
-
  # Watch out for expressions like "sbs_e3tb / e3tb" or "toce_potb_e3tb / e3tb":
  # Once sbs_e3tb -> sbs and toce_potb_e3tb -> sbt, they are already divided by thickness!
 
 ########################################################################
-
 
  #  Important note on sbs_e3tb and toce_potb_e3tb: In your old NEMO 3.6 ping file, those two almost certainly had an inline expression like sbs_e3tb / e3tb and toce_potb_e3tb / e3tb. Since NEMO 4.2's sbs and sbt are already bottom salinity and temperature (not thickness-weighted), clear .text = "" when replacing sbs_e3tb → sbs and toce_potb_e3tb → sbt!
  #  Important note on NH_ice* / SH_ice*: Check whether those lines in your file_def had grid_ref="grid_time" (from our earlier check). In field_def_nemo-ice.xml.j2, NH_icearea, SH_icearea, etc. already inherit their scalar grid—so omit grid_ref (or use grid_scalar) on those scalar lines rather than grid_time.
@@ -112,47 +108,7 @@ def map_and_adjust_nemo_36_to_42_legacy(field_elem):
  # 5. Keep your is_field_supported filter at the end so any leftover items without direct equivalents (toce_pot_vmean, toce_pot_vmean700, toce_pot_vmean2000, convSpsu, rau0) are safely skipped without breaking the run.
  # If you apply this NEMO36_TO_42 dictionary in your generator script and run your test, let me know if all recovered CMIP7 ocean/sea-ice variables write cleanly or if any single variable needs a tweak.
 
-
-
 ########################################################################
-
-
-
-
-
-
-# Format:
-# "old_nemo36_id": ("new_nemo42_id", new_expr, new_grid_ref)
-#   - new_expr: None = keep existing expression; "" = clear expression; str = replace expression
-#   - new_grid_ref: None = keep existing grid_ref; "" = remove grid_ref (inherit from field_def); str = set grid_ref
-
-
-
-legacy_basin_diagnostics_map = {
-  # 1. Total Transports (Note the structural name change to vtr)
-  "sopht_vt_3bsn":  {"field_ref": "sophtvtr",  "grid_ref": "znl_T_2D"}, # Total Heat Transport
-  "sopst_vs_3bsn":  {"field_ref": "sopstvtr",  "grid_ref": "znl_T_2D"}, # Alternative total salt transport name
-  "sopst_vt_3bsn":  {"field_ref": "sopstvtr",  "grid_ref": "znl_T_2D"}, # Standard total Salt Transport
-  # 2. Overturning Components (Stripped _3bsn)
-  "sophtove_3bsn":  {"field_ref": "sophtove",  "grid_ref": "znl_T_2D"}, # Overturning Heat Transport
-  "sopstove_3bsn":  {"field_ref": "sopstove",  "grid_ref": "znl_T_2D"}, # Overturning Salt Transport
-  # 3. Gyre Components (Stripped _3bsn)
-  "sophtgyre_3bsn": {"field_ref": "sophtgyre", "grid_ref": "znl_T_2D"}, # Gyre Heat Transport
-  "sopstgyre_3bsn": {"field_ref": "sopstgyre", "grid_ref": "znl_T_2D"}, # Gyre Salt Transport
-  # 4. Barotropic Components (Stripped _3bsn)
-  "sophtbtr_3bsn":  {"field_ref": "sophtbtr",  "grid_ref": "znl_T_2D"}, # Barotropic Heat Transport
-  "sopstbtr_3bsn":  {"field_ref": "sopstbtr",  "grid_ref": "znl_T_2D"}, # Barotropic Salt Transport
-  # 5. Mesoscale Eddy Advection Fluxes (Stripped _3bsn)
-  "sophteiv_3bsn":  {"field_ref": "sophteiv",  "grid_ref": "znl_T_2D"}, # Eddy Induced Heat Transport
-  "sopsteiv_3bsn":  {"field_ref": "sopsteiv",  "grid_ref": "znl_T_2D"}, # Eddy Induced Salt Transport
-  # 6. Lateral Diffusion / Mixing Components (Stripped _3bsn)
-  "sophtldf_3bsn":  {"field_ref": "sophtldf",  "grid_ref": "znl_T_2D"}, # Lateral Diffusive Heat Transport
-  "sopstldf_3bsn":  {"field_ref": "sopstldf",  "grid_ref": "znl_T_2D"}, # Lateral Diffusive Salt Transport
-  # 7. Core Zonal Structural Variables (Note the W-staggering shift on overturning streamfunction)
-  "zomsf_3bsn"   :  {"field_ref": "zomsf",     "grid_ref": "znl_W_3D"}, # Overturning Stream-Function
-  "mld_3bsn"     :  {"field_ref": "zotem",     "grid_ref": "znl_T_3D"}, # Zonal Mean Temperature profile
-}
-
 
 
 
