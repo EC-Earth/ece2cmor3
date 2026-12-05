@@ -366,4 +366,9 @@ NEMO36_TO_42_v4 = {
     # 7. Core Zonal Structural Variables
     "zomsf_3bsn":              ("zomsf"               , None                            , "grid_znl_W_3D"  ),
     "mld_3bsn":                ("zotem"               , None                            , "grid_znl_T_3D"  ),
+    # 8. Vertical Depth-Averaged Conservative Temperature (Full depth, 0-300m, 0-700m, 0-2000m)
+    "toce_pot_vmean":          ("toce_vmean"          , ""                              , "grid_T_vsum"    ),
+    "toce_pot_vmean300":       ("toce_vmean300"       , ""                              , "grid_T_vsum"    ),
+    "toce_pot_vmean700":       ("toce_vmean700"       , ""                              , "grid_T_vsum"    ),
+    "toce_pot_vmean2000":      ("toce_vmean2000"      , ""                              , "grid_T_vsum"    ),
 }
