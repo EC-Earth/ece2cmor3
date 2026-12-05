@@ -48,26 +48,24 @@ NEMO36_TO_42_v1 = {
 }
 
 
-fref = field_elem.attrib.get("field_ref")
-if fref in NEMO36_TO_42:
-  new_fref, new_expr, new_grid = NEMO36_TO_42[fref]
-  field_elem.set("field_ref", new_fref)
-
-  if new_expr is not None:
-    field_elem.text = new_expr
-
-  if new_grid is not None:
-    if new_grid == "":
-      field_elem.attrib.pop("grid_ref", None)
-    else:
-      field_elem.set("grid_ref", new_grid)
-
-  # Preserve max/min operation for mldr10_3max / mldr10_3min
-  if fref.endswith("max"):
-    field_elem.set("operation", "maximum")
-  elif fref.endswith("min"):
-    field_elem.set("operation", "minimum")
-
+def map_and_adjust_nemo_36_to_42_legacy(field_elem):
+    fref = field_elem.attrib.get("field_ref")
+    if fref in NEMO36_TO_42:
+      new_fref, new_expr, new_grid = NEMO36_TO_42[fref]
+      field_elem.set("field_ref", new_fref)
+      if new_expr is not None:
+        field_elem.text = new_expr
+      if new_grid is not None:
+        if new_grid == "":
+          field_elem.attrib.pop("grid_ref", None)
+        else:
+          field_elem.set("grid_ref", new_grid)
+      # Preserve max/min operation for mldr10_3max / mldr10_3min
+      if fref.endswith("max"):
+        field_elem.set("operation", "maximum")
+      elif fref.endswith("min"):
+        field_elem.set("operation", "minimum")
+    return field_elem
 
 ########################################################################
 
