@@ -6063,6 +6063,1404 @@ nemo_dict = {
                                               },
                                 }
                        },
+ 'T_2D_inner'        : {
+                        'fx'  : {
+                                 'ocean'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'seaIce'   : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'ocnBgchem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmos'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'aerosol'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmosChem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'landIce'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'land'     : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                },
+                        '1hr' : {
+                                 'ocean'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'seaIce'   : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'ocnBgchem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmos'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'aerosol'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmosChem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'landIce'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'land'     : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                },
+                        '3hr' : {
+                                 'ocean'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'seaIce'   : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'ocnBgchem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmos'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'aerosol'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmosChem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'landIce'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'land'     : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                },
+                        '6hr' : {
+                                 'ocean'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'seaIce'   : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'ocnBgchem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmos'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'aerosol'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmosChem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'landIce'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'land'     : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                },
+                        'day' : {
+                                 'ocean'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'seaIce'   : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'ocnBgchem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmos'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'aerosol'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmosChem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'landIce'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'land'     : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                },
+                        'mon' : {
+                                 'ocean'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'seaIce'   : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'ocnBgchem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmos'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'aerosol'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmosChem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'landIce'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'land'     : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                },
+                        'yr'  : {
+                                 'ocean'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'seaIce'   : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'ocnBgchem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmos'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'aerosol'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmosChem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'landIce'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'land'     : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                },
+                        'dec' : {
+                                 'ocean'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'seaIce'   : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'ocnBgchem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmos'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'aerosol'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmosChem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'landIce'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'land'     : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                }
+                       },
+ 'scalar'            : {
+                        'fx'  : {
+                                 'ocean'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'seaIce'   : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'ocnBgchem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmos'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'aerosol'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmosChem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'landIce'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'land'     : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                },
+                        '1hr' : {
+                                 'ocean'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'seaIce'   : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'ocnBgchem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmos'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'aerosol'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmosChem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'landIce'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'land'     : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                },
+                        '3hr' : {
+                                 'ocean'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'seaIce'   : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'ocnBgchem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmos'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'aerosol'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmosChem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'landIce'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'land'     : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                },
+                        '6hr' : {
+                                 'ocean'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'seaIce'   : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'ocnBgchem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmos'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'aerosol'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmosChem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'landIce'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'land'     : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                },
+                        'day' : {
+                                 'ocean'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'seaIce'   : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'ocnBgchem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmos'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'aerosol'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmosChem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'landIce'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'land'     : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                },
+                        'mon' : {
+                                 'ocean'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'seaIce'   : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'ocnBgchem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmos'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'aerosol'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmosChem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'landIce'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'land'     : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                },
+                        'yr'  : {
+                                 'ocean'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'seaIce'   : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'ocnBgchem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmos'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'aerosol'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmosChem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'landIce'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'land'     : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                },
+                        'dec' : {
+                                 'ocean'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'seaIce'   : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'ocnBgchem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmos'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'aerosol'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmosChem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'landIce'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'land'     : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                }
+                       },
+ 'T_ncatice'         : {
+                        'fx'  : {
+                                 'ocean'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'seaIce'   : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'ocnBgchem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmos'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'aerosol'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmosChem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'landIce'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'land'     : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                },
+                        '1hr' : {
+                                 'ocean'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'seaIce'   : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'ocnBgchem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmos'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'aerosol'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmosChem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'landIce'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'land'     : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                },
+                        '3hr' : {
+                                 'ocean'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'seaIce'   : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'ocnBgchem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmos'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'aerosol'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmosChem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'landIce'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'land'     : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                },
+                        '6hr' : {
+                                 'ocean'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'seaIce'   : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'ocnBgchem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmos'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'aerosol'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmosChem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'landIce'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'land'     : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                },
+                        'day' : {
+                                 'ocean'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'seaIce'   : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'ocnBgchem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmos'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'aerosol'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmosChem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'landIce'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'land'     : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                },
+                        'mon' : {
+                                 'ocean'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'seaIce'   : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'ocnBgchem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmos'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'aerosol'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmosChem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'landIce'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'land'     : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                },
+                        'yr'  : {
+                                 'ocean'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'seaIce'   : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'ocnBgchem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmos'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'aerosol'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmosChem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'landIce'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'land'     : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                },
+                        'dec' : {
+                                 'ocean'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'seaIce'   : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'ocnBgchem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmos'    : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'aerosol'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'atmosChem': {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'landIce'  : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                 'land'     : {
+                                               'glb' : [], # Global
+                                               'nh'  : [], # Northern hemisphere
+                                               'sh'  : [], # Southern hemisphere
+                                               's30' : [], # 30S-90S
+                                               'grl' : []  # Greenland area
+                                              },
+                                }
+                       },
  'other'             : {
                         'fx'  : {
                                  'ocean'    : {
