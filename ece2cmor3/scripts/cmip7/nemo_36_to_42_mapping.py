@@ -426,4 +426,5 @@ NEMO36_TO_42_v4 = {
     # 3. Vertically Integrated Primary Production
     "INTPPPHY":                ("INTPPPHYN"           , None                            , "grid_T_vsum"    ),
     "INTPPPHY2":               ("INTPPPHYD"           , None                            , "grid_T_vsum"    ),
+    "GOC_E3T":                 ("GOC_e3t"             , None                            , None             ),
 }
