@@ -48,24 +48,45 @@ NEMO36_TO_42_v1 = {
 }
 
 
+import re
+
+
 def map_and_adjust_nemo_36_to_42_legacy(field_elem):
-    fref = field_elem.attrib.get("field_ref")
-    if fref in NEMO36_TO_42_v4:
-      new_fref, new_expr, new_grid = NEMO36_TO_42_v4[fref]
-      field_elem.set("field_ref", new_fref)
-      if new_expr is not None:
-        field_elem.text = new_expr
-      if new_grid is not None:
-        if new_grid == "":
-          field_elem.attrib.pop("grid_ref", None)
-        else:
-          field_elem.set("grid_ref", new_grid)
-      # Preserve max/min operation for mldr10_3max / mldr10_3min
-      if fref.endswith("max"):
-        field_elem.set("operation", "maximum")
-      elif fref.endswith("min"):
-        field_elem.set("operation", "minimum")
-    return field_elem
+  fref = field_elem.attrib.get("field_ref")
+  if fref in NEMO36_TO_42:
+    new_fref, new_expr, new_grid = NEMO36_TO_42[fref]
+    field_elem.set("field_ref", new_fref)
+
+    if new_expr is not None:
+      field_elem.text = new_expr
+
+    if new_grid is not None:
+      if new_grid == "":
+        field_elem.attrib.pop("grid_ref", None)
+      else:
+        field_elem.set("grid_ref", new_grid)
+
+    if fref.endswith("max"):
+      field_elem.set("operation", "maximum")
+    elif fref.endswith("min"):
+      field_elem.set("operation", "minimum")
+
+  # Translate any remaining legacy NEMO 3.6 tokens inside inline expressions
+  # (e.g. @NCHL_E3T -> @NCHL_e3t, @GOC_E3T -> @GOC_e3t, sopht_vt_3bsn -> sophtvtr, $rau0 -> $rho0)
+  if field_elem.text and field_elem.text.strip():
+    field_elem.text = re.sub(
+        r"\b[a-zA-Z_][a-zA-Z0-9_]*\b",
+        lambda m: (
+            NEMO36_TO_42[m.group(0)][0]
+            if m.group(0) in NEMO36_TO_42
+            else m.group(0)
+        ),
+        field_elem.text,
+    )
+    field_elem.text = field_elem.text.replace("rau0", "rho0")
+
+  return field_elem
+
 
 ########################################################################
 
