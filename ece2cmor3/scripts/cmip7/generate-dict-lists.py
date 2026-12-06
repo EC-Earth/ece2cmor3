@@ -1,23 +1,26 @@
 #!/usr/bin/env python3
 
-grid_nemo = [              \
-             'T_2D'      , \
-             'U_2D'      , \
-             'V_2D'      , \
-             'T_3D'      , \
-             'U_3D'      , \
-             'V_3D'      , \
-             'W_3D'      , \
-             'T_vsum'    , \
-             'T_iax_20C' , \
-             'time'      , \
-             'basin'     , \
-             'znl_T_2D'  , \
-             'znl_W_3D'  , \
-             'T_2D_inner', \
-             'scalar'    , \
-             'T_ncatice' , \
-             'other'       \
+grid_nemo = [                  \
+             'T_2D'          , \
+             'U_2D'          , \
+             'V_2D'          , \
+             'T_3D'          , \
+             'U_3D'          , \
+             'V_3D'          , \
+             'W_3D'          , \
+             'T_vsum'        , \
+             'T_iax_20C'     , \
+             'time'          , \
+             'basin'         , \
+             'znl_T_2D'      , \
+             'znl_W_3D'      , \
+             'T_2D_inner'    , \
+             'scalar'        , \
+             'T_ncatice'     , \
+             'grid_ptr_T_2D' , \
+             'grid_ptr_W_3D' , \
+             'grid_ptr_T_3D' , \
+             'other'           \
             ]
 
 # grep -e '<field ' ec-earth-definition-inherited-neat-formatted.xml | sed -e 's/^.*grid_ref/grid_ref/' -e 's/operation.*$//' -e 's/name=.*$//' -e 's/ //g' | sort | uniq
