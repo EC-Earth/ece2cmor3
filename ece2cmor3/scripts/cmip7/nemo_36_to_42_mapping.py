@@ -153,28 +153,28 @@ NEMO36_TO_42_v4 = {
     "scssttot":                ("ssttot"              , None                            , "grid_scalar"    ),
     "sctemtotpot":             ("temptot_pot"         , None                            , "grid_scalar"    ),
     # --- Legacy 3-basin zonal diagnostics (_3bsn -> NEMO 4.2 diaptr) ---
-    # 1. Total Transports (renamed to vtr)
-    "sopht_vt_3bsn":           ("sophtvtr"            , None                            , "grid_znl_T_2D"  ),
-    "sopst_vs_3bsn":           ("sopstvtr"            , None                            , "grid_znl_T_2D"  ),
-    "sopst_vt_3bsn":           ("sopstvtr"            , None                            , "grid_znl_T_2D"  ),
+    # 1. Total Transports (renamed to vtr, grid_ptr_T_2D)
+    "sopht_vt_3bsn":           ("sophtvtr"            , None                            , "grid_ptr_T_2D"  ),
+    "sopst_vs_3bsn":           ("sopstvtr"            , None                            , "grid_ptr_T_2D"  ),
+    "sopst_vt_3bsn":           ("sopstvtr"            , None                            , "grid_ptr_T_2D"  ),
     # 2. Overturning Components
-    "sophtove_3bsn":           ("sophtove"            , None                            , "grid_znl_T_2D"  ),
-    "sopstove_3bsn":           ("sopstove"            , None                            , "grid_znl_T_2D"  ),
-    # 3. Gyre Components (derived directly in NEMO 4.2 from vtr - ove - btr)
-    "sophtgyre_3bsn":          ("sophtvtr"            , "sophtvtr - sophtove - sophtbtr", "grid_znl_T_2D"  ),
-    "sopstgyre_3bsn":          ("sopstvtr"            , "sopstvtr - sopstove - sopstbtr", "grid_znl_T_2D"  ),
+    "sophtove_3bsn":           ("sophtove"            , None                            , "grid_ptr_T_2D"  ),
+    "sopstove_3bsn":           ("sopstove"            , None                            , "grid_ptr_T_2D"  ),
+    # 3. Gyre Components (derived directly in NEMO 4.2 from vtr - ove)
+    "sophtgyre_3bsn":          ("sophtvtr"            , "sophtvtr - sophtove"           , "grid_ptr_T_2D"  ),
+    "sopstgyre_3bsn":          ("sopstvtr"            , "sopstvtr - sopstove"           , "grid_ptr_T_2D"  ),
     # 4. Barotropic Components
-    "sophtbtr_3bsn":           ("sophtbtr"            , None                            , "grid_znl_T_2D"  ),
-    "sopstbtr_3bsn":           ("sopstbtr"            , None                            , "grid_znl_T_2D"  ),
+    "sophtbtr_3bsn":           ("sophtbtr"            , None                            , "grid_ptr_T_2D"  ),
+    "sopstbtr_3bsn":           ("sopstbtr"            , None                            , "grid_ptr_T_2D"  ),
     # 5. Mesoscale Eddy Advection Fluxes
-    "sophteiv_3bsn":           ("sophteiv"            , None                            , "grid_znl_T_2D"  ),
-    "sopsteiv_3bsn":           ("sopsteiv"            , None                            , "grid_znl_T_2D"  ),
+    "sophteiv_3bsn":           ("sophteiv"            , None                            , "grid_ptr_T_2D"  ),
+    "sopsteiv_3bsn":           ("sopsteiv"            , None                            , "grid_ptr_T_2D"  ),
     # 6. Lateral Diffusion / Mixing Components
-    "sophtldf_3bsn":           ("sophtldf"            , None                            , "grid_znl_T_2D"  ),
-    "sopstldf_3bsn":           ("sopstldf"            , None                            , "grid_znl_T_2D"  ),
-    # 7. Core Zonal Structural Variables
-    "zomsf_3bsn":              ("zomsf"               , None                            , "grid_znl_W_3D"  ),
-    "mld_3bsn":                ("zotem"               , None                            , "grid_znl_T_3D"  ),
+    "sophtldf_3bsn":           ("sophtldf"            , None                            , "grid_ptr_T_2D"  ),
+    "sopstldf_3bsn":           ("sopstldf"            , None                            , "grid_ptr_T_2D"  ),
+    # 7. Core Zonal Structural Variables (grid_ptr_W_3D / grid_ptr_T_3D)
+    "zomsf_3bsn":              ("zomsf"               , None                            , "grid_ptr_W_3D"  ),
+    "mld_3bsn":                ("zotem"               , None                            , "grid_ptr_T_3D"  ),
     # 8. Vertical Depth-Averaged Conservative Temperature (Full depth, 0-300m, 0-700m, 0-2000m)
     "toce_pot_vmean":          ("toce_vmean"          , ""                              , "grid_T_vsum"    ),
     "toce_pot_vmean300":       ("toce_vmean300"       , ""                              , "grid_T_vsum"    ),
