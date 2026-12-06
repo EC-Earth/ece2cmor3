@@ -1,70 +1,12 @@
+# In this module the NEMO3.6 to NEMO4.2 mapping dictionary is defined. With this dictionary
+# a ping file for NMEO4.2 can be composed. Also a mapping function is added.
+
+import re
+
 # Format:
 # "old_nemo36_id": ("new_nemo42_id", new_expr, new_grid_ref)
 #   - new_expr: None = keep existing expression; "" = clear expression; str = replace expression
 #   - new_grid_ref: None = keep existing grid_ref; "" = remove grid_ref (inherit from field_def); str = set grid_ref
-
-
-import re
-
-
-def map_and_adjust_nemo_36_to_42_legacy(field_elem):
-  fref = field_elem.attrib.get("field_ref")
-  if fref in NEMO36_TO_42_v4:
-    new_fref, new_expr, new_grid = NEMO36_TO_42_v4[fref]
-    field_elem.set("field_ref", new_fref)
-
-    if new_expr is not None:
-      field_elem.text = new_expr
-
-    if new_grid is not None:
-      if new_grid == "":
-        field_elem.attrib.pop("grid_ref", None)
-      else:
-        field_elem.set("grid_ref", new_grid)
-
-    if fref.endswith("max"):
-      field_elem.set("operation", "maximum")
-    elif fref.endswith("min"):
-      field_elem.set("operation", "minimum")
-
-  # Translate any remaining legacy NEMO 3.6 tokens inside inline expressions
-  # (e.g. @NCHL_E3T -> @NCHL_e3t, @GOC_E3T -> @GOC_e3t, sopht_vt_3bsn -> sophtvtr, $rau0 -> $rho0)
-  if field_elem.text and field_elem.text.strip():
-    field_elem.text = re.sub(
-        r"\b[a-zA-Z_][a-zA-Z0-9_]*\b",
-        lambda m: (
-            NEMO36_TO_42_v4[m.group(0)][0]
-            if m.group(0) in NEMO36_TO_42_v4
-            else m.group(0)
-        ),
-        field_elem.text,
-    )
-   #field_elem.text = field_elem.text.replace("rau0", "rho0")
-
-  return field_elem
-
-
-########################################################################
-
- # Watch out for expressions like "sbs_e3tb / e3tb" or "toce_potb_e3tb / e3tb":
- # Once sbs_e3tb -> sbs and toce_potb_e3tb -> sbt, they are already divided by thickness!
-
-########################################################################
-
- #  Important note on sbs_e3tb and toce_potb_e3tb: In your old NEMO 3.6 ping file, those two almost certainly had an inline expression like sbs_e3tb / e3tb and toce_potb_e3tb / e3tb. Since NEMO 4.2's sbs and sbt are already bottom salinity and temperature (not thickness-weighted), clear .text = "" when replacing sbs_e3tb → sbs and toce_potb_e3tb → sbt!
- #  Important note on NH_ice* / SH_ice*: Check whether those lines in your file_def had grid_ref="grid_time" (from our earlier check). In field_def_nemo-ice.xml.j2, NH_icearea, SH_icearea, etc. already inherit their scalar grid—so omit grid_ref (or use grid_scalar) on those scalar lines rather than grid_time.
-
-
- # 4 Quick Rules When Applying NEMO36_TO_42 in Your Script
-
- # 1. sbs_e3tb and toce_potb_e3tb: Clear the inline division expression (.text = ""), because sbs and sbt are already divided by thickness.
- # 2. bn2_e3t: Replace bn2_e3t with bn2 * e3t (or if your CMIP variable is obvfsq in s-2, simply field_ref="bn2" with .text = "").
- # 3. mldr10_3max / mldr10_3min: Set operation="maximum" / operation="minimum" on the <field> tag when replacing with mldr10_3.
- # 4. Global scalars (masstot, voltot, temptot, etc.) and NH_ice* / SH_ice*: Ensure they don't carry grid_ref="grid_time" (use grid_ref="grid_scalar" or omit grid_ref so they inherit it from field_def).
- # 5. Keep your is_field_supported filter at the end so any leftover items without direct equivalents (toce_pot_vmean, toce_pot_vmean700, toce_pot_vmean2000, convSpsu, rau0) are safely skipped without breaking the run.
- # If you apply this NEMO36_TO_42 dictionary in your generator script and run your test, let me know if all recovered CMIP7 ocean/sea-ice variables write cleanly or if any single variable needs a tweak.
-
-########################################################################
 
 NEMO36_TO_42_v4 = {
     # --- Sea ice (LIM3 -> SI3, field_def_nemo-ice.xml.j2) ---
@@ -176,4 +118,63 @@ NEMO36_TO_42_v4 = {
 }
 
 
-# In NEMO 4.2 (diaptr.f90:347), dia_ptr only runs when one of those diaptr fields (zomsf, sopht*, zotem, etc.) is enabled—and when it runs, NEMO calls iom_get (read_access="true") on XIOS fields defined in field_def_nemo-oce.xml.j2 (such as uoce_e3u_ave / voce_e3v_ave or toce_e3t_ave / soce_e3t_ave), which might require grid_ptr_T_2D instead of grid_znl_T_2D (notice earlier in your grep "basin", EC-Earth4's file_def_nemo-oce.xml.j2 lines 372–375 used grid_ref="grid_ptr_T_2D" on sophtvtr, sopstvtr, sophteiv, sopsteiv!)
+def map_and_adjust_nemo_36_to_42_legacy(field_elem):
+  fref = field_elem.attrib.get("field_ref")
+  if fref in NEMO36_TO_42_v4:
+    new_fref, new_expr, new_grid = NEMO36_TO_42_v4[fref]
+    field_elem.set("field_ref", new_fref)
+
+    if new_expr is not None:
+      field_elem.text = new_expr
+
+    if new_grid is not None:
+      if new_grid == "":
+        field_elem.attrib.pop("grid_ref", None)
+      else:
+        field_elem.set("grid_ref", new_grid)
+
+    if fref.endswith("max"):
+      field_elem.set("operation", "maximum")
+    elif fref.endswith("min"):
+      field_elem.set("operation", "minimum")
+
+  # Translate any remaining legacy NEMO 3.6 tokens inside inline expressions
+  # (e.g. @NCHL_E3T -> @NCHL_e3t, @GOC_E3T -> @GOC_e3t, sopht_vt_3bsn -> sophtvtr, $rau0 -> $rho0)
+  if field_elem.text and field_elem.text.strip():
+    field_elem.text = re.sub(
+        r"\b[a-zA-Z_][a-zA-Z0-9_]*\b",
+        lambda m: (
+            NEMO36_TO_42_v4[m.group(0)][0]
+            if m.group(0) in NEMO36_TO_42_v4
+            else m.group(0)
+        ),
+        field_elem.text,
+    )
+   #field_elem.text = field_elem.text.replace("rau0", "rho0")
+
+  return field_elem
+
+
+########################################################################
+
+ # Watch out for expressions like "sbs_e3tb / e3tb" or "toce_potb_e3tb / e3tb":
+ # Once sbs_e3tb -> sbs and toce_potb_e3tb -> sbt, they are already divided by thickness!
+
+########################################################################
+
+ #  Important note on sbs_e3tb and toce_potb_e3tb: In your old NEMO 3.6 ping file, those two almost certainly had an inline expression like sbs_e3tb / e3tb and toce_potb_e3tb / e3tb. Since NEMO 4.2's sbs and sbt are already bottom salinity and temperature (not thickness-weighted), clear .text = "" when replacing sbs_e3tb sbs and toce_potb_e3tb sbt!
+ #  Important note on NH_ice* / SH_ice*: Check whether those lines in your file_def had grid_ref="grid_time" (from our earlier check). In field_def_nemo-ice.xml.j2, NH_icearea, SH_icearea, etc. already inherit their scalar grid so omit grid_ref (or use grid_scalar) on those scalar lines rather than grid_time.
+
+
+ # 4 Quick Rules When Applying NEMO36_TO_42 in Your Script
+
+ # 1. sbs_e3tb and toce_potb_e3tb: Clear the inline division expression (.text = ""), because sbs and sbt are already divided by thickness.
+ # 2. bn2_e3t: Replace bn2_e3t with bn2 * e3t (or if your CMIP variable is obvfsq in s-2, simply field_ref="bn2" with .text = "").
+ # 3. mldr10_3max / mldr10_3min: Set operation="maximum" / operation="minimum" on the <field> tag when replacing with mldr10_3.
+ # 4. Global scalars (masstot, voltot, temptot, etc.) and NH_ice* / SH_ice*: Ensure they don't carry grid_ref="grid_time" (use grid_ref="grid_scalar" or omit grid_ref so they inherit it from field_def).
+ # 5. Keep your is_field_supported filter at the end so any leftover items without direct equivalents (toce_pot_vmean, toce_pot_vmean700, toce_pot_vmean2000, convSpsu, rau0) are safely skipped without breaking the run.
+ # If you apply this NEMO36_TO_42 dictionary in your generator script and run your test, let me know if all recovered CMIP7 ocean/sea-ice variables write cleanly or if any single variable needs a tweak.
+
+########################################################################
+
+ # In NEMO 4.2 (diaptr.f90:347), dia_ptr only runs when one of those diaptr fields (zomsf, sopht*, zotem, etc.) is enabled and when it runs, NEMO calls iom_get (read_access="true") on XIOS fields defined in field_def_nemo-oce.xml.j2 (such as uoce_e3u_ave / voce_e3v_ave or toce_e3t_ave / soce_e3t_ave), which might require grid_ptr_T_2D instead of grid_znl_T_2D (notice earlier in your grep "basin", EC-Earth4's file_def_nemo-oce.xml.j2 lines 372-375 used grid_ref="grid_ptr_T_2D" on sophtvtr, sopstvtr, sophteiv, sopsteiv!)
