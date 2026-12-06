@@ -216,3 +216,6 @@ NEMO36_TO_42_v4 = {
     "INTPPPHY2":               ("INTPPPHYD"           , None                            , "grid_T_vsum"    ),
     "GOC_E3T":                 ("GOC_e3t"             , None                            , None             ),
 }
+
+
+# In NEMO 4.2 (diaptr.f90:347), dia_ptr only runs when one of those diaptr fields (zomsf, sopht*, zotem, etc.) is enabled—and when it runs, NEMO calls iom_get (read_access="true") on XIOS fields defined in field_def_nemo-oce.xml.j2 (such as uoce_e3u_ave / voce_e3v_ave or toce_e3t_ave / soce_e3t_ave), which might require grid_ptr_T_2D instead of grid_znl_T_2D (notice earlier in your grep "basin", EC-Earth4's file_def_nemo-oce.xml.j2 lines 372–375 used grid_ref="grid_ptr_T_2D" on sophtvtr, sopstvtr, sophteiv, sopsteiv!)
