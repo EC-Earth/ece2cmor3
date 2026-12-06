@@ -178,3 +178,13 @@ def map_and_adjust_nemo_36_to_42_legacy(field_elem):
 ########################################################################
 
  # In NEMO 4.2 (diaptr.f90:347), dia_ptr only runs when one of those diaptr fields (zomsf, sopht*, zotem, etc.) is enabled and when it runs, NEMO calls iom_get (read_access="true") on XIOS fields defined in field_def_nemo-oce.xml.j2 (such as uoce_e3u_ave / voce_e3v_ave or toce_e3t_ave / soce_e3t_ave), which might require grid_ptr_T_2D instead of grid_znl_T_2D (notice earlier in your grep "basin", EC-Earth4's file_def_nemo-oce.xml.j2 lines 372-375 used grid_ref="grid_ptr_T_2D" on sophtvtr, sopstvtr, sophteiv, sopsteiv!)
+
+
+# Specifically, here is the verification of every other grid_ref in NEMO36_TO_42:
+# "grid_T_2D_inner" on sbs and sbt matches field_def_nemo-oce.xml.j2 lines 150 & 160 (grid_ref="grid_T_2D_inner").
+# "grid_W_3D" on bn2 standard 3D W-grid in field_def_nemo-oce.xml.j2.
+# "grid_T_vsum" on toce_vmean* and INTPP* matches field_def_nemo-oce.xml.j2 line 128 (grid_ref="grid_T_vsum") and field_def_nemo-pisces.xml.j2 lines 285-286 (grid_ref="grid_T_vsum").
+# "grid_scalar" on masstot, voltot, temptot, saltot, sshthster, sshsteric, ssttot, temptot_pot matches <field_group id="scalar" grid_ref="grid_scalar"> on line 805 of field_def_nemo-oce.xml.j2.
+# "grid_T_SFC" on PISCES *SFC variables matches grid_def_nemo.xml.j2 line 197 (<grid id="grid_T_SFC">).
+# "" (empty string) on NH_ice* / SH_ice* removes grid_time so they inherit directly from field_def_nemo-ice.xml.j2.
+# So grid_znl_* grid_ptr_* was the ONLY one where file_def_nemo-oce.xml.j2 differed from field_def_nemo-oce.xml.j2.
