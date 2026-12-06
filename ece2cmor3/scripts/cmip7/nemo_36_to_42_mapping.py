@@ -3,50 +3,6 @@
 #   - new_expr: None = keep existing expression; "" = clear expression; str = replace expression
 #   - new_grid_ref: None = keep existing grid_ref; "" = remove grid_ref (inherit from field_def); str = set grid_ref
 
-NEMO36_TO_42_v1 = {
-    # --- Sea ice (LIM3 -> SI3, field_def_nemo-ice.xml.j2) ---
-    "uice_mv":                 ("uice_cmip"           , None, None              ),
-    "vice_mv":                 ("vice_cmip"           , None, None              ),
-    "icevel_mv":               ("icevel_cmip"         , None, None              ),
-    "icesmass":                ("icemass_cmip"        , None, None              ),
-    "snomass":                 ("snwmass_cmip"        , None, None              ),
-    "snothic":                 ("snwthic_cmip"        , None, None              ),
-    "icestK":                  ("icettop_cmip"        , ""  , None              ), # Already in Kelvin in field_def
-    "icesntK":                 ("icetsni_cmip"        , ""  , None              ), # Already in Kelvin in field_def
-    "icehcneg":                ("icehc_cmip"          , None, None              ),
-    "isnhcneg":                ("snwhc_cmip"          , None, None              ),
-    "hfxconbo":                ("hfxcndbot_cmip"      , None, None              ),
-    "hfxconsu":                ("hfxcndtop_cmip"      , None, None              ),
-    "iceconc_cat_pct_mv":      ("iceconc_cat_pct_cmip", None, None              ),
-    "icethic_cat_mv":          ("icethic_cat_cmip"    , None, None              ),
-    "snowthic_cat_mv":         ("snwthic_cat_cmip"    , None, None              ),
-    # --- Sea-ice scalars (inherit grid from field_def; avoid grid_time) ---
-    "NH_sc_icearea":           ("NH_icearea"          , None, ""                ),
-    "SH_sc_icearea":           ("SH_icearea"          , None, ""                ),
-    "NH_sc_iceextt":           ("NH_iceextt"          , None, ""                ),
-    "SH_sc_iceextt":           ("SH_iceextt"          , None, ""                ),
-    "NH_sc_icevolu":           ("NH_icevolu"          , None, ""                ),
-    "SH_sc_icevolu":           ("SH_icevolu"          , None, ""                ),
-    # --- Ocean 2D / 3D (field_def_nemo-oce.xml.j2) ---
-    "sbs_e3tb":                ("sbs"                 , ""   , "grid_T_2D_inner"), # Already bottom salinity
-    "toce_potb_e3tb":          ("sbt"                 , ""   , "grid_T_2D_inner"), # Already bottom temp
-    "bn2_e3t":                 ("bn2"                 , "bn2", "grid_W_3D"      ), # Use "bn2 * e3t" if thickness-weighted is needed
-    "sst_pot2":                ("sst2"                , ""   , None             ), # Already sst * sst in field_def
-    "mldr10_3max":             ("mldr10_3"            , None , None             ), # Ensure operation="maximum" on tag
-    "mldr10_3min":             ("mldr10_3"            , None , None             ), # Ensure operation="minimum" on tag
-    "toce_pot_vmean300":       ("toce_vmean300"       , ""   , "grid_T_vsum"    ),
-    "uoce_e3u_vsum_e2u_cumul": ("uocetr_vsum_cumul"   , None , None             ),
-    # --- Ocean global scalars (grid_scalar replaces grid_time) ---
-    "scmastot":                ("masstot"             , None , "grid_scalar"    ),
-    "scvoltot":                ("voltot"              , None , "grid_scalar"    ),
-    "sctemtot":                ("temptot"             , None , "grid_scalar"    ),
-    "scsaltot":                ("saltot"              , None , "grid_scalar"    ),
-    "scsshtst":                ("sshthster"           , None , "grid_scalar"    ),
-    "scssstot":                ("sshsteric"           , None , "grid_scalar"    ),
-    "scssttot":                ("ssttot"              , None , "grid_scalar"    ),
-    "sctemtotpot":             ("temptot_pot"         , None , "grid_scalar"    ),
-}
-
 
 import re
 
