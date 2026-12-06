@@ -83,7 +83,7 @@ def map_and_adjust_nemo_36_to_42_legacy(field_elem):
         ),
         field_elem.text,
     )
-    field_elem.text = field_elem.text.replace("rau0", "rho0")
+   #field_elem.text = field_elem.text.replace("rau0", "rho0")
 
   return field_elem
 
@@ -215,6 +215,8 @@ NEMO36_TO_42_v4 = {
     "INTPPPHY":                ("INTPPPHYN"           , None                            , "grid_T_vsum"    ),
     "INTPPPHY2":               ("INTPPPHYD"           , None                            , "grid_T_vsum"    ),
     "GOC_E3T":                 ("GOC_e3t"             , None                            , None             ),
+    # Physical constant variables:
+    "rau0":                    ("rho0"                , None                            , None             ),
 }
 
 
