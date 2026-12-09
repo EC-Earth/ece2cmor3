@@ -119,7 +119,8 @@ def add_dimension(var_cube, coordinates_file, dim, dim_standard_name):
                          cell_bounds=var_cube.coord(dim_standard_name).bounds,          \
                          units      =dimension_attribute(coordinates_file, dim, 'units'))
     elif dim in ['vegtype']:
-     cmordim = cmor.axis(dim, \
+     # change 20261208 to 'modelvegtype'
+     cmordim = cmor.axis('modelvegtype', \
                          coord_vals = var_cube.coord(dimensions=1).points, \
                          units      = dimension_attribute(coordinates_file, dim, 'units'))
     elif dim in ['olevel']:
