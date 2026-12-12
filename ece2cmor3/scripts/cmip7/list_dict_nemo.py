@@ -7461,7 +7461,7 @@ nemo_dict = {
                                               },
                                 }
                        },
- 'grid_ptr_T_2D'     : {
+ 'ptr_T_2D'          : {
                         'fx'  : {
                                  'ocean'    : {
                                                'glb' : [], # Global
@@ -7927,7 +7927,7 @@ nemo_dict = {
                                               },
                                 }
                        },
- 'grid_ptr_W_3D'     : {
+ 'ptr_W_3D'          : {
                         'fx'  : {
                                  'ocean'    : {
                                                'glb' : [], # Global
@@ -8393,7 +8393,7 @@ nemo_dict = {
                                               },
                                 }
                        },
- 'grid_ptr_T_3D'     : {
+ 'ptr_T_3D'          : {
                         'fx'  : {
                                  'ocean'    : {
                                                'glb' : [], # Global
