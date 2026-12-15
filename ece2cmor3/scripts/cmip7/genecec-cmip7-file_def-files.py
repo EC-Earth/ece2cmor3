@@ -611,24 +611,24 @@ if len(sys.argv) == 2:
 
   print()
   # Write the NEMO file_def XML file with all the id's:
-  ecearth_nemo_file_def_file = write_xml_file_opening(ece4_file_def_filename_nemo)
+  ecearth_nemo_file_def_file = write_xml_file_opening(ece4_file_def_filename_nemo, 'nemo')
   write_xml_file_group(ecearth_nemo_file_def_file, 'id_file_group_ocean'     , nemo_dict, verbosity_level > 0)
   write_xml_file_closing(ecearth_nemo_file_def_file)
 
   print()
   # Write the OIFS file_def XML file with all the id's:
-  ecearth_oifs_file_def_file = write_xml_file_opening(ece4_file_def_filename_oifs)
+  ecearth_oifs_file_def_file = write_xml_file_opening(ece4_file_def_filename_oifs, 'oifs')
   write_xml_file_group(ecearth_oifs_file_def_file, 'id_file_group_atmosphere', oifs_dict, verbosity_level > 0)
   write_xml_file_closing(ecearth_oifs_file_def_file)
 
   print()
   # Write the M7 file_def XML file with all the id's:
-  ecearth_m7_file_def_file = write_xml_file_opening(ece4_file_def_filename_m7)
+  ecearth_m7_file_def_file = write_xml_file_opening(ece4_file_def_filename_m7, 'oifs')
   write_xml_file_group(ecearth_m7_file_def_file,   'id_file_group_atmosphere', m7_dict  , verbosity_level > 0)
   write_xml_file_closing(ecearth_m7_file_def_file)
 
   # In case we would prefer to have one XML file_def file for ECE4 (NEMO + OIFS + M7):
-  ecearth_file_def_file = write_xml_file_opening(ece4_file_def_filename_all)
+  ecearth_file_def_file = write_xml_file_opening(ece4_file_def_filename_all, 'ece')
   write_xml_file_group(ecearth_file_def_file     , 'id_file_group_ocean'     , nemo_dict, False)
   write_xml_file_group(ecearth_file_def_file     , 'id_file_group_atmosphere', oifs_dict, False)
   write_xml_file_group(ecearth_file_def_file     , 'id_file_group_aerosol'   , m7_dict  , False)
