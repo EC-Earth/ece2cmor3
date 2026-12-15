@@ -79,7 +79,23 @@ def write_xml_file_group(file_def_file, id_file_group, model_dict, verbose):
 def map_to_xios_freq(frequency):
     # Those frequency strings which differ in XIOS from CMIP7 are mapped:
     if   frequency == 'fx':
-         frequency =  'once'
+         frequency =  '1y'   # in combination with operation='once'
+    elif frequency == 'subhrPt':
+         frequency =  '15mi'
+    elif frequency == '1hr':
+         frequency =  '1h'
+    elif frequency == '3hr':
+         frequency =  '3h'
+    elif frequency == '6hr':
+         frequency =  '6h'
+    elif frequency == '1hrPt':
+         frequency =  '1h'
+    elif frequency == '3hrPt':
+         frequency =  '3h'
+    elif frequency == '6hrPt':
+         frequency =  '6h'
+    elif frequency == '1hrCM':
+         frequency =  '1h'
     elif frequency == 'day':
          frequency =  '1d'
     elif frequency == 'mon':
