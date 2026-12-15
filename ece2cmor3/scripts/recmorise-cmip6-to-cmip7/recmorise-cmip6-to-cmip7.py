@@ -27,6 +27,7 @@ from importlib.metadata import version
 from os.path import expanduser
 from pathlib import Path
 
+import xarray as xr
 error_message   = '\n Error:'                                  #        error   message
 warning_message =   ' Warning:'                                #        warning message
 error_message   = '\n \033[91m' + 'Error:'   + '\033[0m'       # Red    error   message
@@ -118,7 +119,8 @@ def add_dimension(var_cube, coordinates_file, dim, dim_standard_name):
                          cell_bounds=var_cube.coord(dim_standard_name).bounds,          \
                          units      =dimension_attribute(coordinates_file, dim, 'units'))
     elif dim in ['vegtype']:
-     cmordim = cmor.axis(dim, \
+     # change 20261208 to 'modelvegtype'
+     cmordim = cmor.axis('modelvegtype', \
                          coord_vals = var_cube.coord(dimensions=1).points, \
                          units      = dimension_attribute(coordinates_file, dim, 'units'))
     elif dim in ['olevel']:
@@ -772,6 +774,28 @@ def main():
         if verbose:
             print('\n View result with:\n  ncview {}\n'.format(fname))
 
+
+        # Fix lon/lat bnds for co2box model
+        if branded_variable_name == 'co2_tavg-h2m-hxy-u':
+            print('\n Fix lon/lat bounds in {}\n'.format(fname))
+            x = xr.open_mfdataset(fname)
+            x.lat_bnds[0,:] = [-90,90]
+            x.lon_bnds[0,:] = [-180,180]
+
+            for d in x.coords:
+                x[d].encoding['_FillValue'] = None
+                try:
+                    db = x[d].bounds
+                    x[db].encoding['_FillValue'] = None
+                except:
+                    pass
+
+            x.to_netcdf(fname+'-fixbnds')
+            x.close()
+            os.rename(fname+'-fixbnds',fname)
+
+
+        # 
         time_label = re.sub(r'.*_', '', fname).replace('.nc', '')
         variable_file_label = variable_file_label + '-' + time_label
 
