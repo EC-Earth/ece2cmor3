@@ -848,11 +848,13 @@ if len(sys.argv) == 2:
   # Writing the LPJG .ins congiguration file for the specified data request:
   write_lpjg_ins_file(ece4_lpjg_ins_filename, list_of_lpjg_ins_lines)
 
-  # Test the XML syntax by loading these XML file_def files:
-  root_ece_file_def_nemo = root_of_xml_file(ece4_file_def_filename_nemo, 'file_def')
-  root_ece_file_def_oifs = root_of_xml_file(ece4_file_def_filename_oifs, 'file_def')
-  root_ece_file_def_m7   = root_of_xml_file(ece4_file_def_filename_m7  , 'file_def')
-  root_ece_file_def_all  = root_of_xml_file(ece4_file_def_filename_all , 'file_def')
+  # Deactivate because the jinja syntax (if-blocks) cause an error as long the jinja is not rendered to pure XML:
+  if False:
+   # Test the XML syntax by loading these XML file_def files:
+   root_ece_file_def_nemo = root_of_xml_file(ece4_file_def_filename_nemo, 'file_def')
+   root_ece_file_def_oifs = root_of_xml_file(ece4_file_def_filename_oifs, 'file_def')
+   root_ece_file_def_m7   = root_of_xml_file(ece4_file_def_filename_m7  , 'file_def')
+   root_ece_file_def_all  = root_of_xml_file(ece4_file_def_filename_all , 'file_def')
 
   # Print the warning messages for fields which are not in the fd file:
   if show_warnings:
