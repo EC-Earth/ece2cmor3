@@ -303,7 +303,16 @@ def add_xml_line_to_selected_group(cmip7_element, field_id, list_cluster, messag
                cmip7_element.get('dimensions') == 'longitude latitude time osurf'     or \
                cmip7_element.get('dimensions') == 'longitude latitude iceband time'   or \
                'longitude latitude time olayer' in cmip7_element.get('dimensions')       :
-                 grid = 'T_2D'
+             ##  grid = 'T_2D'
+                if   field_id[0] == 'u':
+                      grid = 'U_2D'
+                      print(' Inform: in olevel determination the grid_ref="U_2D" is set for {}'.format(field_id))
+                elif field_id[0] == 'v':
+                      grid = 'V_2D'
+                      print(' Inform: in olevel determination the grid_ref="V_2D" is set for {}'.format(field_id))
+                else:
+                      grid = 'T_2D'
+                     #print(' Inform: in olevel determination the grid_ref="T_2D" is set for {}'.format(field_id))
           elif cmip7_element.get('dimensions') == 'longitude latitude olevel time':
                 if   field_id[0] == 'u':
                       grid = 'U_3D'
