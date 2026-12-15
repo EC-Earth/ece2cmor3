@@ -87,12 +87,12 @@ def main():
   def write_xml_file_opening(xml_file_filename):
       xml_file = open(xml_file_filename, 'w')
       xml_file.write('<?xml version="1.0"?>\n\n')
-      xml_file.write('<field_definition>\n')
-      xml_file.write('  <field_group id="all_atm_cmip7" default_value="1e20" chunking_blocksize_target="3.0">\n')
+      xml_file.write('<field_definition default_value="1e20" prec="4", chunking_blocksize_target="4.0">\n')
+    ##xml_file.write('  <field_group id="all_atm_cmip7">\n')
       return xml_file
 
   def write_xml_file_closing(xml_file):
-      xml_file.write('   </field_group>\n')
+    ##xml_file.write('   </field_group>\n')
       xml_file.write('</field_definition>\n')
       xml_file.close()
       return
