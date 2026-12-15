@@ -60,6 +60,9 @@ def write_xml_file_opening(xml_file_filename, component):
     # To create uuid's automatically by XIOS3, add: uuid_name="tracking_id" uuid_format="hdl:21.14100/%uuid%" for direct cmorisation (one var per file)
     return xml_file
 
+def write_xml_variable(xml_file, attribute_name, attribute_value):
+    xml_file.write('     <variable name={:25}> {:<25} </variable>\n'.format('"' + attribute_name + '"', attribute_value))
+
 def write_xml_file_group_opening(xml_file, file_group_id):
     xml_file.write('  <file_group id="' + file_group_id + '" default_value="1e20" chunking_blocksize_target="3.0">\n')
 
