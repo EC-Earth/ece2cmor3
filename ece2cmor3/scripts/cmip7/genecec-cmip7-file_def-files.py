@@ -187,6 +187,7 @@ def generate_xml_line_for_variable(cmip7_element, field_id, verbosity):
      element_fd = None
 
     operation_based_on_branding = determine_operation_value(cmip7_element)
+
     if operation != operation_based_on_branding:
      # Filtering out the inherited cases which have an empty string:
      if operation != '':
@@ -358,6 +359,7 @@ def add_xml_line_to_selected_group(cmip7_element, field_id, list_cluster, messag
        grid = element_fd.get('grid_ref').replace('grid_', '')
       else:
        grid = 'other'
+
     elif model_component == 'ifs' or \
          model_component == 'tm5'    :
     #if element_fd == None:
