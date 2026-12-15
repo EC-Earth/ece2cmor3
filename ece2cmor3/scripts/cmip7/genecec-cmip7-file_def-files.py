@@ -602,6 +602,10 @@ def add_xml_line_to_selected_group(cmip7_element, field_id, list_cluster, messag
                          cmip7_element.get('priority')                         , \
                          cmip7_element.get('status')                           , \
                          cmip7_element.get('cmip7_compound_name')))
+
+          # Intervention in order to set the empty grid_ref's. Maybe there is a better way to implement this.
+          xml_line = xml_line.replace('grid_ref=""         ', 'grid_ref="grid_{}"'.format(grid))
+
      else:
       if element_fd.get('grid_ref'):
        grid = element_fd.get('grid_ref').replace('grid_', '')
