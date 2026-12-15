@@ -70,6 +70,10 @@ def write_xml_file_closing(xml_file):
     return
 
 def write_xml_file_group(file_def_file, id_file_group, model_dict, verbose):
+    # ii corresponds with: grid
+    # jj corresponds with: frequency
+    # mm corresponds with: realm
+    # kk corresponds with: region
     write_xml_file_group_opening(file_def_file, id_file_group)
     for ii in model_dict:
      for jj in model_dict[ii]:
