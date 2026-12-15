@@ -262,9 +262,110 @@ def generate_xml_line_for_variable(cmip7_element, field_id, verbosity):
      # Give preference to the operation value from the CMIP7 branding:
      operation = operation_based_on_branding
 
+    if True:
+     # Omit all non set attributes:
+     attribute_grid        = 'grid_ref="'    + grid_ref    + '"'
+     attribute_operation   = 'operation="'   + operation   + '"'
+     attribute_freq_op     = 'freq_op="'     + freq_op     + '"'
+     attribute_freq_offset = 'freq_offset="' + freq_offset + '"'
+    #if grid_ref    == '': attribute_grid        = ''
+     if operation   == '': attribute_operation   = ''
+     if freq_op     == '': attribute_freq_op     = ''
+     if freq_offset == '': attribute_freq_offset = ''
+
     xml_line = ('      <field  enabled="True" '\
                              ' field_ref={:25}' \
+                             ' {:29}' \
+                          ###' units={:20}' \
+                             ' unit={:20}' \
+                             ' {:20}' \
+                             ' {:28}' \
+                             ' {:32}' \
+                             ' name={:55}' \
+                             ' long_name={:132}' \
+                             ' standard_name={:160}' \
+#               ' > {:81}</field>'.format( \
+                ' > {:81}</field>  <!-- ' \
                              ' priority={:10}' \
+                            #' modeling_realm={:33}' \
+                            #' region={:12}' \
+                            #' frequency={:12}' \
+                             ' dimensions={:45}' \
+                             ' branding_suffix={:25}' \
+                             ' cmip6_table={:14}' \
+                             ' physical_parameter_name={:28}' \
+                             ' ifs_shortname={:13}' \
+                             ' varname_code={:25}' \
+                ' -->'.format( \
+                '"' +                    field_id                  + '"', \
+                attribute_grid                                          , \
+                '"' + cmip7_element.get('units'                  ) + '"', \
+                attribute_operation                                     , \
+                attribute_freq_op                                       , \
+                attribute_freq_offset                                   , \
+                '"' + cmip7_element.get('cmip7_compound_name'    ) + '"', \
+                '"' + cmip7_element.get('long_name'              ) + '"', \
+                '"' + cmip7_element.get('standard_name'          ) + '"', \
+                ' ' +                    expression                + ' ', \
+                '"' + cmip7_element.get('priority'               ) + '"', \
+               #'"' + cmip7_element.get('modeling_realm'         ) + '"', \
+               #'"' + cmip7_element.get('region'                 ) + '"', \
+               #'"' + cmip7_element.get('frequency'              ) + '"', \
+                '"' + cmip7_element.get('dimensions'             ) + '"', \
+                '"' + cmip7_element.get('branding_suffix'        ) + '"', \
+                '"' + cmip7_element.get('cmip6_table'            ) + '"', \
+                '"' + cmip7_element.get('physical_parameter_name') + '"', \
+                '"' + cmip7_element.get('ifs_shortname'          ) + '"', \
+                '"' + cmip7_element.get('varname_code'           ) + '"') \
+               )
+    return element_fd, xml_line
+
+
+
+def generate_xml_line_for_variable_previous(cmip7_element, field_id, verbosity):
+    if cmip7_element.get('expression'):
+     if cmip7_element.get('expression') != 'None':
+      expression = cmip7_element.get('expression').replace('&','&amp;').replace('<','&lt;')
+     else:
+      expression = ''
+    else:
+     expression = ''
+
+    # Taking the grid_ref, freq_op, freq_offset and operation from the ECE4 inherited field_def file if available:
+    grid_ref    = ''
+    operation   = ''
+    freq_op     = ''
+    freq_offset = ''
+    # Set first the xpath search for iterating through the field_def file:
+    xpath_expression_fd = './/field[@id="' + field_id + '"]'
+    match_fd = 0
+    for element_fd in root_ece_field_def.findall(xpath_expression_fd):
+     if element_fd.get('grid_ref'   ): grid_ref    = element_fd.get('grid_ref')
+     if element_fd.get('freq_op'    ): freq_op     = element_fd.get('freq_op')
+     if element_fd.get('freq_offset'): freq_offset = element_fd.get('freq_offset')
+     if element_fd.get('operation'  ): operation   = element_fd.get('operation')
+     match_fd += 1
+     if verbosity >= 2: print(' A  fd match for {:25} with i = {}'.format(field_id, match_fd))
+    if match_fd == 0:
+     if verbosity >= 1: print(' No fd match for {:25} with i = {}'.format(field_id, match_fd))
+     # Initialisation required because this variable is a returned function argument.
+     element_fd = None
+
+    operation_based_on_branding = determine_operation_value(cmip7_element)
+    if operation != operation_based_on_branding:
+     # Filtering out the inherited cases which have an empty string:
+     if operation != '':
+      message = ' Warning: The inherited operation differs from the branding one: {:8} -vs- {:8} for {:23} for {}'.format( \
+                   operation, \
+                   operation_based_on_branding, \
+                   field_id, \
+                   cmip7_element.get('cmip7_compound_name'))
+      message_list_of_operation_comparsion.append(message)
+     # Give preference to the operation value from the CMIP7 branding:
+     operation = operation_based_on_branding
+
+    xml_line = ('      <field  enabled="True" '\
+                             ' field_ref={:25}' \
                              ' grid_ref={:20}' \
                           ###' units={:20}' \
                              ' unit={:20}' \
@@ -274,18 +375,20 @@ def generate_xml_line_for_variable(cmip7_element, field_id, verbosity):
                              ' name={:55}' \
                              ' long_name={:132}' \
                              ' standard_name={:160}' \
-                             ' modeling_realm={:33}' \
-                             ' region={:12}' \
-                             ' frequency={:12}' \
+#               ' > {:81}</field>'.format( \
+                ' > {:81}</field>  <!-- ' \
+                             ' priority={:10}' \
+                            #' modeling_realm={:33}' \
+                            #' region={:12}' \
+                            #' frequency={:12}' \
                              ' dimensions={:45}' \
                              ' branding_suffix={:25}' \
                              ' cmip6_table={:14}' \
                              ' physical_parameter_name={:28}' \
                              ' ifs_shortname={:13}' \
                              ' varname_code={:25}' \
-                ' > {:81}</field>'.format( \
+                ' -->'.format( \
                 '"' +                    field_id                  + '"', \
-                '"' + cmip7_element.get('priority'               ) + '"', \
                 '"' + grid_ref                                     + '"', \
                 '"' + cmip7_element.get('units'                  ) + '"', \
                 '"' + operation                                    + '"', \
@@ -294,16 +397,17 @@ def generate_xml_line_for_variable(cmip7_element, field_id, verbosity):
                 '"' + cmip7_element.get('cmip7_compound_name'    ) + '"', \
                 '"' + cmip7_element.get('long_name'              ) + '"', \
                 '"' + cmip7_element.get('standard_name'          ) + '"', \
-                '"' + cmip7_element.get('modeling_realm'         ) + '"', \
-                '"' + cmip7_element.get('region'                 ) + '"', \
-                '"' + cmip7_element.get('frequency'              ) + '"', \
+                ' ' +                    expression                + ' ', \
+                '"' + cmip7_element.get('priority'               ) + '"', \
+               #'"' + cmip7_element.get('modeling_realm'         ) + '"', \
+               #'"' + cmip7_element.get('region'                 ) + '"', \
+               #'"' + cmip7_element.get('frequency'              ) + '"', \
                 '"' + cmip7_element.get('dimensions'             ) + '"', \
                 '"' + cmip7_element.get('branding_suffix'        ) + '"', \
                 '"' + cmip7_element.get('cmip6_table'            ) + '"', \
                 '"' + cmip7_element.get('physical_parameter_name') + '"', \
                 '"' + cmip7_element.get('ifs_shortname'          ) + '"', \
-                '"' + cmip7_element.get('varname_code'           ) + '"', \
-                ' ' +                    expression                + ' ') \
+                '"' + cmip7_element.get('varname_code'           ) + '"') \
                )
     return element_fd, xml_line
 
