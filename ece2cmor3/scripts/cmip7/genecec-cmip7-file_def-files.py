@@ -497,6 +497,20 @@ def generate_xml_line_for_variable_previous(cmip7_element, field_id, verbosity):
 # a lacking grid_ref definition (see the warning list). In case of a non earlier catched
 # frequency or region, another warning will be given.
 def add_xml_line_to_selected_group(cmip7_element, field_id, list_cluster, message_list):
+   if field_id in ['uocetr_vsum_cumul']:
+    print(' Warning: Due to implemtation issues {:20} is not included in the output'.format(field_id))
+   elif field_id in ['botpres'] and cmip7_element.get('physical_parameter_name') == 'pso':
+     print(' Warning: Due to implemtation issues {:20} is not included in the output'.format(field_id))
+## elif field_id in exclude_40_field_refs:
+##  # For now leaving out the 40 vars:
+##  print(' Warning: Due to implemtation issues {} is not included in the output'.format(field_id))
+  #elif field_id in ['sophtvtr', 'sophteiv', 'sophtove', 'sophtove', 'sopstvtr', 'sopstove', 'sopstove', 'zomsf']:
+  # # For now leaving out the diaptr ptr variables:
+  # print(' Warning: Due to implemtation issues {} is not included in the output'.format(field_id))
+  #elif field_id in ['sshthster']: # sshsteric
+  # # For now leaving out the sali_ref_clim_monthly.nc (woa13-levitus-L75.nc) variables:
+  # print(' Warning: Due to implemtation issues {} is not included in the output'.format(field_id))
+   else:
     # Mapping of legacy basin diagnostics to NEMO 4.2, i.e. the XIOS field_ref and grid_ref:
     legacy_basin_diagnostics_map = {
       # 1. Total Transports (Note the structural name change to vtr)
