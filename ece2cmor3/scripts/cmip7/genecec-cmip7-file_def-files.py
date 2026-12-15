@@ -74,11 +74,15 @@ def write_xml_file_group(file_def_file, id_file_group, model_dict, verbose):
     for ii in model_dict:
      for jj in model_dict[ii]:
       for mm in model_dict[ii][jj]:
-       for kk in model_dict[ii][jj][mm]:
-        if model_dict[ii][jj][mm][kk] != []:
-         # Write the non empty lists:
-         if verbose: print(' {:12} {:8} {:8} {:9} {}'.format(ii, jj, mm, kk, len(model_dict[ii][jj][mm][kk])))
-         write_file_group_body_to_xml_file(file_def_file, ii, jj, mm, kk, model_dict[ii][jj][mm][kk])
+       if mm == 'ocnBgchem':
+        # Deselecting the PISCES variables currently.
+        pass
+       else:
+        for kk in model_dict[ii][jj][mm]:
+         if model_dict[ii][jj][mm][kk] != []:
+          # Write the non empty lists:
+          if verbose: print(' {:18} {:8} {:9} {:9} {}'.format(ii, jj, mm, kk, len(model_dict[ii][jj][mm][kk])))
+          write_file_group_body_to_xml_file(file_def_file, ii, jj, mm, kk, model_dict[ii][jj][mm][kk])
     write_xml_file_group_closing(file_def_file)
     return
 
