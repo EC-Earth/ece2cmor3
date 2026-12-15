@@ -50,11 +50,14 @@ def root_of_xml_file(xml_file_name, file_description, verbose=False):
     tree_xml_file = ET.parse(xml_file_name)
     return tree_xml_file.getroot()
 
-def write_xml_file_opening(xml_file_filename):
+def write_xml_file_opening(xml_file_filename, component):
     Path(xml_file_filename).parent.mkdir(parents=True, exist_ok=True) # Ensure the dir and subdirs are created
     xml_file = open(xml_file_filename, 'w')
     xml_file.write('<?xml version="1.0"?>\n\n')
-    xml_file.write('<file_definition min_digits="4" name="@expname@_@freq@_@startdate@_@enddate@" sync_freq="1d" type="one_file">\n')
+   #xml_file.write('<file_definition min_digits="4" name="@expname@_@freq@_@startdate@_@enddate@" sync_freq="1d" type="one_file">\n')
+    xml_file.write('<file_definition name="output/{}/{{{{experiment.id}}}}" compression_level="1" sync_freq="1mo" type="one_file" min_digits="4" format="netcdf4" par_access="collective">\n'.format(component))
+    # compression_level="1" => compression_level="{{{{model_config.xios.compression_level}}}}"
+    # To create uuid's automatically by XIOS3, add: uuid_name="tracking_id" uuid_format="hdl:21.14100/%uuid%" for direct cmorisation (one var per file)
     return xml_file
 
 def write_xml_file_group_opening(xml_file, file_group_id):
