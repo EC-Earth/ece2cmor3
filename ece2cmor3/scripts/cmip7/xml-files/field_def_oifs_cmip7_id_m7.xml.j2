@@ -1,7 +1,6 @@
 <?xml version="1.0"?>
 
-<field_definition>
-  <field_group id="all_atm_cmip7" default_value="1e20" chunking_blocksize_target="3.0">
+<field_definition default_value="1e20" prec="4", chunking_blocksize_target="4.0">
     <field_group id="oifs_cmip7_lon_lat" grid_ref="reduced_sfc">
     </field_group>
     <field_group id="oifs_cmip7_lon_lat_time_tavg" grid_ref="reduced_sfc">
@@ -123,5 +122,4 @@
       <field  id="M7_no_088"               priority="High"     units="1"                  dimensions="longitude latitude time lambda550nm"         operation="average"  branding_suffix="tavg-u-hxy-u"            cmip7_compound_name="aerosol.od550ss.tavg-u-hxy-u.mon.glb"                  long_name="Sea-Salt Aerosol Optical Depth at 550nm"                                                                                            standard_name="atmosphere_optical_thickness_due_to_sea_salt_ambient_aerosol_particles"                                                                                         modeling_realm="aerosol"                         region="glb"        frequency="mon"        cmip6_table="AERmon"       physical_parameter_name="od550ss"                    >                                                                </field>
       <field  id="M7_no_103"               priority="High"     units="mol m-3"            dimensions="longitude latitude olevel time"              operation="average"  branding_suffix="tavg-ol-hxy-sea"         cmip7_compound_name="ocnBgchem.no3.tavg-ol-hxy-sea.mon.glb"                 long_name="Dissolved Nitrate Concentration"                                                                                                    standard_name="mole_concentration_of_nitrate_in_sea_water"                                                                                                                     modeling_realm="ocnBgchem"                       region="glb"        frequency="mon"        cmip6_table="Omon"         physical_parameter_name="no3"                        >                                                                </field>
     </field_group>
-   </field_group>
 </field_definition>
