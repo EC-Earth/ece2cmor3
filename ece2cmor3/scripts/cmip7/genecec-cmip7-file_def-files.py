@@ -261,6 +261,9 @@ def generate_xml_line_for_variable(cmip7_element, field_id, verbosity):
       message_list_of_operation_comparsion.append(message)
      # Give preference to the operation value from the CMIP7 branding:
      operation = operation_based_on_branding
+    # Set a special case (overrule):
+    if field_id in ['uocetr_vsum_cumul']:
+     operation = 'instant'
 
     if True:
      # Omit all non set attributes:
