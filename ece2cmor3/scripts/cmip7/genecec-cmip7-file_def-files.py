@@ -111,7 +111,8 @@ def write_file_group_body_to_xml_file(xml_file, grid, output_freq, realm, region
     if len(list_with_xml_lines_of_group) != 0:
     #if region == 's30': region = '30S-90S'
      if region == 's30': region = '30Sto90S'
-     group_id  = grid.strip() + '_' + output_freq.strip() + '_' + realm.strip() + '_' + region.strip()
+    #group_id  = grid.strip() + '_' + output_freq.strip() + '_' + realm.strip() + '_' + region.strip()
+     group_id  = realm.strip() + '_' + grid.strip() + '_' + output_freq.strip() + '_' + region.strip()
      xios_freq = map_to_xios_freq(output_freq.strip())
      xml_file.write('    <file id="group_{}" name_suffix="_{}" output_freq="{}" grid_ref="grid_{}" realm="{}" region="{}">\n'.format(group_id, group_id, xios_freq, grid, realm, region.replace('to', '-')))
      for xml_line in list_with_xml_lines_of_group:
