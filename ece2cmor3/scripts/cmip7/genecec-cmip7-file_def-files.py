@@ -203,7 +203,8 @@ def generate_xml_line_for_variable(cmip7_element, field_id, verbosity):
                              ' field_ref={:25}' \
                              ' priority={:10}' \
                              ' grid_ref={:20}' \
-                             ' units={:20}' \
+                          ###' units={:20}' \
+                             ' unit={:20}' \
                              ' operation={:10}' \
                              ' freq_op={:20}' \
                              ' freq_offset={:20}' \
