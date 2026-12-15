@@ -320,7 +320,8 @@ def add_xml_line_to_selected_group(cmip7_element, field_id, list_cluster, messag
           elif cmip7_element.get('dimensions') == 'time':
                  grid = 'time'
           elif field_id in legacy_basin_diagnostics_map:
-                 # This needs a fix higher up, there where the ECE4 field_def file is created.
+                #print(' CATCH')
+                 # This needs an upstream fix, there where the ECE4 field_def file is created.
                  grid = legacy_basin_diagnostics_map[field_id]['grid_ref']
                  xml_line = xml_line.replace(field_id, legacy_basin_diagnostics_map[field_id]['field_ref'])
                  # Adhoc fix of alignment:
