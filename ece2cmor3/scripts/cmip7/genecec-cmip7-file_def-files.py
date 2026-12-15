@@ -219,6 +219,85 @@ def determine_operation_value(element):
    operation = 'unknown'
   return operation
 
+
+
+templates_xios_path = '~/ec-earth/ecearth4/scripts/runtime/templates/xios/'
+field_def_paths = [templates_xios_path + 'field_def_nemo-oce.xml.j2'      , \
+                   templates_xios_path + 'field_def_nemo-ice.xml.j2'      , \
+                   templates_xios_path + 'field_def_nemo-pisces.xml.j2'   , \
+                   templates_xios_path + 'field_def_nemo-innerttrc.xml.j2', \
+                   templates_xios_path + 'field_def_oifs_raw.xml.j2'      , \
+                   templates_xios_path + 'field_def_oifs_noncmip6.xml.j2' , \
+                   templates_xios_path + 'field_def_oifs_cmip6.xml.j2'    , \
+                   templates_xios_path + 'context_nemo.xml.j2'              \
+                  ]
+
+grid_def_paths = [templates_xios_path + 'grid_def_nemo.xml.j2']
+
+
+def load_valid_xios_ids_0(field_def_paths):
+  valid_ids = set()
+  for path in field_def_paths:
+    root = ET.parse(os.path.expanduser(path)).getroot()
+    for tag in ("field", "variable"):
+      for elem in root.iter(tag):
+        if "id" in elem.attrib:
+          valid_ids.add(elem.attrib["id"])
+  return valid_ids
+
+def load_valid_xios_ids(xml_paths, tags=("field", "variable")):
+  valid_ids = set()
+  for path in xml_paths:
+    root = ET.parse(os.path.expanduser(path)).getroot()
+    for tag in tags:
+      for elem in root.iter(tag):
+        if "id" in elem.attrib:
+          valid_ids.add(elem.attrib["id"].strip())
+  return valid_ids
+
+def is_field_supported(fref, grid_ref, expression, valid_id_list, valid_grid_list):
+  # 1a. Check wheter the field_ref exists in the list of valid ids of the field_def files
+  if fref and fref not in valid_id_list:
+   print(' Omit-case-A {:18} because the field_def files do not contain this referenced ID.'.format(str(fref)))
+   return False
+  # 1b. Check wheter the grid_ref exists in the list of valid ids of the grid_def files
+  if grid_ref and grid_ref not in valid_grid_list:
+   print(' Omit-case-C {:18} because the grid_def files do not contain this grid ID: {}'.format(str(fref), grid_ref))
+   return False
+  # 1c. Exclude the variable basins with grid_ref="grid_basin"
+  if fref == 'basins':
+   print(' Omit-case-D {:18} because the grid_basin ID does not exist: {}'.format(str(fref), grid_ref))
+   return False
+  # 2. Check whether the variables inside an inline expressions (e.g. "100 - this" or "varA / varB")
+  # exist in the field_def files
+  if expression != 'None':
+   if expression.strip() != '':
+    tokens = set(re.findall(r"\b[a-zA-Z_][a-zA-Z0-9_]*\b", expression))
+    # Exclude XIOS keywords/math functions
+    reserved = {
+        "this",
+        "sqrt",
+        "exp",
+        "log",
+        "log10",
+        "abs",
+        "sin",
+        "cos",
+        "tan",
+        "min",
+        "max",
+       #"convSpsu",
+       #"rho0",
+    }
+    if not (tokens - reserved).issubset(valid_id_list):
+     print(' Omit-case-B {:18} because the field_def files do not contain a referenced ID in its expression: {}.'.format(str(fref), expression.strip()))
+     return False
+  return True
+
+
+
+
+
 def generate_xml_line_for_variable(cmip7_element, field_id, verbosity):
     if cmip7_element.get('expression'):
      if cmip7_element.get('expression') != 'None':
