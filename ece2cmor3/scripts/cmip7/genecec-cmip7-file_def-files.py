@@ -64,7 +64,30 @@ def write_xml_variable(xml_file, attribute_name, attribute_value):
     xml_file.write('     <variable name={:25}> {:<25} </variable>\n'.format('"' + attribute_name + '"', attribute_value))
 
 def write_xml_file_group_opening(xml_file, file_group_id):
-    xml_file.write('  <file_group id="' + file_group_id + '" default_value="1e20" chunking_blocksize_target="3.0">\n')
+    xml_file.write('  <file_group id="{}">\n'.format(file_group_id))
+    # Write global attributes via XIOS3 variables in XIOS3 variable_groups:
+    xml_file.write('    <variable_group type="string">\n')
+    write_xml_variable(xml_file, 'Conventions', 'CF-1.11 CMIP-7.0'         )
+    write_xml_variable(xml_file, 'mip_era'    , 'CMIP7'                    )
+    write_xml_variable(xml_file, 'activity_id', 'CMIP'                     )
+    write_xml_variable(xml_file, 'experiment_id'  , '{{experiment.id}}'    )
+    write_xml_variable(xml_file, 'source_id'      , 'EC-Earth4_ESM-1-1'    )
+    write_xml_variable(xml_file, 'institution_id' , 'EC-Earth-Consortium'  )
+    write_xml_variable(xml_file, 'model_version'  , 'EC-Earth4 v4.1.11'    )
+    write_xml_variable(xml_file, 'genecec_version', 'v2.6'                 )
+   #write_xml_variable(xml_file, '', '')
+    xml_file.write('    </variable_group>\n')
+    xml_file.write('    <variable_group type="integer">\n')
+    write_xml_variable(xml_file, 'realization_index'   , 1)
+    write_xml_variable(xml_file, 'initialization_index', 1)
+    write_xml_variable(xml_file, 'physics_index'       , 1)
+    write_xml_variable(xml_file, 'forcing_index'       , 1)
+   #write_xml_variable(xml_file, '{{experiment.realization_index}}'   , 1)
+   #write_xml_variable(xml_file, '{{experiment.initialization_index}}', 1)
+   #write_xml_variable(xml_file, '{{experiment.physics_index}}'       , 1)
+   #write_xml_variable(xml_file, '{{experiment.forcing_index}}'       , 1)
+    xml_file.write('    </variable_group>\n')
+    return
 
 def write_xml_file_group_closing(xml_file):
     xml_file.write('  </file_group>\n')
