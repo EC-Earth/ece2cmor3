@@ -10,6 +10,12 @@
  Call example:
   ./genecec-cmip7-file_def-files.py config-genecec-cmip7-file_def > genecec-cmip7-file_def-files.log
 
+ Note in XIOS3 the attributes are stricktly checked whether they belong to the file or field tag:
+  ecearth4-fork/sources/xios-3.0/src/interface/python/xios/ofile_attr.py
+  ecearth4-fork/sources/xios-3.0/src/interface/python/xios/ofield_attr.py
+ Non pre defined attributes are (unfortunately) not allowed anylonger. But via the variable tag
+ inside the file or field tag non-XIOS3 attributes can be parsed into the netcdf file.
+
 """
 import sys
 import os
