@@ -157,7 +157,40 @@ def write_file_group_body_to_xml_file(xml_file, grid, output_freq, realm, region
     #group_id  = grid.strip() + '_' + output_freq.strip() + '_' + realm.strip() + '_' + region.strip()
      group_id  = realm.strip() + '_' + grid.strip() + '_' + output_freq.strip() + '_' + region.strip()
      xios_freq = map_to_xios_freq(output_freq.strip())
-     xml_file.write('    <file id="group_{}" name_suffix="_{}" output_freq="{}" grid_ref="grid_{}" realm="{}" region="{}">\n'.format(group_id, group_id, xios_freq, grid, realm, region.replace('to', '-')))
+     if output_freq in ['fx']:
+      split_freq = ''
+     elif output_freq in ['yr', 'dec']:
+      split_freq = ' split_freq="1y" split_freq_format="%y"'
+     elif output_freq in ['mon']:
+      split_freq = ' split_freq="1y" split_freq_format="%y%mo"'
+     elif output_freq in ['day']:
+      split_freq = ' split_freq="1y" split_freq_format="%y%mo%d"'
+     elif output_freq in ['1hr', '3hr', '6hr']:
+      split_freq = ' split_freq="1y" split_freq_format="%y%mo%d%h%mi"'
+    #print(' {:50} {}'.format(split_freq, output_freq))
+
+   ##xml_file.write('    <file id="id_file_{}" name_suffix="_{}" output_freq="{}"{}>\n'.format(group_id, group_id, xios_freq, split_freq))
+     if False:
+      # Classic case over several lines:
+      xml_file.write('    <file id="id_file_{}" name_suffix="_{}" output_freq="{}"{}\n'.format(group_id, group_id, xios_freq, split_freq))
+      # Write the xios3_finetuning jinja if-block
+      # {%- if model_config.xios.xios3_finetuning %}
+      #           mode="write" gatherer="ugatherer" writer="uwriter" using_server2="true"
+      # {%- endif %}
+      xml_file.write('      {%- if model_config.xios.xios3_finetuning %}\n')
+      xml_file.write('        mode="write" gatherer="ugatherer" writer="uwriter" using_server2="true"\n')
+      xml_file.write('      {%- endif %}\n')
+      xml_file.write('    >\n')
+     else:
+      # One line case:
+      xios3_finetuning_if_block = ' {%- if model_config.xios.xios3_finetuning %} mode="write" gatherer="ugatherer" writer="uwriter" using_server2="true" {%- endif %}'
+      xml_file.write('    <file id="id_file_{}" name_suffix="_{}" output_freq="{}"{} {}>\n'.format(group_id, group_id, xios_freq, split_freq, xios3_finetuning_if_block))
+
+     if False:
+      xml_file.write('      <variable_group type="string">\n')
+      xml_file.write('       <variable name="{:10}> {:10} </variable>\n'.format('realm'    + '"', realm                    ))
+      xml_file.write('       <variable name="{:10}> {:10} </variable>\n'.format('region'   + '"', region.replace('to', '-')))
+      xml_file.write('      </variable_group>\n')
      for xml_line in list_with_xml_lines_of_group:
       xml_file.write('{}\n'.format(xml_line))
      xml_file.write('    </file>\n')
