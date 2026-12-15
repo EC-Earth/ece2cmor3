@@ -768,12 +768,27 @@ if len(sys.argv) == 2:
 
     model_component = element_identified.get('model_component')
     if model_component == 'nemo':
-     # The varname_code is based on the ECE ping file for NEMO via the request or identified files
-     add_xml_line_to_selected_group(element_identified                     , \
-                                    element_identified.get('varname_code') , \
-                                    nemo_dict                              , \
-                                    warnings_nemo                            \
-                                   )
+#    # Convert NEMO3.6 rau0 by NEMO 4.2 rho0: (Actually better to adjust this already in the ping files)
+#    if 'rau0' in element_identified.get('expression'):
+#     element_identified.set('expression', element_identified.get('expression').replace('rau0', 'rho0'))
+#    # Convert NEMO3.6 sopht_vt_3bsn by NEMO 4.2 sophtvtr: (Actually better to adjust this already in the ping files)
+#    if 'sopht_vt_3bsn' in element_identified.get('expression'):
+#     element_identified.set('expression', element_identified.get('expression').replace('sopht_vt_3bsn', 'sophtvtr'))
+#    if 'sopst_vs_3bsn' in element_identified.get('expression'):
+#     element_identified.set('expression', element_identified.get('expression').replace('sopst_vs_3bsn', 'sopstvtr'))
+
+     # Check whether the used field_ref has an corresponding existing id in one of the field_def files,
+     # if not omit this variable and print a log message
+     if(is_field_supported(element_identified.get('varname_code'), \
+                           element_identified.get('grid_ref')    , \
+                           element_identified.get('expression')  , \
+                           valid_ids, valid_grid_list)):
+      # The varname_code is based on the ECE ping file for NEMO via the request or identified files
+      add_xml_line_to_selected_group(element_identified                     , \
+                                     element_identified.get('varname_code') , \
+                                     nemo_dict                              , \
+                                     warnings_nemo                            \
+                                    )
     elif model_component == 'ifs':
      # Handling the OIFS cases in order to create the OIFS file_def file
      add_xml_line_to_selected_group(element_identified                     , \
