@@ -749,6 +749,12 @@ if len(sys.argv) == 2:
   root_identified    = root_of_xml_file(identified_filename   , 'identified'              , verbosity_level > 0)
   root_ece_field_def = root_of_xml_file(ece_field_def_filename, 'ECE4 inherited field_def', verbosity_level > 0)
 
+  valid_ids = load_valid_xios_ids(field_def_paths)
+ #valid_id_list = load_valid_xios_ids(field_def_paths)
+  valid_grid_list = load_valid_xios_ids(grid_def_paths, tags=("grid",))
+ #print_message_list(field_def_paths)
+ #print_message_list(valid_ids)
+
   list_of_lpjg_ins_lines               = []
   message_list_of_operation_comparsion = []
   message_list_lpjg_ins_vars           = []
