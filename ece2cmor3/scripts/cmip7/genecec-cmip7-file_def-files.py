@@ -101,9 +101,9 @@ def map_to_xios_freq(frequency):
     elif frequency == 'mon':
          frequency =  '1mo'
     elif frequency == 'yr':
-         frequency =  '1yr'
+         frequency =  '1y'
     elif frequency == 'dec':
-         frequency =  '10yr'
+         frequency =  '10y'
     return frequency
 
 def write_file_group_body_to_xml_file(xml_file, grid, output_freq, realm, region, list_with_xml_lines_of_group):
