@@ -14,7 +14,7 @@ import numpy as np
 
  Further XIOS3 context instructions:
 
- In scripts/runtime/scriptlib/setup-xios.yml:yaml
+ In scripts/runtime/scriptlib/setup-xios.yml add:
  - base.template:
      src: "xios/extracted-subdomain-domain-def-nemo-{{ model_config.nemo.grid.hres }}.xml.j2"
      dst: "extracted-subdomain-domain-def-nemo.xml"
@@ -26,7 +26,7 @@ import numpy as np
    when: "{{'nemo' in model_config.components}}"
 
 
- In scripts/runtime/templates/xios/iodef.xml.j2:xml
+ In scripts/runtime/templates/xios/iodef.xml.j2 change:
  {%- if 'nemo' in model_config.components %}
    <context id="nemo" src="./context_nemo.xml"/>
    <!-- Extracted subdomain domain & grid definitions -->
