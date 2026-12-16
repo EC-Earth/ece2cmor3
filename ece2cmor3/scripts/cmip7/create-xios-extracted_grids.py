@@ -94,16 +94,9 @@ def render_xios_xml(
     lines.append("    </domain>")
   lines.append("  </domain_definition>\n")
 
- #if include_hm:
- #  lines.append("  <scalar_definition>")
- #  lines.append(f'    <scalar id="scalar_glb" />')
- #  lines.append(f'    <scalar id="scalar_{region_tag}" />')
- #  lines.append("  </scalar_definition>\n")
-
   lines.append("  <grid_definition>")
   lines.append(f'    <!-- Global horizontal-mean scalar grid -->')
   lines.append(f'    <grid id="grid_T_hm">')
- #lines.append(f'      <scalar scalar_ref="scalar_glb">')
   lines.append(f'      <scalar>')
   lines.append(f'        <reduce_domain operation="average" />')
   lines.append(f'      </scalar>')
@@ -124,7 +117,6 @@ def render_xios_xml(
 
     if include_hm:
       lines.append(f'    <grid id="grid_{g}_hm_{region_tag}">')
-     #lines.append(f'      <scalar scalar_ref="scalar_{region_tag}">')
       lines.append(f'      <scalar>')
       lines.append(
 #         f'        <reduce_domain domain_ref="{extracted_domain_id}"'
