@@ -6,8 +6,8 @@ import numpy as np
 
 '''
  Print full XIOS3 XML blocks for T, U, V, F to terminal:
-  ./get_xios_30S_90S_bounds-5.py /hpcperm/gdjk/ece-4-inidata/nemo/domain/
-  ./get_xios_30S_90S_bounds-5.py /hpcperm/gdjk/ece-4-inidata/nemo/domain/ -g T
+  ./create-xios-extracted_grids.py /hpcperm/gdjk/ece-4-inidata/nemo/domain/
+  ./create-xios-extracted_grids.py /hpcperm/gdjk/ece-4-inidata/nemo/domain/ -g T
 
  find /hpcperm/gdjk/ece-4-inidata/nemo/ -name domain_cfg.nc
   /hpcperm/gdjk/ece-4-inidata/nemo/domain/eORCA1/domain_cfg.nc
@@ -26,8 +26,8 @@ orca_grids = ['PALEORCA2' , \
               'ORCA2'     , \
               'ORCA1'     , \
               'eORCA1'    , \
-              'eORCA1_ISO', \
-              'eORCA025'    \
+              'eORCA1_ISO'  \
+#             'eORCA025'    \
              ]
 
 GRID_META = {
