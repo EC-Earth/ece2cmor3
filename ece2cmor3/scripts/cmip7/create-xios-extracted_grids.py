@@ -11,6 +11,29 @@ import numpy as np
 
  find /hpcperm/gdjk/ece-4-inidata/nemo/ -name domain_cfg.nc
 
+
+ Further XIOS3 context instructions:
+
+ In scripts/runtime/scriptlib/setup-xios.yml:yaml
+ - base.template:
+     src: "xios/extracted-subdomain-domain-def-nemo-{{ model_config.nemo.grid.hres }}.xml.j2"
+     dst: "extracted-subdomain-domain-def-nemo.xml"
+   when: "{{'nemo' in model_config.components}}"
+
+ - base.template:
+     src: "xios/extracted-subdomain-grid-def-nemo.xml.j2"
+     dst: "extracted-subdomain-grid-def-nemo.xml"
+   when: "{{'nemo' in model_config.components}}"
+
+
+ In scripts/runtime/templates/xios/iodef.xml.j2:xml
+ {%- if 'nemo' in model_config.components %}
+   <context id="nemo" src="./context_nemo.xml"/>
+   <!-- Extracted subdomain domain & grid definitions -->
+   <context id="nemo" src="./extracted-subdomain-domain-def-nemo.xml"/>
+   <context id="nemo" src="./extracted-subdomain-grid-def-nemo.xml"/>
+ {%- endif %}
+
 '''
 
 
