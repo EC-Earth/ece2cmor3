@@ -91,14 +91,17 @@ def render_xios_xml(
     )
     lines.append("    </domain>")
   lines.append("  </domain_definition>\n")
+  lines.append("")
 
   lines.append("  <grid_definition>")
+  lines.append("")
   lines.append(f'    <!-- Global horizontal-mean scalar grid -->')
   lines.append(f'    <grid id="grid_T_hm">')
   lines.append(f'      <scalar>')
   lines.append(f'        <reduce_domain operation="average" />')
   lines.append(f'      </scalar>')
   lines.append( "    </grid>")
+  lines.append("")
   for g in bounds_by_grid:
     extracted_domain_id = f"grid_{g}_{region_tag}"
     axis_3d = GRID_META[g]["axis_3d"]
@@ -122,6 +125,7 @@ def render_xios_xml(
       )
       lines.append("      </scalar>")
       lines.append("    </grid>")
+      lines.append("")
   lines.append("  </grid_definition>")
 
   return "\n".join(lines)
