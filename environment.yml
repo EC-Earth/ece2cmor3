@@ -15,7 +15,7 @@
 #   conda list iris                              # iris 3.16.2
 #   conda list cmip7-repack                      # cmip7-repack 1.1.1
 #   conda list compliance-checker                # compliance-checker 6.1.0
-#   conda list pip                               # pip 26.2.2
+#   conda list pip                               # pip 26.3.1
 #   cdo -V                                       # version 2.6.5
 #   drq -v                                       # version 01.02.00
 #   drq -h
@@ -30,6 +30,7 @@
 #
 #  Check CMIP7 DR api version:
 #   python3 -c 'from importlib.metadata import version; print("CMIP7 dreq python api version is: v{}".format(version("CMIP7_data_request_api")))'
+#                                                # CMIP7 dreq python api version is: v1.6.1
 #
 #  The version of one of the packages can be adjusted manually, For instance change the
 #  data request version of the dreq package (ensure the ece2cmor3 environment is active):
