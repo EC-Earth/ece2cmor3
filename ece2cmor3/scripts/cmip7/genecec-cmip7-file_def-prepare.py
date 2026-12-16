@@ -50,28 +50,28 @@ if len(sys.argv) == 2:
   print('Running:\n\n {:} {:}\n'.format(sys.argv[0], sys.argv[1]))
 
   # The input files:
-  dr_filename             = os.path.expanduser(config['dr_filename'            ]) # dr_filename               = 'xml-files/experiment-requests/cmip7-request-v1.2.2.5-esm-hist-priority-ordered.xml'
-  identified_filename     = os.path.expanduser(config['identified_filename'    ]) # identified_filename       = 'xml-files/genecec-cmip7/identify-ece4-cmip7/cmip7-request-v1.2.2.5-all-full-identified-freq-mc-prio.xml'
-  ece_field_def_filename  = os.path.expanduser(config['ece_field_def_filename' ]) # ece_field_def_filename    = 'xml-files/genecec-cmip7/ec-earth-definition/ec-earth-definition-inherited-neat-formatted.xml'
+  data_request_filename       = os.path.expanduser(config['data_request_filename'  ]) # data_request_filename     = 'xml-files/experiment-requests/cmip7-request-v1.2.2.5-esm-hist-priority-ordered.xml'
+  identified_filename         = os.path.expanduser(config['identified_filename'    ]) # identified_filename       = 'xml-files/genecec-cmip7/identify-ece4-cmip7/cmip7-request-v1.2.2.5-all-full-identified-freq-mc-prio.xml'
+  ece_field_def_filename      = os.path.expanduser(config['ece_field_def_filename' ]) # ece_field_def_filename    = 'xml-files/genecec-cmip7/ec-earth-definition/ec-earth-definition-inherited-neat-formatted.xml'
 
   # The outnput files:
-  ece4_file_def_file      = os.path.expanduser(config['ece4_file_def_file'     ]) # ece4_file_def_file        = 'xml-files/genecec-cmip7/ec-earth-file_def-files/ece4_file_def.xml'
-  ece4_file_def_file_nemo = os.path.expanduser(config['ece4_file_def_file_nemo']) # ece4_file_def_file_nemo   = 'xml-files/genecec-cmip7/ec-earth-file_def-files/ece4_nemo_file_def.xml'
-  ece4_file_def_file_oifs = os.path.expanduser(config['ece4_file_def_file_oifs']) # ece4_file_def_file_oifs   = 'xml-files/genecec-cmip7/ec-earth-file_def-files/ece4_oifs_file_def.xml'
+  ece4_file_def_filename_all  = os.path.expanduser(config['ece4_file_def_filename_all' ]) # ece4_file_def_filename_all    = 'xml-files/genecec-cmip7/ec-earth-file_def-files/ece4_file_def.xml'
+  ece4_file_def_filename_nemo = os.path.expanduser(config['ece4_file_def_filename_nemo']) # ece4_file_def_filename_nemo   = 'xml-files/genecec-cmip7/ec-earth-file_def-files/ece4_nemo_file_def.xml'
+  ece4_file_def_filename_oifs = os.path.expanduser(config['ece4_file_def_filename_oifs']) # ece4_file_def_filename_oifs   = 'xml-files/genecec-cmip7/ec-earth-file_def-files/ece4_oifs_file_def.xml'
 
 
   print_next_step_message(1, 'Read the experiment CMIP7 data request')
 
-  if os.path.isfile(dr_filename) == False:
-   print(' The file {} does not exist.'.format(dr_filename))
+  if os.path.isfile(data_request_filename) == False:
+   print(' The file {} does not exist.'.format(data_request_filename))
    sys.exit(' Stop in: {}'.format(sys.argv[0]))
 
   # Split in path pf[0] & file pf[1]:
-  pf = os.path.split(dr_filename)
+  pf = os.path.split(data_request_filename)
   print('\n\n Reading the data request file: {}\n'.format(pf[1]))
 
   # Load the xml file:
-  tree_dr = ET.parse(dr_filename)
+  tree_dr = ET.parse(data_request_filename)
   root_dr = tree_dr.getroot()
 
   selected_attribute = 'cmip7_compound_name'
