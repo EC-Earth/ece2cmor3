@@ -5,20 +5,11 @@ import netCDF4 as nc
 import numpy as np
 
 '''
- Print full XIOS3 XML blocks for T, U, V, F to terminal:
+ Create XIOS3 XML files for extracted variables:
   ./create-xios-extracted_grids.py /hpcperm/gdjk/ece-4-inidata/nemo/domain/
   ./create-xios-extracted_grids.py /hpcperm/gdjk/ece-4-inidata/nemo/domain/ -g T
 
  find /hpcperm/gdjk/ece-4-inidata/nemo/ -name domain_cfg.nc
-  /hpcperm/gdjk/ece-4-inidata/nemo/domain/eORCA1/domain_cfg.nc
-  /hpcperm/gdjk/ece-4-inidata/nemo/domain/eORCA1_ISO/domain_cfg.nc
-  /hpcperm/gdjk/ece-4-inidata/nemo/domain/ORCA2/domain_cfg.nc
-  /hpcperm/gdjk/ece-4-inidata/nemo/domain/PALEORCA2/domain_cfg.nc
-  /hpcperm/gdjk/ece-4-inidata/nemo/domain/ORCA1/domain_cfg.nc
-  /hpcperm/gdjk/ece-4-inidata/nemo/domain/eORCA025/domain_cfg.nc
-
- Ice Shelf Ocean (ISO): The sub-ice-shelf cavities are left open as active ocean grid cells, allowing NEMO to explicitly
- simulate ocean circulation, heat transport, and basal melting underneath floating Antarctic ice shelves.
 
 '''
 
