@@ -357,8 +357,6 @@ def generate_xml_line_for_variable(cmip7_element, field_id, verbosity):
           grid_ref = "grid_T_hm_30S_90S"
         else:
           grid_ref = "grid_T_hm"
-      # Map both grid_scalar and grid_T_hm* into the scalar file group:
-     #file_grid_label = "scalar"
         print(' B: ', branding_suffix, field_id, grid_ref)
 
 
@@ -376,7 +374,6 @@ def generate_xml_line_for_variable(cmip7_element, field_id, verbosity):
     xml_line = ('      <field  enabled="True" '\
                              ' field_ref={:25}' \
                              ' {:29}' \
-                          ###' units={:20}' \
                              ' unit={:20}' \
                              ' {:20}' \
                              ' {:28}' \
