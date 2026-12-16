@@ -11,7 +11,7 @@
  including its mapping to the CMIP7 request.
 
  Call example:
-  ./generate_cmip7_oifs_field_def.py v1.2.2.5 -v > generate_cmip7_oifs_field_def.log
+  ./generate_cmip7_oifs_field_def.py v1.2.2.6 -v > generate_cmip7_oifs_field_def.log
 
  It creates the file:
   xml-files/genecec-cmip7/oifs-field_def/field_def_oifs_cmip7.xml.j2
