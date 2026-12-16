@@ -8,7 +8,7 @@ if [ "$#" -eq 1 ]; then
 
   data_request_version=v1.2.2.6
 
-  data_request_version_manual_edit=v1.2.2.3
+  data_request_version_manual_edit=v1.2.2.5
   # This data_request_version_manual_edit refers to the (possibly fresh) manually edited files in the directory:
   #  xml-files/cmip7-request-v1.2.*-all-full-*identified-freq-mc-prio.xml
 
