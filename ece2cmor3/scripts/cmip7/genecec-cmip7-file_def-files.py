@@ -344,6 +344,24 @@ def generate_xml_line_for_variable(cmip7_element, field_id, verbosity):
     if field_id in ['uocetr_vsum_cumul']:
      operation = 'instant'
 
+    branding_suffix = cmip7_element.get('branding_suffix')
+    region          = cmip7_element.get('region')
+    # When branding suffix indicates a horizontal mean ("-hm-" or dimensions == "time"):
+   #if "-hm-" in branding_suffix or dimensions.strip() == "time":
+    if "-hm-" in branding_suffix:
+     #print('Catch horizontal mean: {}'.format(cmip7_element.get('cmip7_compound_name')))
+      if field_id == "sss":
+        print(' A: ', branding_suffix, field_id, cmip7_element.get('dimensions'))
+        if region == "30S-90S":
+          field_id = "sss_30S_90S"
+          grid_ref = "grid_T_hm_30S_90S"
+        else:
+          grid_ref = "grid_T_hm"
+      # Map both grid_scalar and grid_T_hm* into the scalar file group:
+     #file_grid_label = "scalar"
+        print(' B: ', branding_suffix, field_id, grid_ref)
+
+
     if True:
      # Omit all non set attributes:
      attribute_grid        = 'grid_ref="'    + grid_ref    + '"'
@@ -552,7 +570,7 @@ def add_xml_line_to_selected_group(cmip7_element, field_id, list_cluster, messag
     }
 
     if False:
-     # PArt of the solution to add the hm sshsteric (however first successful test was with manual adjusted file_def)
+     # Part of the solution to add the hm sshsteric (however first successful test was with manual adjusted file_def)
      if field_id in ['sshsteric']:
       if cmip7_element.get('region') == '30S-90S':
        field_id = 'sss_30S_90S'
@@ -570,6 +588,7 @@ def add_xml_line_to_selected_group(cmip7_element, field_id, list_cluster, messag
     # Note that this method does not create a new XML tree, but with the group knowledge the
     # XML file is directly written
     if   model_component == 'nemo':
+
      if element_fd == None:
           # The dimension deltasigt is a new scalar coordinate introduced in the CMIP7 Data Request. It stands for the density threshold criterion (Delta sigma_t) used to compute specific mixed layer properties\u2014most notably for variables like mlotstsq (Ocean Mixed Layer Thickness Square Defined by Delta Sigma-T of 0.03 kg m-3)
           # The dimension osurf (ocean surface) is a new coordinate introduced in the CMIP7 DR. It explicitly replaces legacy depth coordinate tags (like depth0m or d0m) for ocean variables sampled at the sea surface layer.
