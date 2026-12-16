@@ -133,7 +133,7 @@ def render_grid_xml(grids: list, include_hm: bool = True) -> str:
     lines.append("      <scalar>")
     lines.append('        <reduce_domain operation="average" />')
     lines.append("      </scalar>")
-    lines.append("    </grid>\n")
+    lines.append("    </grid>\n\n")
 
   for reg in REGIONS:
     tag = reg["tag"]
@@ -143,19 +143,19 @@ def render_grid_xml(grids: list, include_hm: bool = True) -> str:
       axis_3d = GRID_META[g]["axis_3d"]
       lines.append(f'    <grid id="grid_{g}_2D_{tag}">')
       lines.append(f'      <domain domain_ref="{dom_id}" />')
-      lines.append("    </grid>")
+      lines.append("    </grid>\n")
 
       lines.append(f'    <grid id="grid_{g}_3D_{tag}">')
       lines.append(f'      <domain domain_ref="{dom_id}" />')
       lines.append(f'      <axis axis_ref="{axis_3d}" />')
-      lines.append("    </grid>")
+      lines.append("    </grid>\n")
 
       if include_hm:
         lines.append(f'    <grid id="grid_{g}_hm_{tag}">')
         lines.append("      <scalar>")
         lines.append('        <reduce_domain operation="average" />')
         lines.append("      </scalar>")
-        lines.append("    </grid>")
+        lines.append("    </grid>\n")
     lines.append("")
 
   lines.append("  </grid_definition>")
