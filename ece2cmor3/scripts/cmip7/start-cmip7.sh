@@ -19,14 +19,14 @@
  ./switch-on-off-dr-offline-mode.sh deactivate-dr-offline-mode
 
  # With this script one can obtain the CMIP7 requested variables of a specified set of CMIIP7 experiments (it is based on one of the CMIP7 API examples):
- ./cmip7-request.py --all_opportunities --experiments piControl,historical --priority_cutoff high v1.2.2.5
+ ./cmip7-request.py --all_opportunities --experiments piControl,historical --priority_cutoff high v1.2.2.6
  echo " Produces the directory:"
- echo "  cmip7-request-v1.2.2.5-piControl-historical/"
+ echo "  cmip7-request-v1.2.2.6-piControl-historical/"
 
  # Producing only the core variable set:
- ./cmip7-request.py --all_opportunities --experiments           historical --priority_cutoff core v1.2.2.5
+ ./cmip7-request.py --all_opportunities --experiments           historical --priority_cutoff core v1.2.2.6
  echo " Produces the directory:"
- echo "  cmip7-request-v1.2.2.5-historical/"
+ echo "  cmip7-request-v1.2.2.6-historical/"
 
 
  # Create the output-control-files for ECE3 based on the CMIP7 data request:
@@ -57,25 +57,25 @@
 
  # Requesting the variables for all experiments and for all priority levels (which creates an XML file which contains
  # all CMIP7 variables including the highest encountered priority for each variable):
- ./cmip7-request.py --all_opportunities --priority_cutoff low v1.2.2.5 > cmip7-request.log
- mv -f cmip7-request.log cmip7-request-v1.2.2.5-all/
+ ./cmip7-request.py --all_opportunities --priority_cutoff low v1.2.2.6 > cmip7-request.log
+ mv -f cmip7-request.log cmip7-request-v1.2.2.6-all/
  echo " Produces the directory:"
- echo "  cmip7-request-v1.2.2.5-all/"
+ echo "  cmip7-request-v1.2.2.6-all/"
 
- grep '    adjusted'                  cmip7-request-v1.2.2.5-all/cmip7-request-v1.2.2.5-all.log                                             | wc -l  # = 2019 occurences
- grep 'Different priorities detected' cmip7-request-v1.2.2.5-all/cmip7-request-v1.2.2.5-all.log                                             | wc -l  # = 3755 occurences
- grep 'Different priorities detected' cmip7-request-v1.2.2.5-all/cmip7-request-v1.2.2.5-all.log | tr -s ' ' | cut -d ' ' -f 9 | sort | uniq | wc -l  # =  264 occurences
- grep 'Priority adjusted from'        cmip7-request-v1.2.2.5-all/cmip7-request-v1.2.2.5-all.log | tr -s ' ' | cut -d ' ' -f 9 | sort | uniq | wc -l  # =   66 occurences
+ grep '    adjusted'                  cmip7-request-v1.2.2.6-all/cmip7-request-v1.2.2.6-all.log                                             | wc -l  # = 2019 occurences
+ grep 'Different priorities detected' cmip7-request-v1.2.2.6-all/cmip7-request-v1.2.2.6-all.log                                             | wc -l  # = 3755 occurences
+ grep 'Different priorities detected' cmip7-request-v1.2.2.6-all/cmip7-request-v1.2.2.6-all.log | tr -s ' ' | cut -d ' ' -f 9 | sort | uniq | wc -l  # =  264 occurences
+ grep 'Priority adjusted from'        cmip7-request-v1.2.2.6-all/cmip7-request-v1.2.2.6-all.log | tr -s ' ' | cut -d ' ' -f 9 | sort | uniq | wc -l  # =   66 occurences
 
  # The searches for establishing the iterate lists for the realm & cmip6_table ordering in the cmip7-request.py script code:
- grep -e 'cmip7_compound_name=' cmip7-request-v1.2.2.5-all/cmip7-request-v1.2.2.5-all-priority-ordered.xml | sed -e 's/.*cmip7_compound_name="//' -e 's/\..*physical_parameter_name.*//' | sort | uniq                                           | tr '\n' ',' | sed -e 's/,/", "/g' -e 's/, "$/\n/' -e 's/^/\n"/'
- grep -e 'cmip6_table='         cmip7-request-v1.2.2.5-all/cmip7-request-v1.2.2.5-all-priority-ordered.xml | sed -e 's/.*cmip6_table=//'          -e 's/ .*physical_parameter_name.*//'  | sort | uniq | grep fx                                 | tr '\n' ',' | sed -e 's/,/, /g'   -e 's/$/ \\\n/'
- grep -e 'cmip6_table='         cmip7-request-v1.2.2.5-all/cmip7-request-v1.2.2.5-all-priority-ordered.xml | sed -e 's/.*cmip6_table=//'          -e 's/ .*physical_parameter_name.*//'  | sort | uniq | grep -e 3hr -e 6hr                      | tr '\n' ',' | sed -e 's/,/, /g'   -e 's/$/ \\\n/'
- grep -e 'cmip6_table='         cmip7-request-v1.2.2.5-all/cmip7-request-v1.2.2.5-all-priority-ordered.xml | sed -e 's/.*cmip6_table=//'          -e 's/ .*physical_parameter_name.*//'  | sort | uniq | grep day                                | tr '\n' ',' | sed -e 's/,/, /g'   -e 's/$/ \\\n/'
- grep -e 'cmip6_table='         cmip7-request-v1.2.2.5-all/cmip7-request-v1.2.2.5-all-priority-ordered.xml | sed -e 's/.*cmip6_table=//'          -e 's/ .*physical_parameter_name.*//'  | sort | uniq | grep mon                                | tr '\n' ',' | sed -e 's/,/, /g'   -e 's/$/ \\\n/'
- grep -e 'cmip6_table='         cmip7-request-v1.2.2.5-all/cmip7-request-v1.2.2.5-all-priority-ordered.xml | sed -e 's/.*cmip6_table=//'          -e 's/ .*physical_parameter_name.*//'  | sort | uniq | grep yr                                 | tr '\n' ',' | sed -e 's/,/, /g'   -e 's/$/ \\\n/'
- grep -e 'cmip6_table='         cmip7-request-v1.2.2.5-all/cmip7-request-v1.2.2.5-all-priority-ordered.xml | sed -e 's/.*cmip6_table=//'          -e 's/ .*physical_parameter_name.*//'  | sort | uniq | grep hr |grep -v -e 3hr -e 6hr          | tr '\n' ',' | sed -e 's/,/, /g'   -e 's/$/ \\\n/'
- grep -e 'cmip6_table='         cmip7-request-v1.2.2.5-all/cmip7-request-v1.2.2.5-all-priority-ordered.xml | sed -e 's/.*cmip6_table=//'          -e 's/ .*physical_parameter_name.*//'  | sort | uniq | grep -v -e fx -e hr -e day -e mon -e yr | tr '\n' ',' | sed -e 's/,/, /g'   -e 's/$/ \\\n/'
+ grep -e 'cmip7_compound_name=' cmip7-request-v1.2.2.6-all/cmip7-request-v1.2.2.6-all-priority-ordered.xml | sed -e 's/.*cmip7_compound_name="//' -e 's/\..*physical_parameter_name.*//' | sort | uniq                                           | tr '\n' ',' | sed -e 's/,/", "/g' -e 's/, "$/\n/' -e 's/^/\n"/'
+ grep -e 'cmip6_table='         cmip7-request-v1.2.2.6-all/cmip7-request-v1.2.2.6-all-priority-ordered.xml | sed -e 's/.*cmip6_table=//'          -e 's/ .*physical_parameter_name.*//'  | sort | uniq | grep fx                                 | tr '\n' ',' | sed -e 's/,/, /g'   -e 's/$/ \\\n/'
+ grep -e 'cmip6_table='         cmip7-request-v1.2.2.6-all/cmip7-request-v1.2.2.6-all-priority-ordered.xml | sed -e 's/.*cmip6_table=//'          -e 's/ .*physical_parameter_name.*//'  | sort | uniq | grep -e 3hr -e 6hr                      | tr '\n' ',' | sed -e 's/,/, /g'   -e 's/$/ \\\n/'
+ grep -e 'cmip6_table='         cmip7-request-v1.2.2.6-all/cmip7-request-v1.2.2.6-all-priority-ordered.xml | sed -e 's/.*cmip6_table=//'          -e 's/ .*physical_parameter_name.*//'  | sort | uniq | grep day                                | tr '\n' ',' | sed -e 's/,/, /g'   -e 's/$/ \\\n/'
+ grep -e 'cmip6_table='         cmip7-request-v1.2.2.6-all/cmip7-request-v1.2.2.6-all-priority-ordered.xml | sed -e 's/.*cmip6_table=//'          -e 's/ .*physical_parameter_name.*//'  | sort | uniq | grep mon                                | tr '\n' ',' | sed -e 's/,/, /g'   -e 's/$/ \\\n/'
+ grep -e 'cmip6_table='         cmip7-request-v1.2.2.6-all/cmip7-request-v1.2.2.6-all-priority-ordered.xml | sed -e 's/.*cmip6_table=//'          -e 's/ .*physical_parameter_name.*//'  | sort | uniq | grep yr                                 | tr '\n' ',' | sed -e 's/,/, /g'   -e 's/$/ \\\n/'
+ grep -e 'cmip6_table='         cmip7-request-v1.2.2.6-all/cmip7-request-v1.2.2.6-all-priority-ordered.xml | sed -e 's/.*cmip6_table=//'          -e 's/ .*physical_parameter_name.*//'  | sort | uniq | grep hr |grep -v -e 3hr -e 6hr          | tr '\n' ',' | sed -e 's/,/, /g'   -e 's/$/ \\\n/'
+ grep -e 'cmip6_table='         cmip7-request-v1.2.2.6-all/cmip7-request-v1.2.2.6-all-priority-ordered.xml | sed -e 's/.*cmip6_table=//'          -e 's/ .*physical_parameter_name.*//'  | sort | uniq | grep -v -e fx -e hr -e day -e mon -e yr | tr '\n' ',' | sed -e 's/,/, /g'   -e 's/$/ \\\n/'
 
 
  # Independent of other genecec-cmip7 generated files:
@@ -95,7 +95,7 @@
  echo "  xml-files/genecec-cmip7/ec-earth-definition/"
 
  # Independent of other genecec-cmip7 generated files:
- ./cmip6-cmip7-variable-mapping.py -r v1.2.2.5
+ ./cmip6-cmip7-variable-mapping.py -r v1.2.2.6
  echo " Produces:"
  echo "  cmip7-variables-and-metadata-all.xml"
 
@@ -133,25 +133,25 @@
  # Create the combined files with the CMIP7 requested variables for all priorities with the ECE3 - CMIP6 matched
  # identification info where possible, ordered in a way to allow convenient working on these lists:
  # Depending on the genecec-cmip7 input files:
- #  cmip7-request-v1.2.2.5-all/cmip7-request-v1.2.2.5-all-alphabetic-ordered.xml
+ #  cmip7-request-v1.2.2.6-all/cmip7-request-v1.2.2.6-all-alphabetic-ordered.xml
  #  ./xml-files/genecec-cmip7/request-overview-cmip6-pextra-all-ECE3-CC-neat-formatted.xml
  #  ./xml-files/genecec-cmip7/ping-files/ec-earth-ping-neat-formatted.xml
  #  Note that with the -m option there is an additional dependency on the manual edited XML files:
- #   xml-files/genecec-cmip7/identify-ece4-cmip7/cmip7-request-v1.2.2.5-all-full-identified-freq-mc-prio.xml
- #   xml-files/genecec-cmip7/identify-ece4-cmip7/cmip7-request-v1.2.2.5-all-full-var_identified-freq-mc-prio.xml
- #   xml-files/genecec-cmip7/identify-ece4-cmip7/cmip7-request-v1.2.2.5-all-full-unidentified-freq-realm-prio.xml
+ #   xml-files/genecec-cmip7/identify-ece4-cmip7/cmip7-request-v1.2.2.6-all-full-identified-freq-mc-prio.xml
+ #   xml-files/genecec-cmip7/identify-ece4-cmip7/cmip7-request-v1.2.2.6-all-full-var_identified-freq-mc-prio.xml
+ #   xml-files/genecec-cmip7/identify-ece4-cmip7/cmip7-request-v1.2.2.6-all-full-unidentified-freq-realm-prio.xml
  #  from which the identification comment and comment author are taken.
  # Due to the merging of identification comments in maual edited files, three options follow for the next step:
  # Option 1: Omit reading the identification comments
-#./identify-ece4-cmip7-request.py            v1.2.2.5                >            identify-ece4-cmip7-request.log
- ./simplified-identify-ece4-cmip7-request.py v1.2.2.5                > simplified-identify-ece4-cmip7-request.log
+#./identify-ece4-cmip7-request.py            v1.2.2.6                >            identify-ece4-cmip7-request.log
+ ./simplified-identify-ece4-cmip7-request.py v1.2.2.6                > simplified-identify-ece4-cmip7-request.log
  # Option 2: Reading the identification comments from files which are labeled with the same data request: -m
-#./identify-ece4-cmip7-request.py            v1.2.2.5 -m             >            identify-ece4-cmip7-request.log
- ./simplified-identify-ece4-cmip7-request.py v1.2.2.5 -m             > simplified-identify-ece4-cmip7-request.log
+#./identify-ece4-cmip7-request.py            v1.2.2.6 -m             >            identify-ece4-cmip7-request.log
+ ./simplified-identify-ece4-cmip7-request.py v1.2.2.6 -m             > simplified-identify-ece4-cmip7-request.log
  # Option 3: Reading the identification comments from files which are labeled with a previous data request
  # label with the options: -m -o v1.2.2.3
-#./identify-ece4-cmip7-request.py            v1.2.2.5 -m -o v1.2.2.3 >            identify-ece4-cmip7-request.log
- ./simplified-identify-ece4-cmip7-request.py v1.2.2.5 -m -o v1.2.2.3 > simplified-identify-ece4-cmip7-request.log
+#./identify-ece4-cmip7-request.py            v1.2.2.6 -m -o v1.2.2.3 >            identify-ece4-cmip7-request.log
+ ./simplified-identify-ece4-cmip7-request.py v1.2.2.6 -m -o v1.2.2.3 > simplified-identify-ece4-cmip7-request.log
  # The latter can be useful when a new data request update has taken place.
  echo " Produces:"
  echo "  xml-files/genecec-cmip7/identify-ece4-cmip7/"
@@ -159,10 +159,10 @@
  # Create an OIFS field_def file.
  # Depending on the genecec-cmip7 input files:
  #  ./xml-files/genecec-cmip7/ec-earth-definition/ec-earth-definition-inherited-neat-formatted.xml
- #  ./xml-files/genecec-cmip7/identify-ece4-cmip7/cmip7-request-v1.2.2.5-all-full-priority.xml
- ./generate_cmip7_oifs_field_def.py v1.2.2.5 -v -m > generate_cmip7_oifs_field_def.log
- ./generate_cmip7_oifs_field_def.py v1.2.2.5 -v -a > generate_cmip7_oifs_field_def.log
- ./generate_cmip7_oifs_field_def.py v1.2.2.5 -v    > generate_cmip7_oifs_field_def.log
+ #  ./xml-files/genecec-cmip7/identify-ece4-cmip7/cmip7-request-v1.2.2.6-all-full-priority.xml
+ ./generate_cmip7_oifs_field_def.py v1.2.2.6 -v -m > generate_cmip7_oifs_field_def.log
+ ./generate_cmip7_oifs_field_def.py v1.2.2.6 -v -a > generate_cmip7_oifs_field_def.log
+ ./generate_cmip7_oifs_field_def.py v1.2.2.6 -v    > generate_cmip7_oifs_field_def.log
  echo " Produces:"
  echo "  xml-files/genecec-cmip7/oifs-field_def/field_def_oifs_cmip7.xml.j2"
 
@@ -182,7 +182,7 @@
 ## With that we can run (actually this script is REPLACED BY the            identify-ece4-cmip7-request.py script):
  # With that we can run (actually this script is REPLACED BY the simplified-identify-ece4-cmip7-request.py script):
  # Depending on the genecec-cmip7 input files:
- #  cmip7-request-v1.2.2.5-all/cmip7-request-v1.2.2.5-all-frequency-ordered.xml
+ #  cmip7-request-v1.2.2.6-all/cmip7-request-v1.2.2.6-all-frequency-ordered.xml
  #  ./xml-files/genecec-cmip7/request-overview-cmip6-pextra-all-ECE3-CC-neat-formatted.xml
 #./cmip7-variable-identification-with-help-of-ECE3-CMIP6.py > cmip7-variable-identification-with-help-of-ECE3-CMIP6.log
 
@@ -196,14 +196,14 @@
  # Another choice could have been to use the json file, with the advantage that we have a json file
  # merge tool already.
  mkdir -p xml-files/experiment-requests/
- ./cmip7-request.py -a -e historical -p core v1.2.2.5
- ./cmip7-request.py -a -e piControl  -p high v1.2.2.5
- ./cmip7-request.py -a -e historical -p high v1.2.2.5
- ./cmip7-request.py -a -e esm-hist   -p high v1.2.2.5
- rsync -a cmip7-request-v1.2.2.5-historical/cmip7-request-v1.2.2.5-historical-priority-ordered.xml xml-files/experiment-requests/cmip7-request-v1.2.2.5-core.xml
- rsync -a cmip7-request-v1.2.2.5-piControl/cmip7-request-v1.2.2.5-piControl-priority-ordered.xml   xml-files/experiment-requests/
- rsync -a cmip7-request-v1.2.2.5-historical/cmip7-request-v1.2.2.5-historical-priority-ordered.xml xml-files/experiment-requests/
- rsync -a cmip7-request-v1.2.2.5-esm-hist/cmip7-request-v1.2.2.5-esm-hist-priority-ordered.xml     xml-files/experiment-requests/
+ ./cmip7-request.py -a -e historical -p core v1.2.2.6
+ ./cmip7-request.py -a -e piControl  -p high v1.2.2.6
+ ./cmip7-request.py -a -e historical -p high v1.2.2.6
+ ./cmip7-request.py -a -e esm-hist   -p high v1.2.2.6
+ rsync -a cmip7-request-v1.2.2.6-historical/cmip7-request-v1.2.2.6-historical-priority-ordered.xml xml-files/experiment-requests/cmip7-request-v1.2.2.6-core.xml
+ rsync -a cmip7-request-v1.2.2.6-piControl/cmip7-request-v1.2.2.6-piControl-priority-ordered.xml   xml-files/experiment-requests/
+ rsync -a cmip7-request-v1.2.2.6-historical/cmip7-request-v1.2.2.6-historical-priority-ordered.xml xml-files/experiment-requests/
+ rsync -a cmip7-request-v1.2.2.6-esm-hist/cmip7-request-v1.2.2.6-esm-hist-priority-ordered.xml     xml-files/experiment-requests/
 
  # Add a script which reads such xml files (which usually contain the requested variables of one experiment) and then
  # iteratates over each variable (i.e. each cmip7_compound_name) and search whether it exists in the identified file
@@ -222,7 +222,7 @@
  #    <field enabled, field_ref, grid_ref, id, name, operation, freq_op, unit
 
  # A way to create a json with the entire combined list:
- ./export_dreq_lists_json.py --all_opportunities --priority_cutoff low --add_combined v1.2.2.5 cmip7-request-v1.2.2.5-low-all-combined.json
+ ./export_dreq_lists_json.py --all_opportunities --priority_cutoff low --add_combined v1.2.2.6 cmip7-request-v1.2.2.6-low-all-combined.json
 # The --add_combined is not yet an option in cmip7-request.py and needs to be implemented similar to how this is done
 # for the export_dreq_lists_json.py script. This "all" list could be used to make one basic list with all collected info
 # like the previous basic flat file. This would be an alternative variant approch to the described plan above.
@@ -232,16 +232,16 @@
 
 
  # Archive the most important, best ordered XML files:
- rsync -a xml-files/genecec-cmip7/identify-ece4-cmip7/cmip7-request-v1.2.2.5-all-full-identified-freq-mc-prio.xml      xml-files/
- rsync -a xml-files/genecec-cmip7/identify-ece4-cmip7/cmip7-request-v1.2.2.5-all-full-var_identified-freq-mc-prio.xml  xml-files/
- rsync -a xml-files/genecec-cmip7/identify-ece4-cmip7/cmip7-request-v1.2.2.5-all-full-unidentified-freq-realm-prio.xml xml-files/
+ rsync -a xml-files/genecec-cmip7/identify-ece4-cmip7/cmip7-request-v1.2.2.6-all-full-identified-freq-mc-prio.xml      xml-files/
+ rsync -a xml-files/genecec-cmip7/identify-ece4-cmip7/cmip7-request-v1.2.2.6-all-full-var_identified-freq-mc-prio.xml  xml-files/
+ rsync -a xml-files/genecec-cmip7/identify-ece4-cmip7/cmip7-request-v1.2.2.6-all-full-unidentified-freq-realm-prio.xml xml-files/
 
  # Archive the basic file for identifying the variable code names of M7 (so far denoted with place holders):
  rsync -a xml-files/genecec-cmip7/oifs-field_def/field_def_oifs_cmip7_id_m7.xml.j2                                     xml-files/
 
  # Archive the results from the cmip7-request.py example call:
- rsync -a --mkpath cmip7-request-v1.2.2.5-piControl-historical archive/cmip7-request-examples/v02/
- rsync -a --mkpath cmip7-request-v1.2.2.5-historical           archive/cmip7-request-examples/v02/
+ rsync -a --mkpath cmip7-request-v1.2.2.6-piControl-historical archive/cmip7-request-examples/v02/
+ rsync -a --mkpath cmip7-request-v1.2.2.6-historical           archive/cmip7-request-examples/v02/
 
  # Archive the results from the genecec-cmip7-wrapper.sh call:
  rsync -a --mkpath cmip7-output-control-files archive/cmip7-output-control-files/v01/
@@ -249,8 +249,8 @@
  # The results from the combine-optimesm-and-cmip7-requests.sh are inmediately archived in: archive/optimesm-ece3-cmip7/
 
 
- # Archive the results from the cmip7-request.py call which creates the cmip7-request-v1.2.2.5-all:
- rsync -a --mkpath cmip7-request-v1.2.2.5-all/ archive/cmip7-request-v1.2.2.5-all/v01
+ # Archive the results from the cmip7-request.py call which creates the cmip7-request-v1.2.2.6-all:
+ rsync -a --mkpath cmip7-request-v1.2.2.6-all/ archive/cmip7-request-v1.2.2.6-all/v01
 
 ## Create a backup reference of all            identify-ece4-cmip7-request.py created files:
  # Create a backup reference of all simplified-identify-ece4-cmip7-request.py created files:
@@ -259,11 +259,11 @@
 
 
  # Check:
- diff -r cmip7-request-v1.2.2.5-all/ archive/cmip7-request-v1.2.2.5-all/v01
+ diff -r cmip7-request-v1.2.2.6-all/ archive/cmip7-request-v1.2.2.6-all/v01
  diff -r xml-files/genecec-cmip7/ archive/genecec-cmip7/v01
 
  # Run & check:
- rm -rf cmip7-request-v1.2.2.5-all                  ; ./cmip7-request.py --all_opportunities --priority_cutoff low v1.2.2.5; diff -r cmip7-request-v1.2.2.5-all                   archive/cmip7-request-v1.2.2.5-all/v02
+ rm -rf cmip7-request-v1.2.2.6-all                  ; ./cmip7-request.py --all_opportunities --priority_cutoff low v1.2.2.6; diff -r cmip7-request-v1.2.2.6-all                   archive/cmip7-request-v1.2.2.6-all/v02
 #rm -rf xml-files/genecec-cmip7/identify-ece4-cmip7/; ./identify-ece4-cmip7-request.py                                     ; diff -r xml-files/genecec-cmip7/identify-ece4-cmip7/ archive/genecec-cmip7/v01/identify-ece4-cmip7/
  rm -rf xml-files/genecec-cmip7/identify-ece4-cmip7/; ./simplified-identify-ece4-cmip7-request.py                          ; diff -r xml-files/genecec-cmip7/identify-ece4-cmip7/ archive/genecec-cmip7/v01/identify-ece4-cmip7/
 
@@ -271,7 +271,7 @@
 
 # Opening freqeuntly used files:
    n *.py config-* *.sh
-   n xml-files/genecec-cmip7/*.xml xml-files/genecec-cmip7/ping-files/ec-earth-ping-neat-formatted.xml xml-files/genecec-cmip7/ec-earth-definition/ec-earth-definition-neat-formatted.xml xml-files/genecec-cmip7/ec-earth-definition/ec-earth-definition-inherited-neat-formatted.xml xml-files/genecec-cmip7/identify-ece4-cmip7/cmip7-request-v1.2.2.5-all-full-priority.xml xml-files/genecec-cmip7/identify-ece4-cmip7/cmip7-request-v1.2.2.5-all-full-*identified-freq*prio.xml xml-files/genecec-cmip7/oifs-field_def/field_def_oifs_cmip7.xml.j2
+   n xml-files/genecec-cmip7/*.xml xml-files/genecec-cmip7/ping-files/ec-earth-ping-neat-formatted.xml xml-files/genecec-cmip7/ec-earth-definition/ec-earth-definition-neat-formatted.xml xml-files/genecec-cmip7/ec-earth-definition/ec-earth-definition-inherited-neat-formatted.xml xml-files/genecec-cmip7/identify-ece4-cmip7/cmip7-request-v1.2.2.6-all-full-priority.xml xml-files/genecec-cmip7/identify-ece4-cmip7/cmip7-request-v1.2.2.6-all-full-*identified-freq*prio.xml xml-files/genecec-cmip7/oifs-field_def/field_def_oifs_cmip7.xml.j2
    n ../../resources/pycmor-oifs-field_def/field_def_oifs_cmip7_pycmor.xml.j2
    n ~/ec-earth/ecearth4/scripts/runtime/templates/xios/*oifs*
    n ../create-basic-ec-earth-cmip6-nemo-namelist.py ../config-create-basic-ec-earth-cmip6-nemo-namelist ../create-basic-ec-earth-cmip6-nemo-namelist.log ../../resources/xios-nemo-file_def-files/basic-* ~/ec-earth/ecearth3/runtime/classic/ctrl/ping_* ~/ec-earth/ecearth3/runtime/classic/ctrl/field_def_nemo-*
@@ -309,7 +309,7 @@
 #  The CMIP7 - CMIP6 units check (CMIP7 units are used), one cases shows up:
 #   CMIP7 unit: kg m-2 s-1  not equal to CMIP6 unit: mol s-1  for aerosol.emilnox.tavg-u-hxy-u.mon.glb   https://clipc-services.ceda.ac.uk/dreq/u/534001c2fd879bfda1d9b66d0a61144c.html
 
-# For data request version v1.2.2.5, number of requested variables found by experiment:
+# For data request version v1.2.2.6, number of requested variables found by experiment:
 #   1pctCO2                                                 : Core=  131, High=  915, Medium=  135, Low=   95, TOTAL= 1276
 #   1pctCO2-bgc                                             : Core=  131, High=  762, Medium=  201, Low=   79, TOTAL= 1173
 #   1pctCO2-rad                                             : Core=  131, High=  762, Medium=  201, Low=   79, TOTAL= 1173
