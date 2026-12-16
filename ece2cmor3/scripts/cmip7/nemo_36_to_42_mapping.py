@@ -47,7 +47,7 @@ NEMO36_TO_42_v4 = {
     "sctemtot":                ("temptot"             , None                            , "grid_scalar"    ),
     "scsaltot":                ("saltot"              , None                            , "grid_scalar"    ),
     "scsshtst":                ("sshthster"           , None                            , "grid_scalar"    ),
-    "scssstot":                ("sshsteric"           , None                            , "grid_scalar"    ),
+    "scssstot":                ("sss"                 , None                            , "grid_T_hm"      ), # previous: sshsteric
     "scssttot":                ("ssttot"              , None                            , "grid_scalar"    ),
     "sctemtotpot":             ("temptot_pot"         , None                            , "grid_scalar"    ),
     # --- Legacy 3-basin zonal diagnostics (_3bsn -> NEMO 4.2 diaptr) ---
