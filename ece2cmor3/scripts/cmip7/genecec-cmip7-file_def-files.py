@@ -5,7 +5,7 @@
  based on an XML CMIP7 data request file.
 
  For instance this CMIP7 XML data request file can be generated for the esm-hist experiment by:
-  ./cmip7-request.py -a -e esm-hist -p high v1.2.2.5
+  ./cmip7-request.py -a -e esm-hist -p high v1.2.2.6
 
  Call example:
   ./genecec-cmip7-file_def-files.py config-genecec-cmip7-file_def > genecec-cmip7-file_def-files.log
@@ -682,8 +682,8 @@ if len(sys.argv) == 2:
   print(' Running:\n  {:} {:}\n'.format(sys.argv[0], sys.argv[1]))
 
   # The input files:
-  dr_filename                 = os.path.expanduser(config['data_request_filename'      ]) # data_request_filename       = 'xml-files/experiment-requests/cmip7-request-v1.2.2.5-esm-hist-priority-ordered.xml'
-  identified_filename         = os.path.expanduser(config['identified_filename'        ]) # identified_filename         = 'xml-files/genecec-cmip7/identify-ece4-cmip7/cmip7-request-v1.2.2.5-all-full-identified-freq-mc-prio.xml'
+  dr_filename                 = os.path.expanduser(config['data_request_filename'      ]) # data_request_filename       = 'xml-files/experiment-requests/cmip7-request-v1.2.2.6-esm-hist-priority-ordered.xml'
+  identified_filename         = os.path.expanduser(config['identified_filename'        ]) # identified_filename         = 'xml-files/genecec-cmip7/identify-ece4-cmip7/cmip7-request-v1.2.2.6-all-full-identified-freq-mc-prio.xml'
   ece_field_def_filename      = os.path.expanduser(config['ece_field_def_filename'     ]) # ece_field_def_filename      = 'xml-files/genecec-cmip7/ec-earth-definition/ec-earth-definition-inherited-neat-formatted.xml'
 
   # The outnput files:
