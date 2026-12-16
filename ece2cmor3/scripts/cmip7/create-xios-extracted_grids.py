@@ -82,9 +82,7 @@ def render_xios_xml(
     lines.append(
         f"    <!-- {g}-grid: global ({b['ni_glo']}x{b['nj_glo']}), cutoff"
         f" {b['last_lat']:.4f} N / {b['next_lat']:.4f} N -->"
-       #f" {b['last_lat']:.4f}°N / {b['next_lat']:.4f}°N -->"
     )
-   #extracted_domain_id = f"grid_{g}_{region_tag}_{orca_grid}"
     extracted_domain_id = f"grid_{g}_{region_tag}"
     lines.append(f'    <domain id="{extracted_domain_id}" domain_ref="grid_{g}">')
     lines.append(
@@ -102,7 +100,6 @@ def render_xios_xml(
   lines.append(f'      </scalar>')
   lines.append( "    </grid>")
   for g in bounds_by_grid:
-   #extracted_domain_id = f"grid_{g}_{region_tag}_{orca_grid}"
     extracted_domain_id = f"grid_{g}_{region_tag}"
     axis_3d = GRID_META[g]["axis_3d"]
     lines.append(f'    <!-- {g}-grid 2D and 3D regional grids -->')
