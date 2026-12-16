@@ -719,6 +719,11 @@ def add_xml_line_to_selected_group(cmip7_element, field_id, list_cluster, messag
     else:
      print(' Warning: Component {} not implemented yet here.'.format(model_component))
 
+    if field_id == "sss" or field_id == "sss_30S_90S":
+     if "-hm-" in cmip7_element.get('branding_suffix'):
+      print('ZZ', field_id, grid, xml_line)
+      grid = 'scalar'
+
     if output_freq in ['fx', '1hr', '3hr', '6hr', 'day', 'mon', 'yr', 'dec']:
      if realm in ['ocean', 'seaIce', 'ocnBgchem', 'atmos', 'aerosol', 'atmosChem', 'landIce', 'land']:
       if region in ['glb', 'nh', 'sh', 's30', 'grl']:
