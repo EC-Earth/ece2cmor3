@@ -22,13 +22,21 @@ import numpy as np
 
 '''
 
-orca_grids = ['PALEORCA2' , \
-              'ORCA2'     , \
-              'ORCA1'     , \
-              'eORCA1'    , \
-              'eORCA1_ISO'  \
-#             'eORCA025'    \
-             ]
+
+orca_grids = [
+    "PALEORCA2",
+    "ORCA2",
+    "ORCA1",
+    "eORCA1",
+    "eORCA1_ISO",
+    # "eORCA025",
+]
+
+REGIONS = [
+    {"tag": "30S_90S", "lat_min": -90.0, "lat_max": -30.0},
+    {"tag": "0S_90S",  "lat_min": -90.0, "lat_max": 0.0},
+    {"tag": "0N_90N",  "lat_min": 0.0,   "lat_max": 90.0},
+]
 
 GRID_META = {
     "T": {"gphi": "gphit", "axis_3d": "deptht"},
@@ -38,7 +46,7 @@ GRID_META = {
 }
 
 
-def compute_bounds(nc_file_path: str, grid_type: str, lat_limit: float):
+def compute_bounds(nc_file_path: str, grid_type: str, lat_min: float, lat_max: float):
   target_var = GRID_META[grid_type]["gphi"]
   with nc.Dataset(nc_file_path, "r") as ds:
     lat_var_name = target_var if target_var in ds.variables else "nav_lat"
@@ -52,10 +60,11 @@ def compute_bounds(nc_file_path: str, grid_type: str, lat_limit: float):
       lat = lat[0, :, :]
 
     nj_glo, ni_glo = lat.shape
-    south_j_indices = np.where(lat[:, 0] <= lat_limit)[0]
+    # Scan across all i-columns so Northern Hemisphere tripolar lobes are fully included
+    matching_rows = np.where(np.any((lat >= lat_min) & (lat <= lat_max), axis=1))[0]
 
-    jbegin = int(south_j_indices[0])
-    last_j = int(south_j_indices[-1])
+    jbegin = int(matching_rows[0])
+    last_j = int(matching_rows[-1])
     nj = last_j - jbegin + 1
 
     return {
@@ -65,81 +74,86 @@ def compute_bounds(nc_file_path: str, grid_type: str, lat_limit: float):
         "ni": int(ni_glo),
         "jbegin": jbegin,
         "nj": nj,
+        "first_lat": float(lat[jbegin, 0]),
         "last_lat": float(lat[last_j, 0]),
-        "next_lat": float(lat[last_j + 1, 0]),
     }
 
 
-def render_xios_xml(
-    orca_grid, bounds_by_grid: dict, region_tag: str = "30S_90S", include_hm: bool = True
-) -> str:
-  lines = [
-      f"  <!-- {region_tag} -->\n",
-      "  <domain_definition>",
-  ]
-
-  for g, b in bounds_by_grid.items():
-    lines.append(
-        f"    <!-- {g}-grid: global ({b['ni_glo']}x{b['nj_glo']}), cutoff"
-        f" {b['last_lat']:.4f} N / {b['next_lat']:.4f} N -->"
-    )
-    extracted_domain_id = f"grid_{g}_{region_tag}"
-    lines.append(f'    <domain id="{extracted_domain_id}" domain_ref="grid_{g}">')
-    lines.append(
-        f'      <extract_domain ibegin="{b["ibegin"]}" ni="{b["ni"]}"'
-        f' jbegin="{b["jbegin"]}" nj="{b["nj"]}" />'
-    )
-    lines.append("    </domain>")
-  lines.append("  </domain_definition>\n")
-  lines.append("")
-
-  lines.append("  <grid_definition>")
-  lines.append("")
-  lines.append(f'    <!-- Global horizontal-mean scalar grid -->')
-  lines.append(f'    <grid id="grid_T_hm">')
-  lines.append(f'      <scalar>')
-  lines.append(f'        <reduce_domain operation="average" />')
-  lines.append(f'      </scalar>')
-  lines.append( "    </grid>")
-  lines.append("")
-  for g in bounds_by_grid:
-    extracted_domain_id = f"grid_{g}_{region_tag}"
-    axis_3d = GRID_META[g]["axis_3d"]
-    lines.append(f'    <!-- {g}-grid 2D and 3D regional grids -->')
-    lines.append(f'    <grid id="grid_{g}_2D_{region_tag}">')
-    lines.append(f'      <domain domain_ref="{extracted_domain_id}" />')
-    lines.append("    </grid>")
-
-    lines.append(f'    <grid id="grid_{g}_3D_{region_tag}">')
-    lines.append(f'      <domain domain_ref="{extracted_domain_id}" />')
-    lines.append(f'      <axis axis_ref="{axis_3d}" />')
-    lines.append("    </grid>")
-
-    if include_hm:
-      lines.append(f'    <grid id="grid_{g}_hm_{region_tag}">')
-      lines.append(f'      <scalar>')
+def render_domain_xml(region_bounds: dict, grids: list) -> str:
+  lines = ["  <domain_definition>"]
+  for reg in REGIONS:
+    tag = reg["tag"]
+    lines.append(f"    <!-- {tag} -->")
+    if tag == "0N_90N":
       lines.append(
-#         f'        <reduce_domain domain_ref="{extracted_domain_id}"'
-          f'        <reduce_domain'
-          ' operation="average" />'
+          "    <!-- NOTE (0N_90N tripolar north fold): The northernmost row (j = nj_glo - 1)"
       )
-      lines.append("      </scalar>")
-      lines.append("    </grid>")
-      lines.append("")
-  lines.append("  </grid_definition>")
+      lines.append(
+          "         is a duplicated north-fold halo row. Keep nj as-is to match full grid_*_2D/3D,"
+      )
+      lines.append(
+          "         or reduce nj by 1 (and use *_inner domains) when computing area-integrated fluxes (sum). -->"
+      )
+    for g in grids:
+      b = region_bounds[tag][g]
+      lines.append(
+          f"    <!-- {g}-grid ({b['ni_glo']}x{b['nj_glo']}): j={b['jbegin']}..{b['jbegin']+b['nj']-1}"
+          f" (lat_i0: {b['first_lat']:.4f} N to {b['last_lat']:.4f} N) -->"
+      )
+      lines.append(f'    <domain id="grid_{g}_{tag}" domain_ref="grid_{g}">')
+      lines.append(
+          f'      <extract_domain ibegin="{b["ibegin"]}" ni="{b["ni"]}"'
+          f' jbegin="{b["jbegin"]}" nj="{b["nj"]}" />'
+      )
+      lines.append("    </domain>")
+    lines.append("")
+  lines.append("  </domain_definition>")
+  return "\n".join(lines)
 
+
+def render_grid_xml(grids: list, include_hm: bool = True) -> str:
+  lines = ["  <grid_definition>"]
+  if include_hm:
+    lines.append("    <!-- Global horizontal-mean scalar grid -->")
+    lines.append('    <grid id="grid_T_hm">')
+    lines.append("      <scalar>")
+    lines.append('        <reduce_domain operation="average" />')
+    lines.append("      </scalar>")
+    lines.append("    </grid>\n")
+
+  for reg in REGIONS:
+    tag = reg["tag"]
+    lines.append(f"    <!-- {tag} regional grids -->")
+    for g in grids:
+      dom_id = f"grid_{g}_{tag}"
+      axis_3d = GRID_META[g]["axis_3d"]
+      lines.append(f'    <grid id="grid_{g}_2D_{tag}">')
+      lines.append(f'      <domain domain_ref="{dom_id}" />')
+      lines.append("    </grid>")
+
+      lines.append(f'    <grid id="grid_{g}_3D_{tag}">')
+      lines.append(f'      <domain domain_ref="{dom_id}" />')
+      lines.append(f'      <axis axis_ref="{axis_3d}" />')
+      lines.append("    </grid>")
+
+      if include_hm:
+        lines.append(f'    <grid id="grid_{g}_hm_{tag}">')
+        lines.append("      <scalar>")
+        lines.append('        <reduce_domain operation="average" />')
+        lines.append("      </scalar>")
+        lines.append("    </grid>")
+    lines.append("")
+
+  lines.append("  </grid_definition>")
   return "\n".join(lines)
 
 
 def main():
   parser = argparse.ArgumentParser(
-      description=(
-          "Generate XIOS3 domain_def and grid_def XML blocks for NEMO 30S-90S"
-          " extractions."
-      )
+      description="Generate split XIOS3 domain_def and grid_def XML files for NEMO regional extractions."
   )
   parser.add_argument(
-      "nc_file", help="Path to domain_cfg.nc or a NEMO grid output NetCDF file"
+      "nc_dir", help="Directory containing <ORCA_GRID>/domain_cfg.nc folders"
   )
   parser.add_argument(
       "-g",
@@ -149,48 +163,50 @@ def main():
       help="Arakawa C-grid staggering to include (default: all)",
   )
   parser.add_argument(
-      "--lat",
-      type=float,
-      default=-30.0,
-      help="Northern latitude cutoff in degrees North (default: -30.0)",
-  )
-  parser.add_argument(
-      "--tag",
-      default="30S_90S",
-      help="Region suffix for XML IDs (default: 30S_90S)",
-  )
-  parser.add_argument(
       "--no-hm",
       action="store_true",
-      help="Omit scalar_definition and area-mean (hm) reduction grids",
+      help="Omit area-mean (hm) reduction grids",
   )
 
   args = parser.parse_args()
   grids = ["T", "U", "V", "F"] if args.grid == "all" else [args.grid]
 
+  # 1. Write ORCA-resolution-specific domain files
   for orca_grid in orca_grids:
-   domain_file_name = args.nc_file + '/' + orca_grid + '/domain_cfg.nc'
-   domain_file_name = domain_file_name.replace('//', '/')
-
-   xml_file_filename = 'extracted-subdomain-def-nemo-{}.xml.j2'.format(orca_grid)
-   with open(xml_file_filename, 'w', encoding="utf-8") as xml_file:
-    xml_file.write('<?xml version="1.0"?>\n\n')
-    xml_file.write('<!-- XIOS3 NEMO4.2 extracted subdomain definitions for {}-->\n\n'.format(orca_grid))
-    xml_file.write('<context id="nemo">\n\n')
+    domain_file = f"{args.nc_dir.rstrip('/')}/{orca_grid}/domain_cfg.nc"
+    domain_xml_filename = f"extracted-subdomain-domain-def-nemo-{orca_grid}.xml.j2"
 
     try:
-      bounds_by_grid = {
-          g: compute_bounds(domain_file_name, g, args.lat) for g in grids
+      region_bounds = {
+          reg["tag"]: {
+              g: compute_bounds(domain_file, g, reg["lat_min"], reg["lat_max"])
+              for g in grids
+          }
+          for reg in REGIONS
       }
-      xml_output = render_xios_xml(
-          orca_grid, bounds_by_grid, region_tag=args.tag, include_hm=not args.no_hm
-      )
+      domain_xml = render_domain_xml(region_bounds, grids)
     except Exception as e:
-      print(f"Error: {e}", file=sys.stderr)
+      print(f"Error processing {orca_grid}: {e}", file=sys.stderr)
       sys.exit(1)
 
-    xml_file.write(xml_output + "\n")
-    xml_file.write('\n</context>\n')
+    with open(domain_xml_filename, "w", encoding="utf-8") as f:
+      f.write('<?xml version="1.0"?>\n\n')
+      f.write(
+          f"<!-- XIOS3 NEMO4.2 extracted subdomain domain definitions for {orca_grid} -->\n\n"
+      )
+      f.write('<context id="nemo">\n\n')
+      f.write(domain_xml + "\n\n")
+      f.write("</context>\n")
+
+  # 2. Write single resolution-independent grid file
+  grid_xml_filename = "extracted-subdomain-grid-def-nemo.xml.j2"
+  grid_xml = render_grid_xml(grids, include_hm=not args.no_hm)
+  with open(grid_xml_filename, "w", encoding="utf-8") as f:
+    f.write('<?xml version="1.0"?>\n\n')
+    f.write("<!-- XIOS3 NEMO4.2 resolution-independent extracted subdomain grid definitions -->\n\n")
+    f.write('<context id="nemo">\n\n')
+    f.write(grid_xml + "\n\n")
+    f.write("</context>\n")
 
 
 if __name__ == "__main__":
