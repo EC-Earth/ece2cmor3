@@ -6,7 +6,7 @@ if [ "$#" -eq 1 ]; then
 
   version=$1
 
-  data_request_version=v1.2.2.5
+  data_request_version=v1.2.2.6
 
   data_request_version_manual_edit=v1.2.2.3
   # This data_request_version_manual_edit refers to the (possibly fresh) manually edited files in the directory:
@@ -87,7 +87,7 @@ if [ "$#" -eq 1 ]; then
   # Create the combined files with the CMIP7 requested variables for all priorities with the ECE3 - CMIP6 matched identification info where possible,
   # ordered in a way to allow convenient working on these lists:
   # Depending on the genecec-cmip7 input files:
-  #  cmip7-request-v1.2.2.5-all/cmip7-request-v1.2.2.5-all-alphabetic-ordered.xml
+  #  cmip7-request-v1.2.2.6-all/cmip7-request-v1.2.2.6-all-alphabetic-ordered.xml
   #  ./xml-files/genecec-cmip7/request-overview-cmip6-pextra-all-ECE3-CC-neat-formatted.xml
   #  ./xml-files/genecec-cmip7/ping-files/ec-earth-ping-neat-formatted.xml
   if [ "${request_update}" = true ]; then
@@ -114,7 +114,7 @@ if [ "$#" -eq 1 ]; then
   # Create an OIFS field_def file.
   # Depending on the genecec-cmip7 input files:
   #  ./xml-files/genecec-cmip7/ec-earth-definition/ec-earth-definition-inherited-neat-formatted.xml
-  #  ./xml-files/genecec-cmip7/identify-ece4-cmip7/cmip7-request-v1.2.2.5-all-full-priority.xml
+  #  ./xml-files/genecec-cmip7/identify-ece4-cmip7/cmip7-request-v1.2.2.6-all-full-priority.xml
   ./generate_cmip7_oifs_field_def.py ${data_request_version} -v -m > generate_cmip7_oifs_field_def.log
   ./generate_cmip7_oifs_field_def.py ${data_request_version} -v -a > generate_cmip7_oifs_field_def.log
   ./generate_cmip7_oifs_field_def.py ${data_request_version} -v    > generate_cmip7_oifs_field_def.log
@@ -154,12 +154,12 @@ if [ "$#" -eq 1 ]; then
  ## With that we can run (actually this script is REPLACED BY the            identify-ece4-cmip7-request.py script):
   # With that we can run (actually this script is REPLACED BY the simplified-identify-ece4-cmip7-request.py script):
   # Depending on the genecec-cmip7 input files:
-  #  cmip7-request-v1.2.2.5-all/cmip7-request-v1.2.2.5-all-frequency-ordered.xml
+  #  cmip7-request-v1.2.2.6-all/cmip7-request-v1.2.2.6-all-frequency-ordered.xml
   #  ./xml-files/genecec-cmip7/request-overview-cmip6-pextra-all-ECE3-CC-neat-formatted.xml
  #./cmip7-variable-identification-with-help-of-ECE3-CMIP6.py > cmip7-variable-identification-with-help-of-ECE3-CMIP6.log
 
 
-  # Archive the results from the cmip7-request.py call which creates the cmip7-request-v1.2.2.5-all:
+  # Archive the results from the cmip7-request.py call which creates the cmip7-request-v1.2.2.6-all:
   rsync -a --mkpath cmip7-request-${data_request_version}-all/ archive/cmip7-request-${data_request_version}-all/${version}
 
  ## Create a backup reference of all            identify-ece4-cmip7-request.py created files:
