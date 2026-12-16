@@ -138,7 +138,6 @@
  #  ./xml-files/genecec-cmip7/ping-files/ec-earth-ping-neat-formatted.xml
  #  Note that with the -m option there is an additional dependency on the manual edited XML files:
  #   xml-files/genecec-cmip7/identify-ece4-cmip7/cmip7-request-v1.2.2.6-all-full-identified-freq-mc-prio.xml
- #   xml-files/genecec-cmip7/identify-ece4-cmip7/cmip7-request-v1.2.2.6-all-full-var_identified-freq-mc-prio.xml
  #   xml-files/genecec-cmip7/identify-ece4-cmip7/cmip7-request-v1.2.2.6-all-full-unidentified-freq-realm-prio.xml
  #  from which the identification comment and comment author are taken.
  # Due to the merging of identification comments in maual edited files, three options follow for the next step:
@@ -207,7 +206,7 @@
 
  # Add a script which reads such xml files (which usually contain the requested variables of one experiment) and then
  # iteratates over each variable (i.e. each cmip7_compound_name) and search whether it exists in the identified file
- # (identified & var_identified files) which contains all identified variables.
+ # (identified files) which contains all identified variables.
  # Having these additional attributes:
  #  <variable  status="identified"     model_component="ifs"  other_component="tm5" ifs_shortname="q"
  #             varname_code="133.128"  "  expression="None"
@@ -233,7 +232,6 @@
 
  # Archive the most important, best ordered XML files:
  rsync -a xml-files/genecec-cmip7/identify-ece4-cmip7/cmip7-request-v1.2.2.6-all-full-identified-freq-mc-prio.xml      xml-files/
- rsync -a xml-files/genecec-cmip7/identify-ece4-cmip7/cmip7-request-v1.2.2.6-all-full-var_identified-freq-mc-prio.xml  xml-files/
  rsync -a xml-files/genecec-cmip7/identify-ece4-cmip7/cmip7-request-v1.2.2.6-all-full-unidentified-freq-realm-prio.xml xml-files/
 
  # Archive the basic file for identifying the variable code names of M7 (so far denoted with place holders):
@@ -282,7 +280,6 @@
 # - Use request overview neat formatted file to loop over the identified variables and add / adjust / compare
 #   the ECE field_def file
 # - lpjg variables via .ins files
-# - The identified and var_identified variables need to be incorporated into the ECE4 field_def file.
 
 
 # Source: https://wcrp-cmip.github.io/cmip7-guidance/CMIP7/global_attributes/
