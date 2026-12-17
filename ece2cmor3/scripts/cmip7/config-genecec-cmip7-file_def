@@ -5,6 +5,7 @@
 data_request_filename       = 'xml-files/experiment-requests/cmip7-request-v1.2.2.6-core.xml'
 data_request_filename       = 'xml-files/experiment-requests/cmip7-request-v1.2.2.6-piControl-priority-ordered.xml'
 data_request_filename       = 'xml-files/experiment-requests/cmip7-request-v1.2.2.6-historical-priority-ordered.xml'
+data_request_filename       = 'xml-files/experiment-requests/cmip7-request-v1.2.2.6-esm-piControl-priority-ordered.xml'
 data_request_filename       = 'xml-files/experiment-requests/cmip7-request-v1.2.2.6-esm-hist-priority-ordered.xml'
 identified_filename         = 'xml-files/genecec-cmip7/identify-ece4-cmip7/cmip7-request-v1.2.2.6-all-full-identified-freq-mc-prio.xml'
 # This field_def file should be an "inherited" field_def file:
