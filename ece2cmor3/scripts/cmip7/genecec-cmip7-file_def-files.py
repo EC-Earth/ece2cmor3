@@ -77,7 +77,7 @@ def write_xml_file_group_opening(xml_file, file_group_id):
     write_xml_variable(xml_file, 'experiment_id'  , '{{experiment.id}}'    )
     write_xml_variable(xml_file, 'source_id'      , 'EC-Earth4_ESM-1-1'    )
     write_xml_variable(xml_file, 'institution_id' , 'EC-Earth-Consortium'  )
-    write_xml_variable(xml_file, 'model_version'  , 'EC-Earth4 v4.1.11'    )
+    write_xml_variable(xml_file, 'model_version'  , 'EC-Earth4 v4.1.12'    )
     write_xml_variable(xml_file, 'genecec_version', 'v2.6'                 )
    #write_xml_variable(xml_file, '', '')
     xml_file.write('    </variable_group>\n')
