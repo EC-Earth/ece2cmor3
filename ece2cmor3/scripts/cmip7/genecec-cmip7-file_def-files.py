@@ -39,6 +39,7 @@ def print_message_list(message_list):
      print()
     return
 
+
 def root_of_xml_file(xml_file_name, file_description, verbose=False):
     if os.path.isfile(xml_file_name) == False:
      print(' The file {} does not exist.'.format(xml_file_name))
@@ -50,6 +51,7 @@ def root_of_xml_file(xml_file_name, file_description, verbose=False):
     tree_xml_file = ET.parse(xml_file_name)
     return tree_xml_file.getroot()
 
+
 def write_xml_file_opening(xml_file_filename, component):
     Path(xml_file_filename).parent.mkdir(parents=True, exist_ok=True) # Ensure the dir and subdirs are created
     xml_file = open(xml_file_filename, 'w')
@@ -60,8 +62,10 @@ def write_xml_file_opening(xml_file_filename, component):
     # To create uuid's automatically by XIOS3, add: uuid_name="tracking_id" uuid_format="hdl:21.14100/%uuid%" for direct cmorisation (one var per file)
     return xml_file
 
+
 def write_xml_variable(xml_file, attribute_name, attribute_value):
     xml_file.write('     <variable name={:25}> {:<25} </variable>\n'.format('"' + attribute_name + '"', attribute_value))
+
 
 def write_xml_file_group_opening(xml_file, file_group_id):
     xml_file.write('  <file_group id="{}">\n'.format(file_group_id))
@@ -89,14 +93,17 @@ def write_xml_file_group_opening(xml_file, file_group_id):
     xml_file.write('    </variable_group>\n')
     return
 
+
 def write_xml_file_group_closing(xml_file):
     xml_file.write('  </file_group>\n')
     return
+
 
 def write_xml_file_closing(xml_file):
     xml_file.write('</file_definition>\n')
     xml_file.close()
     return
+
 
 def write_xml_file_group(file_def_file, id_file_group, model_dict, verbose):
     # ii corresponds with: grid
@@ -118,6 +125,7 @@ def write_xml_file_group(file_def_file, id_file_group, model_dict, verbose):
           write_file_group_body_to_xml_file(file_def_file, ii, jj, mm, kk, model_dict[ii][jj][mm][kk])
     write_xml_file_group_closing(file_def_file)
     return
+
 
 def map_to_xios_freq(frequency):
     # Those frequency strings which differ in XIOS from CMIP7 are mapped:
@@ -149,12 +157,12 @@ def map_to_xios_freq(frequency):
          frequency =  '10y'
     return frequency
 
+
 def write_file_group_body_to_xml_file(xml_file, grid, output_freq, realm, region, list_with_xml_lines_of_group):
     # Add a group only if it has some content:
     if len(list_with_xml_lines_of_group) != 0:
     #if region == 's30': region = '30S-90S'
      if region == 's30': region = '30Sto90S'
-    #group_id  = grid.strip() + '_' + output_freq.strip() + '_' + realm.strip() + '_' + region.strip()
      group_id  = realm.strip() + '_' + grid.strip() + '_' + output_freq.strip() + '_' + region.strip()
      xios_freq = map_to_xios_freq(output_freq.strip())
      if output_freq in ['fx']:
@@ -167,16 +175,10 @@ def write_file_group_body_to_xml_file(xml_file, grid, output_freq, realm, region
       split_freq = ' split_freq="1y" split_freq_format="%y%mo%d"'
      elif output_freq in ['1hr', '3hr', '6hr']:
       split_freq = ' split_freq="1y" split_freq_format="%y%mo%d%h%mi"'
-    #print(' {:50} {}'.format(split_freq, output_freq))
 
-   ##xml_file.write('    <file id="id_file_{}" name_suffix="_{}" output_freq="{}"{}>\n'.format(group_id, group_id, xios_freq, split_freq))
      if False:
-      # Classic case over several lines:
+      # The several line (classic) case:
       xml_file.write('    <file id="id_file_{}" name_suffix="_{}" output_freq="{}"{}\n'.format(group_id, group_id, xios_freq, split_freq))
-      # Write the xios3_finetuning jinja if-block
-      # {%- if model_config.xios.xios3_finetuning %}
-      #           mode="write" gatherer="ugatherer" writer="uwriter" using_server2="true"
-      # {%- endif %}
       xml_file.write('      {%- if model_config.xios.xios3_finetuning %}\n')
       xml_file.write('        mode="write" gatherer="ugatherer" writer="uwriter" using_server2="true"\n')
       xml_file.write('      {%- endif %}\n')
@@ -195,6 +197,7 @@ def write_file_group_body_to_xml_file(xml_file, grid, output_freq, realm, region
       xml_file.write('{}\n'.format(xml_line))
      xml_file.write('    </file>\n')
     return
+
 
 def determine_operation_value(element):
   if   element.get('branding_suffix')[:5] == 'tavg-':
@@ -220,8 +223,8 @@ def determine_operation_value(element):
   return operation
 
 
-
 templates_xios_path = '~/ec-earth/ecearth4/scripts/runtime/templates/xios/'
+grid_def_paths  = [templates_xios_path + 'grid_def_nemo.xml.j2']
 field_def_paths = [templates_xios_path + 'field_def_nemo-oce.xml.j2'      , \
                    templates_xios_path + 'field_def_nemo-ice.xml.j2'      , \
                    templates_xios_path + 'field_def_nemo-pisces.xml.j2'   , \
@@ -231,8 +234,6 @@ field_def_paths = [templates_xios_path + 'field_def_nemo-oce.xml.j2'      , \
                    templates_xios_path + 'field_def_oifs_cmip6.xml.j2'    , \
                    templates_xios_path + 'context_nemo.xml.j2'              \
                   ]
-
-grid_def_paths = [templates_xios_path + 'grid_def_nemo.xml.j2']
 
 
 def load_valid_xios_ids_0(field_def_paths):
@@ -245,6 +246,7 @@ def load_valid_xios_ids_0(field_def_paths):
           valid_ids.add(elem.attrib["id"])
   return valid_ids
 
+
 def load_valid_xios_ids(xml_paths, tags=("field", "variable")):
   valid_ids = set()
   for path in xml_paths:
@@ -254,6 +256,7 @@ def load_valid_xios_ids(xml_paths, tags=("field", "variable")):
         if "id" in elem.attrib:
           valid_ids.add(elem.attrib["id"].strip())
   return valid_ids
+
 
 def is_field_supported(fref, grid_ref, expression, valid_id_list, valid_grid_list):
   # 1a. Check wheter the field_ref exists in the list of valid ids of the field_def files
@@ -286,16 +289,11 @@ def is_field_supported(fref, grid_ref, expression, valid_id_list, valid_grid_lis
         "tan",
         "min",
         "max",
-       #"convSpsu",
-       #"rho0",
     }
     if not (tokens - reserved).issubset(valid_id_list):
      print(' Omit-case-B {:18} because the field_def files do not contain a referenced ID in its expression: {}.'.format(str(fref), expression.strip()))
      return False
   return True
-
-
-
 
 
 def generate_xml_line_for_variable(cmip7_element, field_id, verbosity):
@@ -346,18 +344,15 @@ def generate_xml_line_for_variable(cmip7_element, field_id, verbosity):
 
     branding_suffix = cmip7_element.get('branding_suffix')
     region          = cmip7_element.get('region')
-    # When branding suffix indicates a horizontal mean ("-hm-" or dimensions == "time"):
-   #if "-hm-" in branding_suffix or dimensions.strip() == "time":
-    if "-hm-" in branding_suffix:
+   #if '-hm-' in branding_suffix or dimensions.strip() == "time":
+    if '-hm-' in branding_suffix:
      #print('Catch horizontal mean: {}'.format(cmip7_element.get('cmip7_compound_name')))
       if field_id == "sss":
-        print(' A: ', branding_suffix, field_id, cmip7_element.get('dimensions'))
         if region == "30S-90S":
           field_id = "sss_30S_90S"
           grid_ref = "grid_T_hm_30S_90S"
         else:
           grid_ref = "grid_T_hm"
-        print(' B: ', branding_suffix, field_id, grid_ref)
 
 
     if True:
@@ -571,6 +566,7 @@ def add_xml_line_to_selected_group(cmip7_element, field_id, list_cluster, messag
      message_list['freq'].append(' Warning: unknown output_freq: {:20} {:7} {:9} {}'.format(grid, output_freq, realm, region))
     return
 
+
 def map_to_lpjg_freq(frequency):
     # Determine the LPJG frequency naming in the .ins file
     if   frequency == 'day':
@@ -584,6 +580,7 @@ def map_to_lpjg_freq(frequency):
          sys.exit(' Stop in: {} due to unknown LPJG frequency'.format(sys.argv[0]))
     return lpjg_freq
 
+
 def add_lpjg_ins_line(element_dr, list_of_lpjg_ins_lines, message_list_lpjg_ins_vars):
     # Determine the CMIP6 LPJG CMOR name for in the .ins file:
     lpjg_var  = element_dr.get('physical_parameter_name')
@@ -596,6 +593,7 @@ def add_lpjg_ins_line(element_dr, list_of_lpjg_ins_lines, message_list_lpjg_ins_
     message = ' {:66} {}'.format(lpjg_ins_file_line, element_dr.get('cmip7_compound_name'))
     message_list_lpjg_ins_vars.append(message)
     return
+
 
 def write_lpjg_ins_file(lpjg_ins_file_filename, list_of_lpjg_ins_lines):
     Path(lpjg_ins_file_filename).parent.mkdir(parents=True, exist_ok=True) # Ensure the dir and subdirs are created
