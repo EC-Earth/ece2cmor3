@@ -456,12 +456,6 @@ def add_xml_line_to_selected_group(cmip7_element, field_id, list_cluster, messag
     if field_id in legacy_basin_diagnostics_map:
      print(' Legacy catch {:15}: New id: {:10} with grid_ref="{}"'.format(field_id, legacy_basin_diagnostics_map[field_id]['field_ref'], legacy_basin_diagnostics_map[field_id]['grid_ref']))
 
-    zonal_reductions = {
-        "stfhtn"  : "znl_T_3D",  # Ocean  Physics Diagnostics; znltem (nemo internal naming)
-        "stfsan"  : "znl_T_3D",  # Ocean  Physics Diagnostics; znlsal (nemo internal naming)
-        "bmgc_znl": "znl_T_2D",  # PISCES Zonal   Diagnostics (if compiled with BGC zonal averages)
-    }
-
     if False:
      # Part of the solution to add the hm sshsteric (however first successful test was with manual adjusted file_def)
      if field_id in ['sshsteric']:
@@ -528,8 +522,6 @@ def add_xml_line_to_selected_group(cmip7_element, field_id, list_cluster, messag
                  # Dirty fix for expressions:
                  xml_line = xml_line.replace('sopht_vt_3bsn', legacy_basin_diagnostics_map['sopht_vt_3bsn']['field_ref'])
                  xml_line = xml_line.replace('sopst_vs_3bsn', legacy_basin_diagnostics_map['sopst_vs_3bsn']['field_ref'])
-         #elif field_id in zonal_reductions:
-         #       grid = zonal_reductions[field_id]
           else:
                 grid = 'other'
                 message_list['grid'].append(' Warning: case {:3} not covered in {:4} part with element_fd = None with {:48} {:6} {:12} {}'.format( \
