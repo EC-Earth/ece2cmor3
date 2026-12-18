@@ -665,16 +665,7 @@ if len(sys.argv) == 2:
 
     model_component = element_identified.get('model_component')
     if model_component == 'nemo':
-#    # Convert NEMO3.6 rau0 by NEMO 4.2 rho0: (Actually better to adjust this already in the ping files)
-#    if 'rau0' in element_identified.get('expression'):
-#     element_identified.set('expression', element_identified.get('expression').replace('rau0', 'rho0'))
-#    # Convert NEMO3.6 sopht_vt_3bsn by NEMO 4.2 sophtvtr: (Actually better to adjust this already in the ping files)
-#    if 'sopht_vt_3bsn' in element_identified.get('expression'):
-#     element_identified.set('expression', element_identified.get('expression').replace('sopht_vt_3bsn', 'sophtvtr'))
-#    if 'sopst_vs_3bsn' in element_identified.get('expression'):
-#     element_identified.set('expression', element_identified.get('expression').replace('sopst_vs_3bsn', 'sopstvtr'))
-
-     # Check whether the used field_ref has an corresponding existing id in one of the field_def files,
+     # Check whether the used field_ref has a corresponding existing id in one of the field_def files,
      # if not omit this variable and print a log message
      if(is_field_supported(element_identified.get('varname_code'), \
                            element_identified.get('grid_ref')    , \
