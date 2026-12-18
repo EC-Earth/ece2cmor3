@@ -428,14 +428,6 @@ def add_xml_line_to_selected_group(cmip7_element, field_id, list_cluster, messag
   #elif field_id in ['sshthster']:
   # print(' Omit {} which is based on the sali_ref_clim_monthly.nc (woa13-levitus-L75.nc) file'.format(field_id))
    else:
-    if False:
-     # Part of the solution to add the hm sshsteric (however first successful test was with manual adjusted file_def)
-     if field_id in ['sshsteric']:
-      if cmip7_element.get('region') == '30S-90S':
-       field_id = 'sss_30S_90S'
-      else:
-       field_id = 'sss'
-
     model_component = cmip7_element.get('model_component')
     output_freq     = cmip7_element.get('frequency')
     realm           = cmip7_element.get('modeling_realm').split(' ', 1)[0] # In case multiple realms, take the first one
