@@ -13,7 +13,7 @@
  Call example:
   ./generate_cmip7_oifs_field_def.py v1.2.2.6 -v > generate_cmip7_oifs_field_def.log
 
- It creates the file:
+ It creates the files:
   xml-files/genecec-cmip7/oifs-field_def/field_def_oifs_cmip7.xml.j2
   xml-files/genecec-cmip7/oifs-field_def/field_def_oifs_cmip7_id_none.xml.j2
   xml-files/genecec-cmip7/oifs-field_def/field_def_oifs_cmip7_id_m7.xml.j2
