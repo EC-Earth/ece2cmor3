@@ -289,6 +289,17 @@
     <field id="INTPNEW"     long_name="Vertically integrated new primary production"        unit="mol/m2/s"  grid_ref="grid_T_vsum"  detect_missing_value="true" > TPNEW * e3t </field >
     <field id="INTPBFE"     long_name="Vertically integrated of biogenic iron production"   unit="mol/m2/s"  grid_ref="grid_T_vsum"  detect_missing_value="true" > TPBFE * e3t </field >
     <field id="INTPBSI"     long_name="Vertically integrated of biogenic Si production"     unit="mol/m2/s"  grid_ref="grid_T_vsum"  detect_missing_value="true" > PBSi * e3t </field >
+    <!-- Custom CMIP vertically integrated PISCES diagnostics -->
+    <field id="INTPCAL"     long_name="Vertically integrated calcite production"              unit="mol/m2/s"  grid_ref="grid_T_vsum"  detect_missing_value="true" > PCAL * e3t </field >
+    <field id="INTPOC"      long_name="Vertically integrated particulate organic carbon"      unit="mmol/m2"   grid_ref="grid_T_vsum"  detect_missing_value="true" > POC_e3t + GOC_e3t </field >
+
+    <!-- Vertically integrated 3D iron sources (needed to sum with 2D Irondep + Ironice) -->
+    <field id="INTIronsed"  long_name="Vertically integrated iron deposition from sediment"   unit="mol/m2/s"  grid_ref="grid_T_vsum"  detect_missing_value="true" > Ironsed * e3t </field >
+    <field id="INTHYDR"     long_name="Vertically integrated iron input from hydrothermal vents" unit="mol/m2/s" grid_ref="grid_T_vsum" detect_missing_value="true" > HYDR * e3t </field >
+    <field id="IronSupply"  long_name="Total external iron supply to ocean"                   unit="mol/m2/s"  grid_ref="grid_T_2D"    detect_missing_value="true" > Irondep + Ironice + INTIronsed + INTHYDR </field >
+
+    <!-- Total external nitrogen supply (biological N fixation; add atmospheric/river N deposition if enabled) -->
+    <field id="NitrSupply"  long_name="Total nitrogen supply to ocean"                        unit="mol/m2/s"  grid_ref="grid_T_2D"    detect_missing_value="true" > INTNFIX </field >
 
     <!-- PISCES light : variables available with key_pisces_reduced -->
     <field id="FNO3PHY"     long_name="FNO3PHY"                                 unit=""          grid_ref="grid_T_3D" />

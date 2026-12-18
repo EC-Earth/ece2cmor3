@@ -116,6 +116,14 @@ that are available in the tidal-forcing implementation (see
     <field id="e3tb"         long_name="bottom T-cell thickness"             standard_name="bottom_cell_thickness" unit="m"   grid_ref="grid_T_2D"/>
     <field id="e3t_300"      field_ref="e3t"                grid_ref="grid_T_zoom_300"       detect_missing_value="true" />
     <field id="e3t_vsum300"  field_ref="e3t_300"            grid_ref="grid_T_vsum"   detect_missing_value="true" />
+
+    <!-- Vertical cell-thickness sums for full-depth, 0-700m, and 0-2000m (eORCA1 / eORCA025 L75; e3t_300/e3t_vsum300 already defined above) -->
+    <field id="e3t_vsum"     field_ref="e3t"                grid_ref="grid_T_vsum"       detect_missing_value="true" />
+    <field id="e3t_700"      field_ref="e3t"                grid_ref="grid_T_zoom_700"   detect_missing_value="true" />
+    <field id="e3t_vsum700"  field_ref="e3t_700"            grid_ref="grid_T_vsum"       detect_missing_value="true" />
+    <field id="e3t_2000"     field_ref="e3t"                grid_ref="grid_T_zoom_2000"  detect_missing_value="true" />
+    <field id="e3t_vsum2000" field_ref="e3t_2000"           grid_ref="grid_T_vsum"       detect_missing_value="true" />
+
     <field id="masscello"    long_name="Sea Water Mass per unit area"   standard_name="sea_water_mass_per_unit_area"   unit="kg/m2"   grid_ref="grid_T_3D"/>
     <field id="volcello"     long_name="Ocean Volume"                   standard_name="ocean_volume"   unit="m3"       grid_ref="grid_T_3D"/>
     <field id="toce"         long_name="Sea Water Conservative Temperature"  standard_name="sea_water_conservative_temperature" unit="degC"     grid_ref="grid_T_3D"/>
@@ -123,9 +131,21 @@ that are available in the tidal-forcing implementation (see
     <field id="soce"         long_name="Salinity"                            standard_name="sea_water_absolute_salinity"        unit="1e-3"     grid_ref="grid_T_3D"/>
     <field id="soce_e3t"     long_name="Salinity (thickness weighted)"                                                          unit="1e-3*m"   grid_ref="grid_T_3D" > soce * e3t </field >
 
+    <!-- Full-depth, 0-300m, 0-700m, and 0-2000m vertical mean conservative temperature (eORCA1 / eORCA025 L75) -->
+    <field id="toce_e3t_vsum"     field_ref="toce_e3t"          unit="degree_C*m"   grid_ref="grid_T_vsum"      detect_missing_value="true" />
+    <field id="toce_vmean"        field_ref="toce_e3t_vsum"     unit="degree_C"     grid_ref="grid_T_vsum"      detect_missing_value="true" > toce_e3t_vsum/e3t_vsum </field>
+
     <field id="toce_e3t_300"      field_ref="toce_e3t"          unit="degree_C*m"   grid_ref="grid_T_zoom_300"      detect_missing_value="true" />
     <field id="toce_e3t_vsum300"  field_ref="toce_e3t_300"      unit="degress_C*m"  grid_ref="grid_T_vsum"  detect_missing_value="true" />
     <field id="toce_vmean300"     field_ref="toce_e3t_vsum300"  unit="degree_C"     grid_ref="grid_T_vsum"  detect_missing_value="true" > toce_e3t_vsum300/e3t_vsum300 </field>
+
+    <field id="toce_e3t_700"      field_ref="toce_e3t"          unit="degree_C*m"   grid_ref="grid_T_zoom_700"  detect_missing_value="true" />
+    <field id="toce_e3t_vsum700"  field_ref="toce_e3t_700"      unit="degree_C*m"   grid_ref="grid_T_vsum"      detect_missing_value="true" />
+    <field id="toce_vmean700"     field_ref="toce_e3t_vsum700"  unit="degree_C"     grid_ref="grid_T_vsum"      detect_missing_value="true" > toce_e3t_vsum700/e3t_vsum700 </field>
+
+    <field id="toce_e3t_2000"     field_ref="toce_e3t"          unit="degree_C*m"   grid_ref="grid_T_zoom_2000" detect_missing_value="true" />
+    <field id="toce_e3t_vsum2000" field_ref="toce_e3t_2000"     unit="degree_C*m"   grid_ref="grid_T_vsum"      detect_missing_value="true" />
+    <field id="toce_vmean2000"    field_ref="toce_e3t_vsum2000" unit="degree_C"     grid_ref="grid_T_vsum"      detect_missing_value="true" > toce_e3t_vsum2000/e3t_vsum2000 </field>
 
     <!-- AGRIF sponge -->
     <field id="agrif_spt"         long_name=" AGRIF t-sponge coefficient"   unit=" " />
@@ -154,6 +174,7 @@ that are available in the tidal-forcing implementation (see
     <field id="temp_3m"      long_name="temperature at 3m"                                                                                      unit="degC"     />
 
     <field id="sss"          long_name="sea surface salinity"                               standard_name="sea_surface_salinity"                unit="1e-3"     />
+    <field id="sss_30S_90S"  field_ref="sss" grid_ref="grid_T_2D_30S_90S" />
     <field id="sss2"         long_name="square of sea surface salinity"                                                                         unit="1e-6"      > sss * sss </field >
     <field id="sssmax"       long_name="max of sea surface salinity"      field_ref="sss"   operation="maximum"                                                 />
     <field id="sssmin"       long_name="min of sea surface salinity"      field_ref="sss"   operation="minimum"                                                 />
