@@ -9,7 +9,8 @@ import numpy as np
   ./create-xios-extracted_grids.py /hpcperm/gdjk/ece-4-inidata/nemo/domain/
   ./create-xios-extracted_grids.py /hpcperm/gdjk/ece-4-inidata/nemo/domain/ -g T
 
- find /hpcperm/gdjk/ece-4-inidata/nemo/ -name domain_cfg.nc
+ find /hpcperm/gdjk/ece-4-inidata/nemo/  -name domain_cfg.nc
+ find /hpcperm/nktr/ece4-custom-inidata/ -name domain_cfg.nc
 
 
  Further XIOS3 context instructions:
@@ -36,14 +37,13 @@ import numpy as np
 
 '''
 
-
 orca_grids = [
     "PALEORCA2",
     "ORCA2",
     "ORCA1",
     "eORCA1",
     "eORCA1_ISO",
-    # "eORCA025",
+    "eORCA025",
 ]
 
 REGIONS = [
@@ -189,6 +189,9 @@ def main():
   for orca_grid in orca_grids:
     domain_file = f"{args.nc_dir.rstrip('/')}/{orca_grid}/domain_cfg.nc"
     domain_xml_filename = f"extracted-subdomain-domain-def-nemo-{orca_grid}.xml.j2"
+    if orca_grid == 'eORCA025':
+     # Overrule for the eORCA025 case, because that is in another location:
+     domain_file = f"/hpcperm/nktr/ece4-custom-inidata/nemo/nemo/domain/eORCA025/domain_cfg.nc"
 
     try:
       region_bounds = {
