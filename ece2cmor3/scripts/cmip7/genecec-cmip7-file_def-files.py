@@ -427,11 +427,9 @@ def add_xml_line_to_selected_group(cmip7_element, field_id, list_cluster, messag
    elif field_id in ['botpres'] and cmip7_element.get('physical_parameter_name') == 'pso':
      print(' Warning: Due to implemtation issues {:20} is not included in the output'.format(field_id))
   #elif field_id in ['sophtvtr', 'sophteiv', 'sophtove', 'sophtove', 'sopstvtr', 'sopstove', 'sopstove', 'zomsf']:
-  # # For now leaving out the diaptr ptr variables:
-  # print(' Warning: Due to implemtation issues {} is not included in the output'.format(field_id))
-  #elif field_id in ['sshthster']: # sshsteric
-  # # For now leaving out the sali_ref_clim_monthly.nc (woa13-levitus-L75.nc) variables:
-  # print(' Warning: Due to implemtation issues {} is not included in the output'.format(field_id))
+  # print(' Omit the diaptr ptr variable {}'.format(field_id))
+  #elif field_id in ['sshthster']:
+  # print(' Omit {} which is based on the sali_ref_clim_monthly.nc (woa13-levitus-L75.nc) file'.format(field_id))
    else:
     # Mapping of legacy basin diagnostics to NEMO 4.2, i.e. the XIOS field_ref and grid_ref:
     legacy_basin_diagnostics_map = {
