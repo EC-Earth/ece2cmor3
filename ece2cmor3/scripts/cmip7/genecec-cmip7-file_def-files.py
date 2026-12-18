@@ -428,34 +428,6 @@ def add_xml_line_to_selected_group(cmip7_element, field_id, list_cluster, messag
   #elif field_id in ['sshthster']:
   # print(' Omit {} which is based on the sali_ref_clim_monthly.nc (woa13-levitus-L75.nc) file'.format(field_id))
    else:
-    # Mapping of legacy basin diagnostics to NEMO 4.2, i.e. the XIOS field_ref and grid_ref:
-    legacy_basin_diagnostics_map = {
-      # 1. Total Transports (Note the structural name change to vtr)
-      "sopht_vt_3bsn":  {"field_ref": "sophtvtr",  "grid_ref": "znl_T_2D"}, # Total Heat Transport
-      "sopst_vs_3bsn":  {"field_ref": "sopstvtr",  "grid_ref": "znl_T_2D"}, # Alternative total salt transport name
-      "sopst_vt_3bsn":  {"field_ref": "sopstvtr",  "grid_ref": "znl_T_2D"}, # Standard total Salt Transport
-      # 2. Overturning Components (Stripped _3bsn)
-      "sophtove_3bsn":  {"field_ref": "sophtove",  "grid_ref": "znl_T_2D"}, # Overturning Heat Transport
-      "sopstove_3bsn":  {"field_ref": "sopstove",  "grid_ref": "znl_T_2D"}, # Overturning Salt Transport
-      # 3. Gyre Components (Stripped _3bsn)
-      "sophtgyre_3bsn": {"field_ref": "sophtgyre", "grid_ref": "znl_T_2D"}, # Gyre Heat Transport
-      "sopstgyre_3bsn": {"field_ref": "sopstgyre", "grid_ref": "znl_T_2D"}, # Gyre Salt Transport
-      # 4. Barotropic Components (Stripped _3bsn)
-      "sophtbtr_3bsn":  {"field_ref": "sophtbtr",  "grid_ref": "znl_T_2D"}, # Barotropic Heat Transport
-      "sopstbtr_3bsn":  {"field_ref": "sopstbtr",  "grid_ref": "znl_T_2D"}, # Barotropic Salt Transport
-      # 5. Mesoscale Eddy Advection Fluxes (Stripped _3bsn)
-      "sophteiv_3bsn":  {"field_ref": "sophteiv",  "grid_ref": "znl_T_2D"}, # Eddy Induced Heat Transport
-      "sopsteiv_3bsn":  {"field_ref": "sopsteiv",  "grid_ref": "znl_T_2D"}, # Eddy Induced Salt Transport
-      # 6. Lateral Diffusion / Mixing Components (Stripped _3bsn)
-      "sophtldf_3bsn":  {"field_ref": "sophtldf",  "grid_ref": "znl_T_2D"}, # Lateral Diffusive Heat Transport
-      "sopstldf_3bsn":  {"field_ref": "sopstldf",  "grid_ref": "znl_T_2D"}, # Lateral Diffusive Salt Transport
-      # 7. Core Zonal Structural Variables (Note the W-staggering shift on overturning streamfunction)
-      "zomsf_3bsn"   :  {"field_ref": "zomsf",     "grid_ref": "znl_W_3D"}, # Overturning Stream-Function
-      "mld_3bsn"     :  {"field_ref": "zotem",     "grid_ref": "znl_T_3D"}, # Zonal Mean Temperature profile
-    }
-    if field_id in legacy_basin_diagnostics_map:
-     print(' Legacy catch {:15}: New id: {:10} with grid_ref="{}"'.format(field_id, legacy_basin_diagnostics_map[field_id]['field_ref'], legacy_basin_diagnostics_map[field_id]['grid_ref']))
-
     if False:
      # Part of the solution to add the hm sshsteric (however first successful test was with manual adjusted file_def)
      if field_id in ['sshsteric']:
