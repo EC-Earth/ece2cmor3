@@ -73,7 +73,7 @@ import logging
 import re
 from os.path import expanduser
 
-from nemo_36_to_42_mapping import NEMO36_TO_42_v4, map_and_adjust_nemo_36_to_42_legacy
+from nemo_36_to_42_mapping import map_and_adjust_nemo_36_to_42_legacy
 
 error_message   = '\n \033[91m' + 'Error:'   + '\033[0m'        # Red    error   message
 warning_message = '\n \033[93m' + 'Warning:' + '\033[0m'        # Yellow warning message
