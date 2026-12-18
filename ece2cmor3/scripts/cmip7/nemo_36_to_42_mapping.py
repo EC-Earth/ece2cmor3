@@ -8,7 +8,7 @@ import re
 #   - new_expr: None = keep existing expression; "" = clear expression; str = replace expression
 #   - new_grid_ref: None = keep existing grid_ref; "" = remove grid_ref (inherit from field_def); str = set grid_ref
 
-NEMO36_TO_42_v4 = {
+NEMO36_TO_42 = {
     # --- Sea ice (LIM3 -> SI3, field_def_nemo-ice.xml.j2) ---
     "uice_mv":                 ("uice_cmip"           , None                            , None             ),
     "vice_mv":                 ("vice_cmip"           , None                            , None             ),
@@ -120,8 +120,8 @@ NEMO36_TO_42_v4 = {
 
 def map_and_adjust_nemo_36_to_42_legacy(field_elem):
   fref = field_elem.attrib.get("field_ref")
-  if fref in NEMO36_TO_42_v4:
-    new_fref, new_expr, new_grid = NEMO36_TO_42_v4[fref]
+  if fref in NEMO36_TO_42:
+    new_fref, new_expr, new_grid = NEMO36_TO_42[fref]
     field_elem.set("field_ref", new_fref)
 
     if new_expr is not None:
@@ -144,8 +144,8 @@ def map_and_adjust_nemo_36_to_42_legacy(field_elem):
     field_elem.text = re.sub(
         r"\b[a-zA-Z_][a-zA-Z0-9_]*\b",
         lambda m: (
-            NEMO36_TO_42_v4[m.group(0)][0]
-            if m.group(0) in NEMO36_TO_42_v4
+            NEMO36_TO_42[m.group(0)][0]
+            if m.group(0) in NEMO36_TO_42
             else m.group(0)
         ),
         field_elem.text,
