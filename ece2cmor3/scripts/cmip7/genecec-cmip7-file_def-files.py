@@ -418,9 +418,6 @@ def generate_xml_line_for_variable(cmip7_element, field_id, verbosity):
     return element_fd, xml_line
 
 
-# Note: there are cases left which are not covered due to deviating dimensional shape and
-# a lacking grid_ref definition (see the warning list). In case of a non earlier catched
-# frequency or region, another warning will be given.
 def add_xml_line_to_selected_group(cmip7_element, field_id, list_cluster, message_list):
    if field_id in ['uocetr_vsum_cumul']:
     print(' Warning: Due to implemtation issues {:20} is not included in the output'.format(field_id))
@@ -533,9 +530,6 @@ def add_xml_line_to_selected_group(cmip7_element, field_id, list_cluster, messag
                  xml_line = xml_line.replace('sopst_vs_3bsn', legacy_basin_diagnostics_map['sopst_vs_3bsn']['field_ref'])
          #elif field_id in zonal_reductions:
          #       grid = zonal_reductions[field_id]
-         #elif "taum" in field_id or "tauo" in field_id:
-         #       # 3. Ultimate structural default based on cell-type keywords in field names
-         #       grid = 'T_2D'
           else:
                 grid = 'other'
                 message_list['grid'].append(' Warning: case {:3} not covered in {:4} part with element_fd = None with {:48} {:6} {:12} {}'.format( \
