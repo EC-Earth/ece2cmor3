@@ -511,17 +511,6 @@ def add_xml_line_to_selected_group(cmip7_element, field_id, list_cluster, messag
                      #print(' Inform: in olevel determination the grid_ref="T_3D" is set for {}'.format(field_id))
           elif cmip7_element.get('dimensions') == 'time':
                  grid = 'time'
-          elif field_id in legacy_basin_diagnostics_map:
-                #print(' CATCH')
-                 # This needs an upstream fix, there where the ECE4 field_def file is created.
-                 grid = legacy_basin_diagnostics_map[field_id]['grid_ref']
-                 xml_line = xml_line.replace(field_id, legacy_basin_diagnostics_map[field_id]['field_ref'])
-                 # Adhoc fix of alignment:
-                 xml_line = xml_line.replace('priority="', '     priority="') # Fix alignment
-                 xml_line = xml_line.replace(' > '       , '      > '       ) # Fix alignment
-                 # Dirty fix for expressions:
-                 xml_line = xml_line.replace('sopht_vt_3bsn', legacy_basin_diagnostics_map['sopht_vt_3bsn']['field_ref'])
-                 xml_line = xml_line.replace('sopst_vs_3bsn', legacy_basin_diagnostics_map['sopst_vs_3bsn']['field_ref'])
           else:
                 grid = 'other'
                 message_list['grid'].append(' Warning: case {:3} not covered in {:4} part with element_fd = None with {:48} {:6} {:12} {}'.format( \
