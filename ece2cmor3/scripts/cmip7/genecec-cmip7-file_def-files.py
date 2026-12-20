@@ -71,9 +71,9 @@ def write_xml_file_group_opening(xml_file, file_group_id):
     xml_file.write('  <file_group id="{}">\n'.format(file_group_id))
     # Write global attributes via XIOS3 variables in XIOS3 variable_groups:
     xml_file.write('    <variable_group type="string">\n')
-    write_xml_variable(xml_file, 'Conventions', 'CF-1.11 CMIP-7.0'         )
-    write_xml_variable(xml_file, 'mip_era'    , 'CMIP7'                    )
-    write_xml_variable(xml_file, 'activity_id', 'CMIP'                     )
+    write_xml_variable(xml_file, 'Conventions'    , 'CF-1.11 CMIP-7.0'     )
+    write_xml_variable(xml_file, 'mip_era'        , 'CMIP7'                )
+    write_xml_variable(xml_file, 'activity_id'    , 'CMIP'                 )
     write_xml_variable(xml_file, 'experiment_id'  , '{{experiment.id}}'    )
     write_xml_variable(xml_file, 'source_id'      , 'EC-Earth4-ESM'        )
     write_xml_variable(xml_file, 'institution_id' , 'EC-Earth-Consortium'  )
@@ -445,7 +445,6 @@ def add_xml_line_to_selected_group(cmip7_element, field_id, list_cluster, messag
                cmip7_element.get('dimensions') == 'longitude latitude time osurf'     or \
                cmip7_element.get('dimensions') == 'longitude latitude iceband time'   or \
                'longitude latitude time olayer' in cmip7_element.get('dimensions')       :
-             ##  grid = 'T_2D'
                 if   field_id[0] == 'u':
                       grid = 'U_2D'
                       print(' Inform: in olevel determination the grid_ref="U_2D" is set for {}'.format(field_id))
