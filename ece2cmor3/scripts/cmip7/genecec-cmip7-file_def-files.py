@@ -74,38 +74,43 @@ def write_xml_file_group_opening(xml_file, file_group_id):
     xml_file.write('    <variable_group type="string">\n')
 
     # A block of equal attribute values across all CMIP7 data:
-    write_xml_variable(xml_file, 'Conventions'         , 'CF-1.11 CMIP-7.0'     )
-    write_xml_variable(xml_file, 'mip_era'             , 'CMIP7'                )
-    write_xml_variable(xml_file, 'drs_specs'           , 'MIP-DRS7'             )
-    write_xml_variable(xml_file, 'tracking_prefix'     , 'hdl:21.14107'         )
-    write_xml_variable(xml_file, 'license_id'          , 'CC-BY-4.0'            )
-    write_xml_variable(xml_file, 'calendar'            , 'proleptic_gregorian'  )
+    write_xml_variable(xml_file, 'Conventions'          , 'CF-1.11 CMIP-7.0'     )
+    write_xml_variable(xml_file, 'mip_era'              , 'CMIP7'                )
+    write_xml_variable(xml_file, 'drs_specs'            , 'MIP-DRS7'             )
+    write_xml_variable(xml_file, 'tracking_prefix'      , 'hdl:21.14107'         )
+    write_xml_variable(xml_file, 'license_id'           , 'CC-BY-4.0'            )
+    write_xml_variable(xml_file, 'calendar'             , 'proleptic_gregorian'  )
 
     # A block of equal attribute values across all CMIP7 ECE4 data:
-    write_xml_variable(xml_file, 'activity_id'         , 'CMIP'                 )
-    write_xml_variable(xml_file, 'institution_id'      , 'EC-Earth-Consortium'  )
+    write_xml_variable(xml_file, 'activity_id'          , 'CMIP'                 )
+    write_xml_variable(xml_file, 'institution_id'       , 'EC-Earth-Consortium'  )
 
     # A block of attribute setting the code versions of ECE4 & genecec:
-    write_xml_variable(xml_file, 'model_version'       , 'EC-Earth4 v4.1.12'    )
-    write_xml_variable(xml_file, 'genecec_version'     , 'v2.6'                 )
+    write_xml_variable(xml_file, 'model_version'        , 'EC-Earth4 v4.1.12'    )
+    write_xml_variable(xml_file, 'genecec_version'      , 'v2.6'                 )
 
     # A block of equal attribute values across all CMIP7 ECE4 data of one specific ECE4 configuration:
-    write_xml_variable(xml_file, 'source_id'           , 'EC-Earth4-ESM'        )
-    write_xml_variable(xml_file, 'nominal_resolution'  , '100 km'               ) # resolution dependent, currently matchin eORCA1 & T255
+    write_xml_variable(xml_file, 'source_id'            , 'EC-Earth4-ESM'        )
+    write_xml_variable(xml_file, 'nominal_resolution'   , '100 km'               ) # resolution dependent, currently matchin eORCA1 & T255
 
-    write_xml_variable(xml_file, 'experiment_id'       , '{{experiment.id}}'    )
+    write_xml_variable(xml_file, 'experiment_id'        , '{{experiment.id}}'    )
 
-    write_xml_variable(xml_file, 'realization_index'   , 'r1'                   )
-    write_xml_variable(xml_file, 'initialization_index', 'i1'                   )
-    write_xml_variable(xml_file, 'physics_index'       , 'p1'                   )
-    write_xml_variable(xml_file, 'forcing_index'       , 'f1'                   )
-   #write_xml_variable(xml_file, 'realization_index'   , '{{experiment.realization_index}}'   )
-   #write_xml_variable(xml_file, 'initialization_index', '{{experiment.initialization_index}}')
-   #write_xml_variable(xml_file, 'physics_index'       , '{{experiment.physics_index}}'       )
-   #write_xml_variable(xml_file, 'forcing_index'       , '{{experiment.forcing_index}}'       )
+    write_xml_variable(xml_file, 'realization_index'    , 'r1'                   )
+    write_xml_variable(xml_file, 'initialization_index' , 'i1'                   )
+    write_xml_variable(xml_file, 'physics_index'        , 'p1'                   )
+    write_xml_variable(xml_file, 'forcing_index'        , 'f1'                   )
+   #write_xml_variable(xml_file, 'realization_index'    , '{{experiment.realization_index}}'   )
+   #write_xml_variable(xml_file, 'initialization_index' , '{{experiment.initialization_index}}')
+   #write_xml_variable(xml_file, 'physics_index'        , '{{experiment.physics_index}}'       )
+   #write_xml_variable(xml_file, 'forcing_index'        , '{{experiment.forcing_index}}'       )
 
     # A block setting the global CMIP7 parent attribute values:
-    write_xml_variable(xml_file, 'parent_source_id'    , 'EC-Earth4-ESM'        )
+    write_xml_variable(xml_file, 'parent_source_id'     , 'EC-Earth4-ESM'        )
+    write_xml_variable(xml_file, 'parent_mip_era'       , 'CMIP7'                )
+    write_xml_variable(xml_file, 'parent_time_units'    , 'days since 1850-01-01')
+    write_xml_variable(xml_file, 'parent_activity_id'   , 'CMIP'                 )
+    write_xml_variable(xml_file, 'parent_experiment_id' , 'esm-piControl-spinup' )
+    write_xml_variable(xml_file, 'parent_variant_label' , 'r1i1p1f1'             )
     xml_file.write('    </variable_group>\n')
 
     # Eample for integer attribute values for XIOS3:
