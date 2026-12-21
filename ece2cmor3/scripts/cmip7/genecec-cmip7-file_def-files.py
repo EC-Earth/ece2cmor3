@@ -56,28 +56,47 @@ def write_xml_file_opening(xml_file_filename, component):
     Path(xml_file_filename).parent.mkdir(parents=True, exist_ok=True) # Ensure the dir and subdirs are created
     xml_file = open(xml_file_filename, 'w')
     xml_file.write('<?xml version="1.0"?>\n\n')
-   #xml_file.write('<file_definition min_digits="4" name="@expname@_@freq@_@startdate@_@enddate@" sync_freq="1d" type="one_file">\n')
-    xml_file.write('<file_definition name="output/{}/{{{{experiment.id}}}}" compression_level="1" sync_freq="1mo" type="one_file" min_digits="4" format="netcdf4" par_access="collective">\n'.format(component))
-    # compression_level="1" => compression_level="{{{{model_config.xios.compression_level}}}}"
-    # To create uuid's automatically by XIOS3, add: uuid_name="tracking_id" uuid_format="hdl:21.14100/%uuid%" for direct cmorisation (one var per file)
+
+    name_attrib        = 'name="output/{}/{{{{experiment.id}}}}"'.format(component)
+    compression_attrib = 'compression_level="1"'
+   #compression_attrib = 'compression_level="{{{{model_config.xios.compression_level}}}}"'
+    sync_freq_attrib   = 'sync_freq="1mo"'
+    type_attrib        = 'type="one_file"'
+    min_digits_attrib  = 'min_digits="4"'
+    format_attrib      = 'format="netcdf4"'
+    par_access_attrib  = 'par_access="collective"'
+    convention_attrib  = 'convention_str="CF-1.11 CMIP-7.0"'
+    uuid_attibs        = 'uuid_name="tracking_id" uuid_format="hdl:21.14107/%uuid%"'
+    title_attrib       = 'title="EC-Earth4-ESM output prepared for CMIP7"'
+   #xml_file.write('<file_definition name="output/{}/{{{{experiment.id}}}}" compression_level="1" sync_freq="1mo" type="one_file" min_digits="4" format="netcdf4" par_access="collective">\n'.format(component))
+    xml_file.write('<file_definition {} {} {} {} {} {} {} {} {}>\n'.format(name_attrib        , \
+                                                                           compression_attrib , \
+                                                                           sync_freq_attrib   , \
+                                                                           type_attrib        , \
+                                                                           min_digits_attrib  , \
+                                                                           format_attrib      , \
+                                                                           par_access_attrib  , \
+                                                                           convention_attrib  , \
+                                                                           uuid_attibs        , \
+                                                                          #title_attrib       , \
+                                                                          ))
     return xml_file
 
 
 def write_xml_variable(xml_file, attribute_name, attribute_value):
-    xml_file.write('     <variable name={:25}> {:<25} </variable>\n'.format('"' + attribute_name + '"', attribute_value))
+   #xml_file.write('       <variable name={:25}> {:<25} </variable>\n'.format('"' + attribute_name + '"', attribute_value))
+    xml_file.write('       <variable name={:25}>{}</variable>\n'.format('"' + attribute_name + '"', attribute_value))
 
 
-def write_xml_file_group_opening(xml_file, file_group_id):
-    xml_file.write('  <file_group id="{}">\n'.format(file_group_id))
-
+def write_non_xios_attributes(xml_file):
     # Write global attributes via XIOS3 variables in XIOS3 variable_groups:
-    xml_file.write('    <variable_group type="string">\n')
+    xml_file.write('      <variable_group type="string">\n')
 
     # A block of equal attribute values across all CMIP7 data:
-    write_xml_variable(xml_file, 'Conventions'          , 'CF-1.11 CMIP-7.0'     )
+  # write_xml_variable(xml_file, 'Conventions'          , 'CF-1.11 CMIP-7.0'     ) # Covered in file_definition tag
     write_xml_variable(xml_file, 'mip_era'              , 'CMIP7'                )
     write_xml_variable(xml_file, 'drs_specs'            , 'MIP-DRS7'             )
-    write_xml_variable(xml_file, 'tracking_prefix'      , 'hdl:21.14107'         )
+   #write_xml_variable(xml_file, 'tracking_prefix'      , 'hdl:21.14107'         ) # Covered by uuid attributes
     write_xml_variable(xml_file, 'license_id'           , 'CC-BY-4.0'            )
     write_xml_variable(xml_file, 'calendar'             , 'proleptic_gregorian'  )
 
@@ -92,6 +111,8 @@ def write_xml_file_group_opening(xml_file, file_group_id):
     # A block of equal attribute values across all CMIP7 ECE4 data of one specific ECE4 configuration:
     write_xml_variable(xml_file, 'source_id'            , 'EC-Earth4-ESM'        )
     write_xml_variable(xml_file, 'nominal_resolution'   , '100 km'               ) # resolution dependent, currently matchin eORCA1 & T255
+   #title_content = 'title="EC-Earth4-ESM output prepared for CMIP7"'
+    write_xml_variable(xml_file, 'title'                , 'EC-Earth4-ESM output prepared for CMIP7')
 
     write_xml_variable(xml_file, 'experiment_id'        , '{{experiment.id}}'    ) # From yml
 
@@ -106,8 +127,8 @@ def write_xml_file_group_opening(xml_file, file_group_id):
 
     # A block setting the global CMIP7 branch attribute values:
     write_xml_variable(xml_file, 'branch_method'        , 'standard'             )
-    write_xml_variable(xml_file, 'branch_time_in_child' , '30.0'                 ) # Needs to be provide from yml or autodetect
-    write_xml_variable(xml_file, 'branch_time_in_parent', '10800.0'              ) # Needs to be provide from yml or autodetect
+   #write_xml_variable(xml_file, 'branch_time_in_child' , '30.0'                 ) # Needs to be provide from yml or autodetect
+   #write_xml_variable(xml_file, 'branch_time_in_parent', '10800.0'              ) # Needs to be provide from yml or autodetect
 
     # A block setting the global CMIP7 parent attribute values:
     write_xml_variable(xml_file, 'parent_source_id'     , 'EC-Earth4-ESM'        ) # Usual, but could be different
@@ -116,15 +137,20 @@ def write_xml_file_group_opening(xml_file, file_group_id):
     write_xml_variable(xml_file, 'parent_activity_id'   , 'CMIP'                 ) # Always equal
     write_xml_variable(xml_file, 'parent_experiment_id' , 'esm-piControl-spinup' ) # Needs to be provide from yml
     write_xml_variable(xml_file, 'parent_variant_label' , 'r1i1p1f1'             ) # Needs to be provide from yml
-    xml_file.write('    </variable_group>\n')
+    xml_file.write('      </variable_group>\n')
+
+    xml_file.write('      <variable_group type="double">\n')
+    write_xml_variable(xml_file, 'branch_time_in_child' ,    30.0) # Needs to be provide from yml or autodetect
+    write_xml_variable(xml_file, 'branch_time_in_parent', 10800.0) # Needs to be provide from yml or autodetect
+    xml_file.write('      </variable_group>\n')
 
     # Eample for integer attribute values for XIOS3:
-   #xml_file.write('    <variable_group type="integer">\n')
+   #xml_file.write('      <variable_group type="integer">\n')
    #write_xml_variable(xml_file, 'realization_index'   , 1)
    #write_xml_variable(xml_file, 'initialization_index', 1)
    #write_xml_variable(xml_file, 'physics_index'       , 1)
    #write_xml_variable(xml_file, 'forcing_index'       , 1)
-   #xml_file.write('    </variable_group>\n')
+   #xml_file.write('      </variable_group>\n')
 
     # Those need to be set at genecec level where the file groups are selected or written (to be implemented):
    #write_xml_variable(xml_file, 'grid_label'                 , 'g114'                  )
@@ -137,6 +163,11 @@ def write_xml_file_group_opening(xml_file, file_group_id):
    #write_xml_variable(xml_file, '_cmip7_option'              , 1                                                                    )
    #write_xml_variable(xml_file, '_controlled_vocabulary_file', '../../resources/cmip7-cmor-tables/tables-cvs/cmor-cvs.json'         )
    #write_xml_variable(xml_file, 'outpath'                    , '/home/reerink/cmorised-results/converted-to-cmip7/CE42-test/'       )
+    return
+
+
+def write_xml_file_group_opening(xml_file, file_group_id):
+    xml_file.write('  <file_group id="{}">\n'.format(file_group_id))
     return
 
 
@@ -233,6 +264,9 @@ def write_file_group_body_to_xml_file(xml_file, grid, output_freq, realm, region
       # One line case:
       xios3_finetuning_if_block = ' {%- if model_config.xios.xios3_finetuning %} mode="write" gatherer="ugatherer" writer="uwriter" using_server2="true" {%- endif %}'
       xml_file.write('    <file id="id_file_{}" name_suffix="_{}" output_freq="{}"{} {}>\n'.format(group_id, group_id, xios_freq, split_freq, xios3_finetuning_if_block))
+
+     # Write the CMOR and ECE3 & genecec version attributes (the non-XIOS3 attributes):
+     write_non_xios_attributes(xml_file)
 
      if False:
       xml_file.write('      <variable_group type="string">\n')
