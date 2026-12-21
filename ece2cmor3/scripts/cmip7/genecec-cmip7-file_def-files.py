@@ -125,6 +125,18 @@ def write_xml_file_group_opening(xml_file, file_group_id):
    #write_xml_variable(xml_file, 'physics_index'       , 1)
    #write_xml_variable(xml_file, 'forcing_index'       , 1)
    #xml_file.write('    </variable_group>\n')
+
+    # Those need to be set at genecec level where the file groups are selected or written (to be implemented):
+   #write_xml_variable(xml_file, 'grid_label'                 , 'g114'                  )
+   #write_xml_variable(xml_file, 'frequency'                  , 'mon'                   )
+   #write_xml_variable(xml_file, 'region'                     , 'glb'                   )
+
+    # To figure out (those were written in the CMIP7 ECE3 cmorised data:
+   #write_xml_variable(xml_file, '_AXIS_ENTRY_FILE'           , '../../resources/cmip7-cmor-tables/tables/CMIP7_coordinate.json'     )
+   #write_xml_variable(xml_file, '_FORMULA_VAR_FILE'          , '../../resources/cmip7-cmor-tables/tables/CMIP7_formula_terms.json'  )
+   #write_xml_variable(xml_file, '_cmip7_option'              , 1                                                                    )
+   #write_xml_variable(xml_file, '_controlled_vocabulary_file', '../../resources/cmip7-cmor-tables/tables-cvs/cmor-cvs.json'         )
+   #write_xml_variable(xml_file, 'outpath'                    , '/home/reerink/cmorised-results/converted-to-cmip7/CE42-test/'       )
     return
 
 
