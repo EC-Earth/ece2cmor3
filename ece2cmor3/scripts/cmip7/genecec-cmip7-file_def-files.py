@@ -88,7 +88,7 @@ def write_xml_variable(xml_file, attribute_name, attribute_value):
     xml_file.write('       <variable name={:25}>{}</variable>\n'.format('"' + attribute_name + '"', attribute_value))
 
 
-def write_non_xios_attributes(xml_file):
+def write_non_xios_attributes(xml_file, frequency, region, grid, realm):
     # Write global attributes via XIOS3 variables in XIOS3 variable_groups:
     xml_file.write('      <variable_group type="string">\n')
 
@@ -137,9 +137,11 @@ def write_non_xios_attributes(xml_file):
     write_xml_variable(xml_file, 'parent_variant_label' , 'r1i1p1f1'             ) # Needs to be provide from yml
 
     # Equal per file:
-   #write_xml_variable(xml_file, 'grid_label'                 , 'g114'                  )
-   #write_xml_variable(xml_file, 'frequency'                  , 'mon'                   )
-   #write_xml_variable(xml_file, 'region'                     , 'glb'                   )
+    grid_label = 'g114' # For now a placeholder, this needs a mapping function for all ECE4 grids
+    write_xml_variable(xml_file, 'grid_label'           , grid_label             )
+    write_xml_variable(xml_file, 'frequency'            , frequency              )
+    write_xml_variable(xml_file, 'region'               , region                 )
+    write_xml_variable(xml_file, 'realm'                , realm                  )
     xml_file.write('      </variable_group>\n')
 
     xml_file.write('      <variable_group type="double">\n')
@@ -264,7 +266,7 @@ def write_file_group_body_to_xml_file(xml_file, grid, output_freq, realm, region
       xml_file.write('    <file id="id_file_{}" name_suffix="_{}" output_freq="{}"{} {}>\n'.format(group_id, group_id, xios_freq, split_freq, xios3_finetuning_if_block))
 
      # Write the CMOR and ECE3 & genecec version attributes (the non-XIOS3 attributes):
-     write_non_xios_attributes(xml_file)
+     write_non_xios_attributes(xml_file, output_freq, region, grid, realm)
 
      if False:
       xml_file.write('      <variable_group type="string">\n')
