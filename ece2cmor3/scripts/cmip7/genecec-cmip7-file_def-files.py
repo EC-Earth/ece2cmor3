@@ -127,8 +127,6 @@ def write_non_xios_attributes(xml_file):
 
     # A block setting the global CMIP7 branch attribute values:
     write_xml_variable(xml_file, 'branch_method'        , 'standard'             )
-   #write_xml_variable(xml_file, 'branch_time_in_child' , '30.0'                 ) # Needs to be provide from yml or autodetect
-   #write_xml_variable(xml_file, 'branch_time_in_parent', '10800.0'              ) # Needs to be provide from yml or autodetect
 
     # A block setting the global CMIP7 parent attribute values:
     write_xml_variable(xml_file, 'parent_source_id'     , 'EC-Earth4-ESM'        ) # Usual, but could be different
@@ -137,6 +135,11 @@ def write_non_xios_attributes(xml_file):
     write_xml_variable(xml_file, 'parent_activity_id'   , 'CMIP'                 ) # Always equal
     write_xml_variable(xml_file, 'parent_experiment_id' , 'esm-piControl-spinup' ) # Needs to be provide from yml
     write_xml_variable(xml_file, 'parent_variant_label' , 'r1i1p1f1'             ) # Needs to be provide from yml
+
+    # Equal per file:
+   #write_xml_variable(xml_file, 'grid_label'                 , 'g114'                  )
+   #write_xml_variable(xml_file, 'frequency'                  , 'mon'                   )
+   #write_xml_variable(xml_file, 'region'                     , 'glb'                   )
     xml_file.write('      </variable_group>\n')
 
     xml_file.write('      <variable_group type="double">\n')
@@ -151,11 +154,6 @@ def write_non_xios_attributes(xml_file):
    #write_xml_variable(xml_file, 'physics_index'       , 1)
    #write_xml_variable(xml_file, 'forcing_index'       , 1)
    #xml_file.write('      </variable_group>\n')
-
-    # Those need to be set at genecec level where the file groups are selected or written (to be implemented):
-   #write_xml_variable(xml_file, 'grid_label'                 , 'g114'                  )
-   #write_xml_variable(xml_file, 'frequency'                  , 'mon'                   )
-   #write_xml_variable(xml_file, 'region'                     , 'glb'                   )
 
     # To figure out (those were written in the CMIP7 ECE3 cmorised data:
    #write_xml_variable(xml_file, '_AXIS_ENTRY_FILE'           , '../../resources/cmip7-cmor-tables/tables/CMIP7_coordinate.json'     )
