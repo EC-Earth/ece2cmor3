@@ -67,7 +67,6 @@ def write_xml_file_opening(xml_file_filename, component):
     par_access_attrib  = 'par_access="collective"'
     convention_attrib  = 'convention_str="CF-1.11 CMIP-7.0"'
     uuid_attibs        = 'uuid_name="tracking_id" uuid_format="hdl:21.14107/%uuid%"'
-    title_attrib       = 'title="EC-Earth4-ESM output prepared for CMIP7"'
    #xml_file.write('<file_definition name="output/{}/{{{{experiment.id}}}}" compression_level="1" sync_freq="1mo" type="one_file" min_digits="4" format="netcdf4" par_access="collective">\n'.format(component))
     xml_file.write('<file_definition {} {} {} {} {} {} {} {} {}>\n'.format(name_attrib        , \
                                                                            compression_attrib , \
@@ -78,7 +77,6 @@ def write_xml_file_opening(xml_file_filename, component):
                                                                            par_access_attrib  , \
                                                                            convention_attrib  , \
                                                                            uuid_attibs        , \
-                                                                          #title_attrib       , \
                                                                           ))
     return xml_file
 
@@ -92,38 +90,67 @@ def write_non_xios_attributes(xml_file, frequency, region, grid, realm):
     # Write global attributes via XIOS3 variables in XIOS3 variable_groups:
     xml_file.write('      <variable_group type="string">\n')
 
+    # Define some frequently used metadata vrariables:
+    mip_era              = 'CMIP7'
+    drs_specs            = 'MIP-DRS7'
+    activity_id          = 'CMIP'
+    institution_id       = 'EC-Earth-Consortium'
+    source_id            = 'EC-Earth4-ESM'
+    nominal_resolution   = '100 km'                                # resolution dependent, currently matching eORCA1 & T255
+    experiment_id        = 'esm-piControl'                         # From yml varies per experiment
+    realization_index    = 'r1'
+    initialization_index = 'i1'
+    physics_index        = 'p1'
+    forcing_index        = 'f1'
+    variant_label        = realization_index + initialization_index + physics_index + forcing_index
+   #realization_index    =  '{{experiment.realization_index}}'   ) # From yml
+   #initialization_index =  '{{experiment.initialization_index}}') # From yml
+   #physics_index        =  '{{experiment.physics_index}}'       ) # From yml
+   #forcing_index        =  '{{experiment.forcing_index}}'       ) # From yml
+    version_date         = 'v20270101'                             # vYYYYMMDD
+    variable_id          = 'VARPLACEHOLDER'                        # Has to be set per variable
+    branding_suffix      = 'B_SPLACEHOLDER'                        # Has to be set per variable
+
+    cmip7_compound_name = 'var' # Has to be set per variable
+    if frequency in ['fx']:
+     timestamp = '"%y"'
+    elif frequency in ['yr', 'dec']:
+     timestamp = '"%y"'
+    elif frequency in ['mon']:
+     timestamp = '"%y%mo"'
+    elif frequency in ['day']:
+     timestamp = '"%y%mo%d"'
+    elif frequency in ['1hr', '3hr', '6hr']:
+     timestamp = '"%y%mo%d%h%mi"'
+
     # A block of equal attribute values across all CMIP7 data:
-  # write_xml_variable(xml_file, 'Conventions'          , 'CF-1.11 CMIP-7.0'     ) # Covered in file_definition tag
-    write_xml_variable(xml_file, 'mip_era'              , 'CMIP7'                )
-    write_xml_variable(xml_file, 'drs_specs'            , 'MIP-DRS7'             )
+   #write_xml_variable(xml_file, 'Conventions'          , 'CF-1.11 CMIP-7.0'     ) # Covered in file_definition tag
    #write_xml_variable(xml_file, 'tracking_prefix'      , 'hdl:21.14107'         ) # Covered by uuid attributes
+    write_xml_variable(xml_file, 'mip_era'              , mip_era                )
+    write_xml_variable(xml_file, 'drs_specs'            , drs_specs              )
     write_xml_variable(xml_file, 'license_id'           , 'CC-BY-4.0'            )
     write_xml_variable(xml_file, 'calendar'             , 'proleptic_gregorian'  )
 
     # A block of equal attribute values across all CMIP7 ECE4 data:
-    write_xml_variable(xml_file, 'activity_id'          , 'CMIP'                 )
-    write_xml_variable(xml_file, 'institution_id'       , 'EC-Earth-Consortium'  )
+    write_xml_variable(xml_file, 'activity_id'          , activity_id            )
+    write_xml_variable(xml_file, 'institution_id'       , institution_id         )
 
     # A block of attribute setting the code versions of ECE4 & genecec:
     write_xml_variable(xml_file, 'model_version'        , 'EC-Earth4 v4.1.12'    ) # Needs to be provide from yml or autodetect
     write_xml_variable(xml_file, 'genecec_version'      , 'v2.6'                 ) # Needs to be provide from yml or autodetect
 
     # A block of equal attribute values across all CMIP7 ECE4 data of one specific ECE4 configuration:
-    write_xml_variable(xml_file, 'source_id'            , 'EC-Earth4-ESM'        )
-    write_xml_variable(xml_file, 'nominal_resolution'   , '100 km'               ) # resolution dependent, currently matchin eORCA1 & T255
+    write_xml_variable(xml_file, 'source_id'            , source_id              )
+    write_xml_variable(xml_file, 'nominal_resolution'   , nominal_resolution     )
    #title_content = 'title="EC-Earth4-ESM output prepared for CMIP7"'
-    write_xml_variable(xml_file, 'title'                , 'EC-Earth4-ESM output prepared for CMIP7')
+    write_xml_variable(xml_file, 'title'                , '{} output prepared for CMIP7'.format(source_id))
 
-    write_xml_variable(xml_file, 'experiment_id'        , '{{experiment.id}}'    ) # From yml
+    write_xml_variable(xml_file, 'experiment_id'        , experiment_id          ) # From yml
 
-    write_xml_variable(xml_file, 'realization_index'    , 'r1'                   )
-    write_xml_variable(xml_file, 'initialization_index' , 'i1'                   )
-    write_xml_variable(xml_file, 'physics_index'        , 'p1'                   )
-    write_xml_variable(xml_file, 'forcing_index'        , 'f1'                   )
-   #write_xml_variable(xml_file, 'realization_index'    , '{{experiment.realization_index}}'   ) # From yml
-   #write_xml_variable(xml_file, 'initialization_index' , '{{experiment.initialization_index}}') # From yml
-   #write_xml_variable(xml_file, 'physics_index'        , '{{experiment.physics_index}}'       ) # From yml
-   #write_xml_variable(xml_file, 'forcing_index'        , '{{experiment.forcing_index}}'       ) # From yml
+    write_xml_variable(xml_file, 'realization_index'    , realization_index      )
+    write_xml_variable(xml_file, 'initialization_index' , initialization_index   )
+    write_xml_variable(xml_file, 'physics_index'        , physics_index          )
+    write_xml_variable(xml_file, 'forcing_index'        , forcing_index          )
 
     # A block setting the global CMIP7 branch attribute values:
     write_xml_variable(xml_file, 'branch_method'        , 'standard'             )
@@ -142,6 +169,53 @@ def write_non_xios_attributes(xml_file, frequency, region, grid, realm):
     write_xml_variable(xml_file, 'frequency'            , frequency              )
     write_xml_variable(xml_file, 'region'               , region                 )
     write_xml_variable(xml_file, 'realm'                , realm                  )
+
+    # Example:
+    #  MIP-DRS7
+    #  CMIP7
+    #  CMIP
+    #  EC-Earth-Consortium
+    #  EC-Earth3-ESM-1-1
+    #  esm-piControl
+    #  r1i1p1f1
+    #  glb
+    #  mon
+    #  tas
+    #  tavg-h2m-hxy-u
+    #  g114
+    #  v20261216
+    cmip7_drs = '{}/{}/{}/{}/{}/{}/{}/{}/{}/{}/{}/{}/{}/'.format( \
+     drs_specs      , \
+     mip_era        , \
+     activity_id    , \
+     institution_id , \
+     source_id      , \
+     experiment_id  , \
+     variant_label  , \
+     region         , \
+     frequency      , \
+     variable_id    , \
+     branding_suffix, \
+     grid_label     , \
+     version_date     \
+    )
+    write_xml_variable(xml_file, 'cmip7_drs'            , cmip7_drs              )
+    # MIP-DRS7/CMIP7/CMIP/EC-Earth-Consortium/EC-Earth4-ESM/esm-piControl/r1i1p1f1/glb/fx/VARPLACEHOLDER/B_SPLACEHOLDER/g114/v20270101/
+
+    # Example:
+    #  tas_tavg-h2m-hxy-u_mon_glb_g114_EC-Earth3-ESM-1-1_esm-piControl_r1i1p1f1_185001-185512.nc
+    cmip7_file_name = '{}_{}_{}_{}_{}_{}_{}_{}.nc'.format( \
+     cmip7_compound_name, \
+     frequency          , \
+     region             , \
+     grid_label         , \
+     source_id          , \
+     experiment_id      , \
+     variant_label      , \
+     timestamp            \
+    )
+    write_xml_variable(xml_file, 'cmip7_file_name'      , cmip7_file_name        )
+
     xml_file.write('      </variable_group>\n')
 
     xml_file.write('      <variable_group type="double">\n')
@@ -265,7 +339,7 @@ def write_file_group_body_to_xml_file(xml_file, grid, output_freq, realm, region
       xios3_finetuning_if_block = ' {%- if model_config.xios.xios3_finetuning %} mode="write" gatherer="ugatherer" writer="uwriter" using_server2="true" {%- endif %}'
       xml_file.write('    <file id="id_file_{}" name_suffix="_{}" output_freq="{}"{} {}>\n'.format(group_id, group_id, xios_freq, split_freq, xios3_finetuning_if_block))
 
-     # Write the CMOR and ECE3 & genecec version attributes (the non-XIOS3 attributes):
+     # Write the CMOR and ECE4 & genecec version attributes (the non-XIOS3 attributes):
      write_non_xios_attributes(xml_file, output_freq, region, grid, realm)
 
      if False:
