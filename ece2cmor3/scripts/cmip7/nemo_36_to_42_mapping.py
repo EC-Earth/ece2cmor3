@@ -153,38 +153,3 @@ def map_and_adjust_nemo_36_to_42_legacy(field_elem):
    #field_elem.text = field_elem.text.replace("rau0", "rho0")
 
   return field_elem
-
-
-########################################################################
-
- # Watch out for expressions like "sbs_e3tb / e3tb" or "toce_potb_e3tb / e3tb":
- # Once sbs_e3tb -> sbs and toce_potb_e3tb -> sbt, they are already divided by thickness!
-
-########################################################################
-
- #  Important note on sbs_e3tb and toce_potb_e3tb: In your old NEMO 3.6 ping file, those two almost certainly had an inline expression like sbs_e3tb / e3tb and toce_potb_e3tb / e3tb. Since NEMO 4.2's sbs and sbt are already bottom salinity and temperature (not thickness-weighted), clear .text = "" when replacing sbs_e3tb sbs and toce_potb_e3tb sbt!
- #  Important note on NH_ice* / SH_ice*: Check whether those lines in your file_def had grid_ref="grid_time" (from our earlier check). In field_def_nemo-ice.xml.j2, NH_icearea, SH_icearea, etc. already inherit their scalar grid so omit grid_ref (or use grid_scalar) on those scalar lines rather than grid_time.
-
-
- # 4 Quick Rules When Applying NEMO36_TO_42 in Your Script
-
- # 1. sbs_e3tb and toce_potb_e3tb: Clear the inline division expression (.text = ""), because sbs and sbt are already divided by thickness.
- # 2. bn2_e3t: Replace bn2_e3t with bn2 * e3t (or if your CMIP variable is obvfsq in s-2, simply field_ref="bn2" with .text = "").
- # 3. mldr10_3max / mldr10_3min: Set operation="maximum" / operation="minimum" on the <field> tag when replacing with mldr10_3.
- # 4. Global scalars (masstot, voltot, temptot, etc.) and NH_ice* / SH_ice*: Ensure they don't carry grid_ref="grid_time" (use grid_ref="grid_scalar" or omit grid_ref so they inherit it from field_def).
- # 5. Keep your is_field_supported filter at the end so any leftover items without direct equivalents (toce_pot_vmean, toce_pot_vmean700, toce_pot_vmean2000, convSpsu, rau0) are safely skipped without breaking the run.
- # If you apply this NEMO36_TO_42 dictionary in your generator script and run your test, let me know if all recovered CMIP7 ocean/sea-ice variables write cleanly or if any single variable needs a tweak.
-
-########################################################################
-
- # In NEMO 4.2 (diaptr.f90:347), dia_ptr only runs when one of those diaptr fields (zomsf, sopht*, zotem, etc.) is enabled and when it runs, NEMO calls iom_get (read_access="true") on XIOS fields defined in field_def_nemo-oce.xml.j2 (such as uoce_e3u_ave / voce_e3v_ave or toce_e3t_ave / soce_e3t_ave), which might require grid_ptr_T_2D instead of grid_znl_T_2D (notice earlier in your grep "basin", EC-Earth4's file_def_nemo-oce.xml.j2 lines 372-375 used grid_ref="grid_ptr_T_2D" on sophtvtr, sopstvtr, sophteiv, sopsteiv!)
-
-
-# Specifically, here is the verification of every other grid_ref in NEMO36_TO_42:
-# "grid_T_2D_inner" on sbs and sbt matches field_def_nemo-oce.xml.j2 lines 150 & 160 (grid_ref="grid_T_2D_inner").
-# "grid_W_3D" on bn2 standard 3D W-grid in field_def_nemo-oce.xml.j2.
-# "grid_T_vsum" on toce_vmean* and INTPP* matches field_def_nemo-oce.xml.j2 line 128 (grid_ref="grid_T_vsum") and field_def_nemo-pisces.xml.j2 lines 285-286 (grid_ref="grid_T_vsum").
-# "grid_scalar" on masstot, voltot, temptot, saltot, sshthster, sshsteric, ssttot, temptot_pot matches <field_group id="scalar" grid_ref="grid_scalar"> on line 805 of field_def_nemo-oce.xml.j2.
-# "grid_T_SFC" on PISCES *SFC variables matches grid_def_nemo.xml.j2 line 197 (<grid id="grid_T_SFC">).
-# "" (empty string) on NH_ice* / SH_ice* removes grid_time so they inherit directly from field_def_nemo-ice.xml.j2.
-# So grid_znl_* grid_ptr_* was the ONLY one where file_def_nemo-oce.xml.j2 differed from field_def_nemo-oce.xml.j2.
