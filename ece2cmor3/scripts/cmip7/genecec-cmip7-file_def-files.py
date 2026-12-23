@@ -86,7 +86,6 @@ def write_xml_variable(xml_file, attribute_name, attribute_value):
     xml_file.write('       <variable name={:25}>{}</variable>\n'.format('"' + attribute_name + '"', attribute_value))
 
 
-
 def build_cmip7_timestamp_jinja(frequency: str, branding_suffix: str = "", subhr_minutes: int = 30) -> str:
     """
     Returns the CMIP7 filename timestamp suffix (including leading '_')
@@ -156,7 +155,6 @@ def build_cmip7_timestamp_jinja(frequency: str, branding_suffix: str = "", subhr
         return "_{}{}-{}{}".format(start_ymd, start_hhmm, end_ymd, end_hhmm)
 
     raise ValueError("Unsupported CMIP7 frequency: {}".format(frequency))
-
 
 
 def write_non_xios_attributes(xml_file, frequency, region, grid, realm):
@@ -235,34 +233,20 @@ def write_non_xios_attributes(xml_file, frequency, region, grid, realm):
     write_xml_variable(xml_file, 'region'               , region                 )
     write_xml_variable(xml_file, 'realm'                , realm                  )
 
-    # Example:
-    #  MIP-DRS7
-    #  CMIP7
-    #  CMIP
-    #  EC-Earth-Consortium
-    #  EC-Earth3-ESM-1-1
-    #  esm-piControl
-    #  r1i1p1f1
-    #  glb
-    #  mon
-    #  tas
-    #  tavg-h2m-hxy-u
-    #  g114
-    #  v20261216
     cmip7_drs = '{}/{}/{}/{}/{}/{}/{}/{}/{}/{}/{}/{}/{}/'.format( \
-     drs_specs      ,
-     mip_era        ,
-     activity_id    ,
-     institution_id ,
-     source_id      ,
-     experiment_id  ,
-     variant_label  ,
-     region         ,
-     frequency      ,
-     variable_id    ,
-     branding_suffix,
-     grid_label     ,
-     version_date
+     drs_specs      ,  #  MIP-DRS7
+     mip_era        ,  #  CMIP7
+     activity_id    ,  #  CMIP
+     institution_id ,  #  EC-Earth-Consortium
+     source_id      ,  #  EC-Earth3-ESM-1-1
+     experiment_id  ,  #  esm-piControl
+     variant_label  ,  #  r1i1p1f1
+     region         ,  #  glb
+     frequency      ,  #  mon
+     variable_id    ,  #  tas
+     branding_suffix,  #  tavg-h2m-hxy-u
+     grid_label     ,  #  g114
+     version_date      #  v20261216
     )
     write_xml_variable(xml_file, 'cmip7_drs'            , cmip7_drs              )
     # MIP-DRS7/CMIP7/CMIP/EC-Earth-Consortium/EC-Earth4-ESM/esm-piControl/r1i1p1f1/glb/fx/VARPLACEHOLDER/B_SPLACEHOLDER/g114/v20270101/
