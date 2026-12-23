@@ -402,7 +402,12 @@ def write_file_group_body_to_xml_file(xml_file, grid, output_freq, realm, region
      else:
       # One line case:
       xios3_finetuning_if_block = ' {%- if model_config.xios.xios3_finetuning %} mode="write" gatherer="ugatherer" writer="uwriter" using_server2="true" {%- endif %}'
-      xml_file.write('    <file id="id_file_{}" name_suffix="_{}" output_freq="{}"{} {}>\n'.format(group_id, group_id, xios_freq, split_freq, xios3_finetuning_if_block))
+      xml_file.write('    <file id="id_file_{}" name_suffix="_{}" output_freq="{}"{} {}>\n'.format(group_id,
+                                                                                                   group_id,
+                                                                                                   xios_freq,
+                                                                                                   split_freq,
+                                                                                                   xios3_finetuning_if_block
+                                                                                                  ))
 
      # Write the CMOR and ECE4 & genecec version attributes (the non-XIOS3 attributes):
      write_non_xios_attributes(xml_file, output_freq, region, grid, realm)
