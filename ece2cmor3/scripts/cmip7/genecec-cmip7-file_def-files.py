@@ -86,6 +86,79 @@ def write_xml_variable(xml_file, attribute_name, attribute_value):
     xml_file.write('       <variable name={:25}>{}</variable>\n'.format('"' + attribute_name + '"', attribute_value))
 
 
+
+def build_cmip7_timestamp_jinja(frequency: str, branding_suffix: str = "", subhr_minutes: int = 30) -> str:
+    """
+    Returns the CMIP7 filename timestamp suffix (including leading '_')
+    as a pure Jinja string compatible with EC-Earth4 'se' (both 1-month
+    test legs and 1-year production legs), or '' for fixed ('fx') fields.
+    """
+    if frequency == "fx":
+        return ""
+
+    is_point = frequency.endswith("Pt") or branding_suffix.startswith("ti-pt")
+
+    es = "experiment.schedule.leg.start"
+    ee = "experiment.schedule.leg.end"
+
+    # Inclusive end year, month, and day (handles Jan 1 -> Feb 1 and Jan 1 -> Jan 1 next year)
+    end_y = "{{{{{ee}.year - 1 if ({ee}.month == 1 and {ee}.day == 1) else {ee}.year}}}}".format(ee=ee)
+    end_m_int = "(12 if {ee}.month == 1 else {ee}.month - 1)".format(ee=ee)
+    end_m = "{{{{'%02d' % {end_m_int}}}}}".format(end_m_int=end_m_int)
+    end_d = (
+        "{{{{31 if {end_m_int} in [1, 3, 5, 7, 8, 10, 12] else "
+        "(30 if {end_m_int} in [4, 6, 9, 11] else "
+        "(29 if ({ee}.year % 4 == 0 and ({ee}.year % 100 != 0 or {ee}.year % 400 == 0)) else 28))}}}}".format(
+            end_m_int=end_m_int, ee=ee
+        )
+    )
+
+    start_y = "{{{{{es}.strftime('%Y')}}}}".format(es=es)
+    start_ym = "{{{{{es}.strftime('%Y%m')}}}}".format(es=es)
+    start_ymd = "{{{{{es}.strftime('%Y%m%d')}}}}".format(es=es)
+    end_ym = "{}{}".format(end_y, end_m)
+    end_ymd = "{}{}{}".format(end_y, end_m, end_d)
+
+    # Annual, Monthly, Climatology (monC), and Daily
+    if frequency in ("yr", "yrPt", "dec"):
+        return "_{}-{}".format(start_y, end_y)
+    if frequency in ("mon", "monPt", "monC"):
+        return "_{}-{}".format(start_ym, end_ym)
+    if frequency in ("day", "dayPt"):
+        return "_{}-{}".format(start_ymd, end_ymd)
+
+    # Hourly (6hr, 3hr, 1hr): time-mean midpoints vs. instantaneous (Pt) bounds
+    if frequency in ("6hr", "6hrPt"):
+        if is_point:
+            return "_{}0000-{}1800".format(start_ymd, end_ymd)
+        return "_{}0300-{}2100".format(start_ymd, end_ymd)
+
+    if frequency in ("3hr", "3hrPt"):
+        if is_point:
+            return "_{}0000-{}2100".format(start_ymd, end_ymd)
+        return "_{}0130-{}2230".format(start_ymd, end_ymd)
+
+    if frequency in ("1hr", "1hrPt"):
+        if is_point:
+            return "_{}0000-{}2300".format(start_ymd, end_ymd)
+        return "_{}0030-{}2330".format(start_ymd, end_ymd)
+
+    # Sub-hourly (subhr / subhrPt): derives HHMM offsets from subhr_minutes
+    if frequency in ("subhr", "subhrPt"):
+        if is_point:
+            end_total_min = 24 * 60 - subhr_minutes
+            end_hhmm = "{:02d}{:02d}".format(end_total_min // 60, end_total_min % 60)
+            return "_{}0000-{}{}".format(start_ymd, end_ymd, end_hhmm)
+        start_mid_min = subhr_minutes // 2
+        end_mid_min = 24 * 60 - (subhr_minutes // 2)
+        start_hhmm = "{:02d}{:02d}".format(start_mid_min // 60, start_mid_min % 60)
+        end_hhmm = "{:02d}{:02d}".format(end_mid_min // 60, end_mid_min % 60)
+        return "_{}{}-{}{}".format(start_ymd, start_hhmm, end_ymd, end_hhmm)
+
+    raise ValueError("Unsupported CMIP7 frequency: {}".format(frequency))
+
+
+
 def write_non_xios_attributes(xml_file, frequency, region, grid, realm):
     # Write global attributes via XIOS3 variables in XIOS3 variable_groups:
     xml_file.write('      <variable_group type="string">\n')
@@ -112,16 +185,8 @@ def write_non_xios_attributes(xml_file, frequency, region, grid, realm):
     branding_suffix      = 'B_SPLACEHOLDER'                        # Has to be set per variable
 
     cmip7_compound_name = 'var' # Has to be set per variable
-    if frequency in ['fx']:
-     timestamp = '"%y"'
-    elif frequency in ['yr', 'dec']:
-     timestamp = '"%y"'
-    elif frequency in ['mon']:
-     timestamp = '"%y%mo"'
-    elif frequency in ['day']:
-     timestamp = '"%y%mo%d"'
-    elif frequency in ['1hr', '3hr', '6hr']:
-     timestamp = '"%y%mo%d%h%mi"'
+    timestamp = build_cmip7_timestamp_jinja(frequency, branding_suffix)
+   #timestamp = build_cmip7_timestamp_jinja(frequency, branding_suffix, subhr_minutes)
 
     # A block of equal attribute values across all CMIP7 data:
    #write_xml_variable(xml_file, 'Conventions'          , 'CF-1.11 CMIP-7.0'     ) # Covered in file_definition tag
@@ -185,34 +250,34 @@ def write_non_xios_attributes(xml_file, frequency, region, grid, realm):
     #  g114
     #  v20261216
     cmip7_drs = '{}/{}/{}/{}/{}/{}/{}/{}/{}/{}/{}/{}/{}/'.format( \
-     drs_specs      , \
-     mip_era        , \
-     activity_id    , \
-     institution_id , \
-     source_id      , \
-     experiment_id  , \
-     variant_label  , \
-     region         , \
-     frequency      , \
-     variable_id    , \
-     branding_suffix, \
-     grid_label     , \
-     version_date     \
+     drs_specs      ,
+     mip_era        ,
+     activity_id    ,
+     institution_id ,
+     source_id      ,
+     experiment_id  ,
+     variant_label  ,
+     region         ,
+     frequency      ,
+     variable_id    ,
+     branding_suffix,
+     grid_label     ,
+     version_date
     )
     write_xml_variable(xml_file, 'cmip7_drs'            , cmip7_drs              )
     # MIP-DRS7/CMIP7/CMIP/EC-Earth-Consortium/EC-Earth4-ESM/esm-piControl/r1i1p1f1/glb/fx/VARPLACEHOLDER/B_SPLACEHOLDER/g114/v20270101/
 
     # Example:
     #  tas_tavg-h2m-hxy-u_mon_glb_g114_EC-Earth3-ESM-1-1_esm-piControl_r1i1p1f1_185001-185512.nc
-    cmip7_file_name = '{}_{}_{}_{}_{}_{}_{}_{}.nc'.format( \
-     cmip7_compound_name, \
-     frequency          , \
-     region             , \
-     grid_label         , \
-     source_id          , \
-     experiment_id      , \
-     variant_label      , \
-     timestamp            \
+    cmip7_file_name = '{}_{}_{}_{}_{}_{}_{}{}.nc'.format( \
+     cmip7_compound_name,
+     frequency          ,
+     region             ,
+     grid_label         ,
+     source_id          ,
+     experiment_id      ,
+     variant_label      ,
+     timestamp
     )
     write_xml_variable(xml_file, 'cmip7_file_name'      , cmip7_file_name        )
 
