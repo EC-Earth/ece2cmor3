@@ -72,11 +72,50 @@ def normalize_ecmwf_vars(expression: str) -> str:
   return re.sub(r"\bvar(\d{1,6})\b", _replace, expression)
 
 
-def write_ifspar_xml_content(output_file, var):
+##def build_grib_to_ifs_map(xml_file: str) -> dict:
+def build_grib_to_ifs_map(root) -> dict:
+  """Parses the XML file and returns a mapping of {'varXXXXXX': 'ifs_code_name'},
+
+  excluding GRIB table 126 (var126XXX).
+  """
+##tree = ET.parse(xml_file)
+##root = tree.getroot()
+  mapping = {}
+
+  # Iterate over all elements that have both attributes
+  for elem in root.findall(".//*[@grib_code_name][@ifs_code_name]"):
+    grib_code = elem.get("grib_code_name", "").strip()
+    ifs_name = elem.get("ifs_code_name", "").strip()
+
+    # Exclude table 126 (e.g., var126046) and ensure both attributes are non-empty
+    if grib_code and ifs_name and not grib_code.startswith("var126"):
+      mapping[grib_code] = ifs_name
+
+  return mapping
+
+
+def replace_grib_with_ifs(expression: str, grib_to_ifs: dict) -> str:
+  """Replaces all var<6-digit> occurrences in an expression using the lookup dictionary.
+
+  Leaves table 126 variables or unmapped codes untouched.
+  """
+
+  def _replace(match):
+    var_code = match.group(0)
+    # Skip table 126 explicitly, otherwise look up in dictionary (fallback to original)
+    if var_code.startswith("var126"):
+      return var_code
+    return grib_to_ifs.get(var_code, var_code)
+
+  return re.sub(r"\bvar\d{6}\b", _replace, expression)
+
+
+def write_ifspar_xml_content(output_file, var, grib_to_ifs_map):
     if var.get('table_override'):
      print(' The table_override attribute has not been added to the xml file for: cmip6_variable="{}" table_override="{}"'.format(var.get('target'), var.get('table_override')))
 
     expression = normalize_ecmwf_vars(var['expr'])
+    expression = replace_grib_with_ifs(expression, grib_to_ifs_map)
     expression = expression.replace('&','&amp;').replace('<','&lt;')
 
     output_file.write('  <variable  cmip6_variable={:16}' \
@@ -130,6 +169,8 @@ def main():
    tree_grib_table = ET.parse(grib_table_xml_filename)
    root_grib_table = tree_grib_table.getroot()
 
+   grib_to_ifs_short_name_map = build_grib_to_ifs_map(root_grib_table)
+
    # Test with surface / skin temp:
    if False:
     grib_code  = "235"
@@ -164,10 +205,10 @@ def main():
         target_list = var['target']
         for target in target_list:
          var['target'] = target
-         write_ifspar_xml_content(output_file, var)
+         write_ifspar_xml_content(output_file, var, grib_to_ifs_short_name_map)
        else:
         # The case with single targets (a string not placed in a list):
-        write_ifspar_xml_content(output_file, var)
+        write_ifspar_xml_content(output_file, var, grib_to_ifs_short_name_map)
     output_file.write('</ifspar_cmip6_ifs_instructions>\n')
 
    # Test: Load the xml file:
@@ -359,6 +400,9 @@ def main():
        # Convert all ifspar grib codes to a standard var<6-digit> code:
        expression = normalize_ecmwf_vars(expression)
        comment    = normalize_ecmwf_vars(comment)
+       expression = replace_grib_with_ifs(expression, grib_to_ifs_short_name_map)
+       comment    = replace_grib_with_ifs(comment   , grib_to_ifs_short_name_map)
+
 
        # Handle the issue with the less than (<) & greater than (>) symbols in th expressions in order to avoid invalid xml code:
        expression = expression.replace('&','&amp;')
