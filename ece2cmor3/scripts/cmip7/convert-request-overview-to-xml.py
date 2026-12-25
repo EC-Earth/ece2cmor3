@@ -57,11 +57,27 @@ def parse_args():
     return parser.parse_args()
 
 
+def normalize_ecmwf_vars(expression: str) -> str:
+  """Converts var<N> (1 to 3 digits) to var128<0-padded-3-digits>.
+
+  Leaves 6-digit variables (e.g., var126046) untouched.
+  """
+
+  def _replace(match):
+    digits = match.group(1)
+    if len(digits) <= 3:
+      return "var128{}".format(digits.zfill(3))
+    return match.group(0)
+
+  return re.sub(r"\bvar(\d{1,6})\b", _replace, expression)
+
+
 def write_ifspar_xml_content(output_file, var):
     if var.get('table_override'):
      print(' The table_override attribute has not been added to the xml file for: cmip6_variable="{}" table_override="{}"'.format(var.get('target'), var.get('table_override')))
 
-    expression = var['expr'       ].replace('&','&amp;').replace('<','&lt;')
+    expression = normalize_ecmwf_vars(var['expr'])
+    expression = expression.replace('&','&amp;').replace('<','&lt;')
 
     output_file.write('  <variable  cmip6_variable={:16}' \
                                   ' grib_code={:10}'      \
@@ -339,6 +355,11 @@ def main():
          expression = comment.split("expression = ", 1)[1].strip()
        else:
         expression = 'None'
+
+       # Convert all ifspar grib codes to a standard var<6-digit> code:
+       expression = normalize_ecmwf_vars(expression)
+       comment    = normalize_ecmwf_vars(comment)
+
        # Handle the issue with the less than (<) & greater than (>) symbols in th expressions in order to avoid invalid xml code:
        expression = expression.replace('&','&amp;')
        expression = expression.replace('<','&lt;')
