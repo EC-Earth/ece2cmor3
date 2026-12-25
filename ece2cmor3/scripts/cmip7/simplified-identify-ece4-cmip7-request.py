@@ -433,7 +433,8 @@ def main():
           element.set('expression'     , ping_expression)
          else:
           element.set('varname_code'   , ece3_element.get('varname_code'))
-          if len(ece3_element.get('expression')) < 84:
+         #if len(ece3_element.get('expression')) < 84:
+          if len(ece3_element.get('expression')) < 5000 # In practice: Allow all
            element.set('expression'    , ece3_element.get('expression'))
           else:
            element.set('expression'    , 'See the ' + os.path.split(request_overview_xml_filename)[1] + ' file.')
