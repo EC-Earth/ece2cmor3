@@ -50,6 +50,17 @@ def parse_args():
     return parser.parse_args()
 
 
+def code_to_ecmwf_var(code) -> str:
+  """Converts a standalone GRIB code (e.g., 1, '78', or '131060')
+
+  into 'var128001', 'var128078', or 'var131060'.
+  """
+  digits = str(code).strip()
+  if len(digits) <= 3:
+    return "var128{}".format(digits.zfill(3))
+  return "var{}".format(digits)
+
+
 def main():
 
    args = parse_args()
@@ -159,8 +170,11 @@ def main():
       name[i] = name[i].replace('<','&lt;')
       name[i] = name[i].replace('>','&gt;')
 
-      xml_file.write('  <variable  ifs_code_name={:20} grib_table={:6} grib_code={:6} paramID={:8} units={:29} description={:100} >   </variable>\n' \
+      grib_code_name = code_to_ecmwf_var(paramId[i])
+
+      xml_file.write('  <variable  ifs_code_name={:20} grib_code_name={:8} grib_table={:6} grib_code={:6} paramID={:8} units={:29} description={:100} >   </variable>\n' \
                      .format('"' +short_name[i]                   + '"', \
+                             '"' +grib_code_name                  + '"', \
                              '"' +grib_table[i]                   + '"', \
                              '"' +grib_param[i]                   + '"', \
                              '"' +paramId   [i]                   + '"', \
