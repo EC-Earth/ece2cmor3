@@ -72,14 +72,11 @@ def normalize_ecmwf_vars(expression: str) -> str:
   return re.sub(r"\bvar(\d{1,6})\b", _replace, expression)
 
 
-##def build_grib_to_ifs_map(xml_file: str) -> dict:
 def build_grib_to_ifs_map(root) -> dict:
   """Parses the XML file and returns a mapping of {'varXXXXXX': 'ifs_code_name'},
 
   excluding GRIB table 126 (var126XXX).
   """
-##tree = ET.parse(xml_file)
-##root = tree.getroot()
   mapping = {}
 
   # Iterate over all elements that have both attributes
